@@ -1539,8 +1539,8 @@ function phase0ArticleFrame(
   // Lede de-duplication guard: a body section that repeats the hero text
   // (direct answer or lede) verbatim is dropped, so the opening paragraph
   // is never reproduced as the first body section.
-  const heroText = opts.directAnswer ?? opts.answer;
-  const sections = opts.sections.filter((section) => section.body.trim() !== heroText.trim());
+  const heroText = opts.directAnswer ?? opts.answer ?? "";
+  const sections = opts.sections.filter((section) => (section.body ?? "").trim() !== heroText.trim());
   const howToSchema = opts.howTo ? {
     "@context": "https://schema.org",
     "@type": "HowTo",
@@ -1560,7 +1560,7 @@ function phase0ArticleFrame(
       <p class="note">${byline} · Updated ${PHASE0_UPDATED_DATE}</p>
       ${opts.founderNote ? `<p class="founder-note">${esc(opts.founderNote)}</p>` : ""}
     </div></section>`
-    : `<section class="hero"><div class="container"><p class="kicker">${esc(opts.kicker)}</p><h1>${esc(opts.h1)}</h1><p class="lede">${esc(opts.answer)}</p>
+    : `<section class="hero"><div class="container"><p class="kicker">${esc(opts.kicker)}</p><h1>${esc(opts.h1)}</h1><p class="lede">${esc(opts.answer ?? "")}</p>
       <p class="note">${byline} · Updated ${PHASE0_UPDATED_DATE}</p>${opts.founderNote ? `<p class="founder-note">${esc(opts.founderNote)}</p>` : ""}
     </div></section>`;
   const body = `<main ${opts.marker ? `data-${opts.marker}="true"` : 'data-phase0="true"'}>
