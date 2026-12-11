@@ -15,7 +15,7 @@ const LEADERS = [
     bio: "Founded Apex Grid on mission-first discipline — accountability, clear communication, no excuses.",
   },
   {
-    name: "Leslie Johnson",
+    name: "Jason Luhn, PE", role: "Chief Operating Officer · Head Professional Engineer", image: "/images/team/jason-luhn.jpg", bio: "Jason Luhn is the firm's technical anchor — Chief Operating Officer and Head Professional Engineer, with more than 25 years of industry experience. A licensed Professional Engineer and structural specialist, he brings a code-first, constructability-driven approach to engineering. His expertise runs deep in solar and structural design, including steel, timber, masonry, retaining walls, and forensic engineering. He also serves as the firm's designated principal in Arizona under Apex Firm Registration #27572.", }, { name: "Leslie Johnson",
     role: "Chief People Officer",
     image: "/images/team/leslie-johnson.webp",
     bio: "Leads the people and culture behind the firm — 15+ years of HR leadership.",
