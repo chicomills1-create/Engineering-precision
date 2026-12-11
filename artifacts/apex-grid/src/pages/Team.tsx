@@ -54,7 +54,6 @@ const LEADERS = [
 
 const ENGINEERS = [
   { name: "Grant Meaux", role: "Principal · MEP Engineer (PE)" },
-  { name: "Jason Luhn", role: "Principal · Structural Engineer (PE)" },
   { name: "Travis Airola", role: "Principal · Civil & Structural Engineer (PE)" },
   { name: "Sevdalina Petkova", role: "Principal · Structural Engineer (PE)" },
   { name: "Jorge Fuentes", role: "Principal · Civil & Structural Engineer (PE)" },
