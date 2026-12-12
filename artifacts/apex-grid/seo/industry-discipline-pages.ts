@@ -1649,7 +1649,7 @@ export const INDUSTRY_DISCIPLINE_PAGES: IndustryDisciplinePage[] = [
     description: "MEP engineering for churches and houses of worship — HVAC for large assembly spaces, electrical for AV systems, and plumbing for fellowship halls and commercial kitchens.",
     h1: "MEP Engineering for Churches and Worship Facilities",
     kicker: "Worship Facilities · MEP Engineering",
-    lede: "Church MEP engineering addresses the unique occupancy patterns of worship facilities — large assembly HVAC that handles variable occupancy loads, electrical for complex audio-visual systems, and kitchen or fellowship hall MEP.",
+    lede: "Church MEP engineering addresses the unique occupancy patterns of worship facilities — large assembly HVAC that handles variable occupancy loads, electrical for complex audio-visual systems, and kitchen or fellowship hall MEP. A <a href="/industries/religious-worship/structural-engineering/">structural engineer for churches</a> designs the long-span sanctuary framing, balconies, and tower structures that house those systems, so structure and MEP work together in one quiet, safe building.",
     topics: [
       "Sanctuary HVAC for variable occupancy loads",
       "Acoustic-compatible mechanical system design",
