@@ -738,13 +738,13 @@ const BASE_RESOURCE_ARTICLES: ResourceArticle[] = [
 
   {
     slug: "what-is-a-pe-stamp",
-    title: "What Does a PE Stamp Mean? | Apex Grid Engineering",
-    description: "A PE stamp is a professional engineer's seal and signature — it means a licensed engineer reviewed and takes professional responsibility for the work. Here's what it means and when you need it.",
+    title: "What Is a PE Stamp? The MEP PE Stamp Explained | Apex Grid Engineering",
+    description: "An MEP PE stamp seals mechanical, electrical, and plumbing drawings a licensed PE directed or personally reviewed. What a PE stamp means, when permits require one, and how responsible-charge stamping works — Apex Grid Engineering.",
     h1: "What Does a PE Stamp Mean?",
     tag: "Permit Engineering",
     minutes: 4,
     html: `
-<h2>What a PE Stamp Represents</h2>
+<p>An MEP PE stamp is the seal of a licensed professional engineer on mechanical, electrical, and plumbing drawings, confirming that engineer directed the design or reviewed it personally before signing. We stamp MEP work only under our PE's responsible charge or after that PE's own review of loads, equipment, and code compliance — never a blind stamp. Many permits require this engineering stamp before approval. We provide design and PE stamping only, from client-provided drawings, photos, and records, with no site visits. Cost depends on scope, sheet count, and completeness. We offer MEP design and PE stamping through our licensed PEs.</p> <h2>What a PE Stamp Represents</h2>
 <p>A PE stamp — the embossed or printed seal of a licensed Professional Engineer — is a statement of professional responsibility. When an engineer stamps drawings or calculations, they are certifying that the documents were prepared or reviewed under their supervision and that, to the best of their professional knowledge and judgment, the work complies with applicable codes and standards and is technically sound. For building-systems work, the MEP PE stamp is that statement applied to the mechanical, electrical, and plumbing documents — a licensed engineer answerable for each discipline's set.</p>
 <p>This isn't a rubber stamp — it's professional liability. Engineers who stamp work incorrectly face disciplinary action from their state licensing board, civil liability, and potential loss of their license.</p>
 
