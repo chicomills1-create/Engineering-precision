@@ -93,5 +93,5 @@ export const APEX_MEP_SECTIONB_PASSAGES: Record<string, StampingServiceSection[]
     heading: "California mep pe stamp requirements",
     body: "The california mep pe stamp requirements rest on four legs. First, licensure: each discipline is sealed by a PE licensed in California through the Board for Professional Engineers, Land Surveyors, and Geologists, under the Professional Engineers Act — with branch licensure matching the seal to the discipline. Second, responsible charge: the sealing PE produced the design or reviewed it as their own — a blind stamp fails the california mep pe stamp requirements outright. Third, code compliance: the set is reviewed under Title 24 — the California Mechanical, Plumbing, and Electrical Codes, the Part 6 Energy Code, and CALGreen — with seismic anchorage addressed for MEP equipment. Fourth, coordination: mechanical, electrical, and plumbing drawings that agree with each other and with the architectural set. Apex Grid Engineering checks every set against the california mep pe stamp requirements before sealing — veteran-owned, design and stamping only, from client-provided drawings and records, with no site visits.",
   },
-];
+],
 };
