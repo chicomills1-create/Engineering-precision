@@ -150,6 +150,7 @@ import {
   type StampingServiceHub,
   type StampingServicePage,
 } from "./stamping-service-pages";
+import { APEX_MEP_SECTIONB_PASSAGES } from "./mep-section-b-passages";
 import {
   PHASE1_METROS,
   PHASE1_SERVICE_SLUGS,
@@ -3264,7 +3265,7 @@ function stampingServicePage(page: StampingServicePage): string {
     h1: page.h1,
     kicker: page.kicker,
     answer: page.answer,
-    sections: page.sections,
+sections: page.serviceSlug === "mep-stamping" ? [...page.sections, ...(APEX_MEP_SECTIONB_PASSAGES[page.stateSlug] ?? ])] : page.sections,
     faqs: page.faqs,
     links: page.links,
     schemaType: "Service",
