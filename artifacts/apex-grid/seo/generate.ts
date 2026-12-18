@@ -7223,7 +7223,7 @@ ${availableVerticals
   ${faqs.map((faq) => `<details><summary>${esc(faq.q)}</summary><div class="a">${esc(faq.a)}</div></details>`).join("")}
 </div></section>
 <section class="block"><div class="container">
-  <h2>Services for <em>${esc(city.name)}</em> Projects</h2>
+  <h2>Services for <em>${esc(city.name)}</em> Projects</h2>${state.slug === "nebraska" && city.slug === "columbus" ? `<div class="prose"><p>For owners comparing MEPF services in Nebraska, Apex Grid coordinates mechanical, electrical, plumbing, and fire protection design for Columbus projects as one permit-ready package.</p></div>` : ""}
   <div class="grid2">
   ${SERVICES.map(
     (s) => `<a class="card" href="/locations/${state.slug}/${s.slug}/"><div class="label">${esc(s.shortName)}</div><h3>${esc(s.name)} in ${esc(state.name)}</h3><p>${esc(s.intro)}</p></a>`,
@@ -7235,14 +7235,14 @@ ${state.slug === "south-carolina" && city.slug === "rock-hill" ? rockHillHubSupp
 ${state.slug === "iowa" && city.slug === "sioux-city" ? siouxCityCarrollSupportSection() : ""}
 ${state.slug === "georgia" && city.slug === "roswell" ? roswellGaCarrierSection() : ""}${state.slug === "georgia" && city.slug === "roswell" ? roswellGaDepthSection() : ""}
 <section class="block"><div class="container">
-  <h2>${esc(city.name)} Engineering <em>Capabilities</em></h2>
+  <h2>${esc(city.name)} Engineering <em>Capabilities</em></h2>${state.slug === "nebraska" && city.slug === "columbus" ? `<div class="prose"><p>If you are pricing MEPF services in Nebraska for a Columbus project, send us your plans and timeline and we will confirm scope, licensure, and next steps for a fast quote.</p></div>` : ""}
   <p class="prose">Apex Grid organizes related search intents under this single canonical ${esc(city.name)} engineering hub so owners, architects, contractors, developers, facility managers, and public agencies can find the relevant discipline without duplicate location pages.</p>
   <div class="grid3">${capabilityClusters
     .map(([title, description]) => `<div class="card"><div class="label">${esc(city.name)}</div><h3>${esc(title)} in ${esc(city.name)}</h3><p>${esc(description)}</p></div>`)
     .join("")}</div>
 </div></section>
 <section class="block"><div class="container">
-  <h2>Project Types in <em>${esc(city.name)}</em></h2>
+  <h2>Project Types in <em>${esc(city.name)}</em></h2>${state.slug === "nebraska" && city.slug === "columbus" ? `<div class="prose"><p>Owners, architects, and contractors who need MEPF services in Nebraska can bring Apex Grid in early for commercial, industrial, healthcare, housing, and institutional work in and around Columbus.</p></div>` : ""}
   <div class="grid3">${projectClusters
     .map(([title, description]) => `<div class="card"><div class="label">${esc(state.abbrev)}</div><h3>${esc(title)}</h3><p>${esc(description)}</p></div>`)
     .join("")}</div>
