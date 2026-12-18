@@ -3265,7 +3265,7 @@ function stampingServicePage(page: StampingServicePage): string {
     h1: page.h1,
     kicker: page.kicker,
     answer: page.answer,
-sections: page.serviceSlug === "mep-stamping" ? [...page.sections, ...(APEX_MEP_SECTIONB_PASSAGES[page.stateSlug] ?? ])] : page.sections,
+sections: page.serviceSlug === "mep-stamping" ? [...page.sections, ...(APEX_MEP_SECTIONB_PASSAGES[page.stateSlug] ?? [])] : page.sections,
     faqs: page.faqs,
     links: page.links,
     schemaType: "Service",
