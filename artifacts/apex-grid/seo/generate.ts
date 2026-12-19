@@ -151,6 +151,7 @@ import {
   type StampingServicePage,
 } from "./stamping-service-pages";
 import { APEX_MEP_SECTIONB_PASSAGES } from "./mep-section-b-passages";
+import { R31_STATE_SECTIONS, R31_CITY_SECTIONS, R31_CITY_SERVICE_SECTIONS, R31_CITYLITE_SECTIONS, R31_EXPANSION_STATE_SECTIONS, R31_LOCATION_SERVICE_SECTIONS, R31_DISCIPLINE_SECTIONS } from "./r31-extra-sections";
 import {
   PHASE1_METROS,
   PHASE1_SERVICE_SLUGS,
@@ -7038,6 +7039,7 @@ ${specialtyLocationPages.length ? `<section class="block"><div class="container"
     `<a href="/locations/${p.stateSlug}/${p.citySlug}/${p.serviceSlug}/">${esc(p.title)}</a>`
   ).join("")}</div>
 </div></section>` : ""}
+${R31_STATE_SECTIONS[state.slug] ?? ""}
 <section class="ctaband"><div class="container">
   <h2>Build in ${esc(state.name)} with Apex Grid</h2>
   <p>${esc(state.permitting)}</p>
@@ -7323,6 +7325,7 @@ ${state.slug === "north-dakota" && city.slug === "bismarck" ? bismarckCityCarrie
 ${state.slug === "arizona" && city.slug === "maricopa" ? maricopaCityCarrierSection() : ""}
 ${state.slug === "missouri" && city.slug === "macon" ? maconCarrierSection() : ""}
 ${state.slug === "colorado" && city.slug === "montrose" ? montroseCarrierSection() : ""}
+${R31_CITYLITE_SECTIONS[`${state.slug}/${city.slug}`] ?? ""}
 <section class="block"><div class="container">
   <h2>More <em>${esc(state.name)} Locations</em></h2>
   <div class="linkrow">${curatedInState
@@ -9076,6 +9079,7 @@ ${nearbyCityLinks ? `        <p>${esc(toTitle(page.serviceSlug))} in nearby citi
       </div>
     </section>
 
+${R31_LOCATION_SERVICE_SECTIONS[`${page.stateSlug}/${page.citySlug}/${page.serviceSlug}`] ?? ""}
     <section class="section section--light">
       <div class="container container--narrow">
         <h2>${esc(page.cityName)} ${esc(toTitle(page.serviceSlug))} Questions</h2>
@@ -10164,9 +10168,9 @@ function disciplineHubPage(hub: DisciplineHub): string {
 ${extendedStructuralCards}
 ${structuralSupport}
 ${structuralChurches}
-${structuralFacade}
-
-    ${residualsFaqSection(hub.faqs)}
+${structuralFacade}   
+${R31_DISCIPLINE_SECTIONS[hub.slug] ?? ""}
+${residualsFaqSection(hub.faqs)}
 
     <section class="section section--white">
       <div class="container container--narrow">
@@ -10268,7 +10272,8 @@ function disciplineSubpagePage(hub: DisciplineHub, sp: DisciplineSubpage): strin
       </div>
     </section>
 
-    ${residualsFaqSection(sp.faqs)}
+    ${R31_DISCIPLINE_SECTIONS[`${hub.slug}/${sp.slug}`] ?? ""}
+${residualsFaqSection(sp.faqs)}
 
     ${relatedLinks ? `
     <section class="section section--light">
@@ -10624,6 +10629,7 @@ ${expansion.stateSlug === "tennessee" ? nashvilleSupportSection("state") : ""}
 <section class="block"><div class="container"><h2>Five researched <em>local services</em></h2><p class="prose">Each linked service is organized around the selected metro’s permit authority, code context, local physical conditions, typical project types, permit steps, official references, and responsible-professional boundaries. These pages are information resources, not local-office claims or guarantees of licensure, approval, schedule, or construction outcome.</p><div class="linkrow">${serviceLinks}</div></div></section>
 <section class="block"><div class="container"><h2>${esc(expansion.stateName)} <em>metros and services</em></h2><div class="grid2">${metroLinks}</div></div></section>
 <section class="block"><div class="container"><h2>Established ${esc(expansion.stateName)} <em>city guides</em></h2><div class="linkrow">${establishedCityLinks}</div></div></section>
+${R31_EXPANSION_STATE_SECTIONS[expansion.stateSlug] ?? ""}
 <section class="block"><div class="container faq"><h2>${esc(expansion.stateName)} <em>FAQs</em></h2>${expansion.hub.faqs.map((faq) => `<details><summary>${esc(faq.question)}</summary><div class="a">${esc(faq.answer)}</div></details>`).join("")}</div></section>
 <section class="block"><div class="container"><h2>Official <em>sources</em></h2><p class="note">Review the current authority, code, licensing, and environmental information before design or filing.</p><div class="linkrow">${batch2SourceLinks(expansion.hub.sources)}</div></div></section>
 <section class="ctaband"><div class="container"><h2>Start ${aOrAn(expansion.stateName)} ${esc(expansion.stateName)} project</h2><p>Send the project address, jurisdiction, scope, records, and desired deliverable. Code edition, responsible licensure, authority review, and schedule remain project-specific.</p><p><a href="/engineering-cost-estimator/${esc(expansion.stateSlug)}/">${esc(expansion.stateName)} engineering project scoping</a></p><a class="cta" href="/contact">Request a Project Review</a></div></section>
@@ -15586,6 +15592,7 @@ ${state.slug === "arizona" && city.slug === "mesa" && svc.slug === "civil-engine
   </div>
 </div></section>
 ${citySourceList(city)}
+${R31_CITY_SERVICE_SECTIONS[`${state.slug}/${city.slug}/${svc.slug}`] ?? ""}
 
 <section class="block"><div class="container faq">
   <h2>${esc(city.name)} <em>FAQs</em></h2>
@@ -15733,6 +15740,7 @@ ${state.slug === "north-dakota" && BISMARCK_CITY_DEFENSE_SOURCE_SLUGS.has(city.s
 ${state.slug === "north-dakota" ? bismarckMepStateSupportSection(city.slug) : ""}
 ${state.slug === "arizona" && MARICOPA_CITY_DEFENSE_SOURCE_SLUGS.has(city.slug) ? maricopaCityDefenseSection(city.slug) : ""}
 ${state.slug === "montana" && city.slug === "billings" ? billingsCityHubSection() : ""} ${state.slug === "nevada" && city.slug === "las-vegas" ? lasVegasMepDocumentationCitySection() : ""}
+${R31_CITY_SECTIONS[`${state.slug}/${city.slug}`] ?? ""}
 <section class="block"><div class="container">
   <h2>More <em>Locations</em></h2>
   <div class="linkrow">${nearby
