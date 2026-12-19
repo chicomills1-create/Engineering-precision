@@ -283,6 +283,37 @@ export default function ServiceDetail() {
         </section>
       )}
 
+      {serviceId === "mep" && (
+        <section className="py-16 bg-background border-t border-border">
+          <div className="container mx-auto px-4 md:px-8 max-w-6xl">
+            <h2 className="text-2xl font-display font-bold mb-4 text-white">MEP Coverage, Market by Market</h2>
+            <p className="text-muted-foreground max-w-3xl leading-relaxed">
+              Where the work sits matters. Our MEP teams support{" "}
+              <Link href="/locations/texas/fort-worth/mep-engineering/" className="font-semibold text-primary hover:underline">
+                MEP engineering in Fort Worth
+              </Link>{" "}
+              and the wider Texas market,{" "}
+              <Link href="/locations/missouri/kansas-city/mep-engineering/" className="font-semibold text-primary hover:underline">
+                MEP design in Kansas City
+              </Link>{" "}
+              for Missouri projects, and{" "}
+              <Link href="/locations/oklahoma/oklahoma-city/" className="font-semibold text-primary hover:underline">
+                MEP engineering in Oklahoma City
+              </Link>
+              . In Arizona, coverage runs from{" "}
+              <Link href="/locations/arizona/mesa/" className="font-semibold text-primary hover:underline">
+                MEP services in Mesa
+              </Link>{" "}
+              and the East Valley to{" "}
+              <Link href="/locations/arizona/avondale/" className="font-semibold text-primary hover:underline">
+                MEP engineering in Avondale
+              </Link>{" "}
+              in the West Valley.
+            </p>
+          </div>
+        </section>
+      )}
+
       {/* Industries we serve */}
       <section className="py-16 bg-background border-t border-border">
         <div className="container mx-auto px-4 md:px-8 max-w-6xl">
