@@ -1896,7 +1896,10 @@ type LibraryCatalogEntry = { slug: string; name: string; href: string };
 // Labels are the display override when one exists, else the record's h1.
 function libraryCatalogEntries(): LibraryCatalogEntry[] {
   const bySlug = new Map<string, Phase0AeoPage | Phase7AeoSeed>();
-  for (const page of ALL_AEO_PAGES) bySlug.set(page.slug, page);
+  const redirectSources = new Set(Object.keys(expandedLegacyLocationRedirects()));
+  for (const page of ALL_AEO_PAGES) {
+    if (!redirectSources.has("/answers/" + page.slug + "/")) bySlug.set(page.slug, page);
+  }
   const entries = [...bySlug.values()].map((page) => {
     const override = LIBRARY_DISPLAY_OVERRIDES[page.slug];
     const name = (override?.name ?? page.h1).trim() || page.slug;
