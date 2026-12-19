@@ -1660,7 +1660,12 @@ function phase0AeoPage(page: Phase0AeoPage | Phase7AeoSeed): string {
     ...("cluster" in page && page.cluster === "Cost and pricing"
       ? [{ label: "Request a project review", href: "/contact" }]
       : []),
-    ...("cluster" in page ? [] : (page.extraLinks ?? []).map((link) => (link.href === "/estimate" || link.href === "/estimate/" ? { label: "Request a project review", href: "/contact" } : link))),
+    ...("cluster" in page ? [] : (page.extraLinks ?? []).map((link) => {
+      // Legacy slugs 301 to canonical successors — link the successor directly.
+      const redirectTarget = LEGACY_LOCATION_REDIRECTS[link.href];
+      if (redirectTarget) return { ...link, href: redirectTarget };
+      return link.href === "/estimate" || link.href === "/estimate/" ? { label: "Request a project review", href: "/contact" } : link;
+    })),
     { label: "Engineering service for this question", href: serviceHref },
     { label: "Metro engineering guides", href: "/metros/" },
     { label: "Verified service areas", href: "/locations/" },
