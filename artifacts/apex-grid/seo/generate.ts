@@ -149,8 +149,11 @@ import {
   STAMPING_SERVICE_PAGES,
   type StampingServiceHub,
   type StampingServicePage,
+  type StampingServiceSection,
 } from "./stamping-service-pages";
 import { APEX_MEP_SECTIONB_PASSAGES } from "./mep-section-b-passages";
+import { APEX_CIVIL_SECTIONB_PASSAGES } from "./civil-section-b-passages";
+import { APEX_STRUCTURAL_SECTIONB_PASSAGES } from "./structural-section-b-passages";
 import { R31_STATE_SECTIONS, R31_CITY_SECTIONS, R31_CITY_SERVICE_SECTIONS, R31_CITYLITE_SECTIONS, R31_EXPANSION_STATE_SECTIONS, R31_LOCATION_SERVICE_SECTIONS, R31_DISCIPLINE_SECTIONS } from "./r31-extra-sections";
 import {
   PHASE1_METROS,
@@ -3266,6 +3269,12 @@ function peStampStatePage(state: StateData, slug: string): string {
   });
 }
 
+const STAMPING_SECTIONB_BY_SERVICE: Record<string, Record<string, StampingServiceSection[]>> = {
+  "mep-stamping": APEX_MEP_SECTIONB_PASSAGES,
+  "civil-stamping": APEX_CIVIL_SECTIONB_PASSAGES,
+  "structural-stamping": APEX_STRUCTURAL_SECTIONB_PASSAGES,
+};
+
 function stampingServicePage(page: StampingServicePage): string {
   return phase0ArticleFrame({
     canonical: `/${page.serviceSlug}/${page.stateSlug}/`,
@@ -3274,7 +3283,7 @@ function stampingServicePage(page: StampingServicePage): string {
     h1: page.h1,
     kicker: page.kicker,
     answer: page.answer,
-sections: page.serviceSlug === "mep-stamping" ? [...page.sections, ...(APEX_MEP_SECTIONB_PASSAGES[page.stateSlug] ?? [])] : page.sections,
+sections: [...page.sections, ...(STAMPING_SECTIONB_BY_SERVICE[page.serviceSlug]?.[page.stateSlug] ?? [])],
     faqs: page.faqs,
     links: page.links,
     schemaType: "Service",
