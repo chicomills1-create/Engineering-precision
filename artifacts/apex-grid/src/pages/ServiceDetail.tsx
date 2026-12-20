@@ -308,7 +308,27 @@ export default function ServiceDetail() {
               <Link href="/locations/arizona/avondale/" className="font-semibold text-primary hover:underline">
                 MEP engineering in Avondale
               </Link>{" "}
-              in the West Valley.
+              in the West Valley. Deep-dive coverage continues with{" "}
+              <Link href="/locations/arizona/scottsdale/mep-engineering/" className="font-semibold text-primary hover:underline">
+                Scottsdale MEP engineering
+              </Link>{" "}
+              and its certificate regime,{" "}
+              <Link href="/locations/arizona/tempe/" className="font-semibold text-primary hover:underline">
+                Tempe
+              </Link>{" "}
+              and its portal route,{" "}
+              <Link href="/locations/arkansas/texarkana/" className="font-semibold text-primary hover:underline">
+                Texarkana
+              </Link>{" "}
+              and its two code systems on one street,{" "}
+              <Link href="/locations/texas/pearland/" className="font-semibold text-primary hover:underline">
+                Pearland
+              </Link>{" "}
+              and its three-county map, and{" "}
+              <Link href="/locations/arizona/chandler/" className="font-semibold text-primary hover:underline">
+                Chandler
+              </Link>{" "}
+              and its fab corridor.
             </p>
           </div>
         </section>
