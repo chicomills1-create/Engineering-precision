@@ -9272,8 +9272,8 @@ function solutionPage(page: SolutionPage): string {
       <div class="container">
         <h2>Ready to Move Forward?</h2>
         <p>PE-stamped engineering documents, delivered on your schedule, from engineers who've solved this problem before.</p>
-        <a class="text-link" href="/contact/">Get a Proposal</a>
-        <a class="text-link" href="tel:+14804900064">480-490-0064</a>
+        <a class="btn btn--primary" href="/contact/">Get a Proposal</a>
+        <a class="btn btn--secondary" href="tel:+14804900064">480-490-0064</a>
       </div>
     </section>`;
 
