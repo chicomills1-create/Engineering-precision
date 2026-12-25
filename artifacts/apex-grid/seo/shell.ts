@@ -309,7 +309,7 @@ const CTR_OVERRIDES: Record<string, CtrOverride> = {
     addReviewSchema: true,
   },
   "/locations/missouri/macon/": {
-    title: "Structural, Civil & MEP Engineers in Macon, MO \u2014 PE-Stamped Drawings | Apex Grid",
+    title: "Macon Missouri Engineer | Structural, Civil & MEP \u2014 PE-Stamped Drawings | Apex Grid",
     description: "PE-stamped structural, civil and MEP drawings for Macon and Macon County projects \u2014 permit-ready, designed to the IBC with Missouri amendments. Same-day quotes on qualifying scopes.",
     titleB: "Engineering Services in Macon, MO | MEP, Structural, Civil | Apex Grid",
     descriptionB: "MEP, structural & civil engineering in Macon, MO \u2014 PE-stamped, permit-ready drawings designed to the IBC with local amendments; editions vary widely by jurisdiction. Veteran-owned firm with 10+ licensed PEs; same-day quotes on qualifying scopes.",
