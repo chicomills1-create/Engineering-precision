@@ -15718,8 +15718,7 @@ function cityServicePage(state: StateData, city: CityData, svc: ServiceDef, sibl
 ${breadcrumb(crumbs)}
 <section class="hero"><div class="container">
   <p class="kicker">${esc(city.name)}, ${esc(state.abbrev)} · Licensed Professional Engineering</p>
-  <h1>${esc(svc.h1)} <span class="dim">in ${esc(city.name)}</span></h1>
-${state.slug === "arizona" && city.slug === "phoenix" && svc.slug === "mep-engineering" ? phoenixMepServicesFirstBlock() : ""}
+  <h1>${esc(svc.h1)} <span class="dim">in ${esc(city.name)}</span></h1>${state.slug === "arizona" && city.slug === "phoenix" && svc.slug === "mep-engineering" ? "\n" + phoenixMepServicesFirstBlock() : ""}
   <p class="lede">${esc(answerLede(svc, city.name, state.abbrev, city.ahj.office))}</p>
 </div></section>
 ${familyVisual("location", `Service location shown: ${city.name}, ${state.name}.`)}
