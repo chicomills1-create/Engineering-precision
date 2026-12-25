@@ -8909,6 +8909,20 @@ function industryDisciplinePage(page: IndustryDisciplinePage): string {
       ? `<a href="/industries/industrial-warehouse/structural-engineering/">structural engineering of industrial facilities</a>`
       : "";
 
+  // Wave-1 multifamily MEP cure: the rotation window above never pairs
+  // the multifamily civil page with the MEP page (the carrier sits
+  // behind it in the rotation), and on the structural page the carrier
+  // renders only as a sibling card whose heading is its H1 — so add the
+  // packet's exact-anchor link in this section's linkrow for those two
+  // pages only. The carrier card itself is not appended on civil: the
+  // packet specifies the exact anchor, which the card cannot render
+  // (its heading is the carrier's H1).
+  const multifamilyMepLink =
+    page.segments.join("/") === "multifamily/structural-engineering" ||
+    page.segments.join("/") === "multifamily/civil-engineering"
+      ? `<a href="/industries/multifamily/mep-engineering/">multifamily mep engineer</a>`
+      : "";
+
   // Derive keyword hints from industry slug words + discipline label words
   const industryWords = page.industrySlug.split("-");
   const disciplineWords = page.disciplineLabel.toLowerCase().split(/[\s-]+/);
@@ -8974,7 +8988,7 @@ ${siblings.length ? `<section class="block"><div class="container">
   <div class="grid2">
   ${siblingCards.map((s) => `<a class="card" href="${getIndustryDisciplineUrl(s)}"><div class="label">${esc(s.kicker)}</div><h3>${esc(s.h1)}</h3><p>${esc(s.lede.slice(0, 120))}…</p></a>`).join("")}
   </div>
-  <div class="linkrow" style="margin-top:20px"><a href="${industryRootUrl(page.industrySlug)}">Back to ${esc(toTitle(page.industrySlug))} Engineering</a>${industrialFacilitiesLink}</div>
+  <div class="linkrow" style="margin-top:20px"><a href="${industryRootUrl(page.industrySlug)}">Back to ${esc(toTitle(page.industrySlug))} Engineering</a>${industrialFacilitiesLink}${multifamilyMepLink}</div>
 </div></section>` : ""}
 
 ${glossaryTerms.length ? `<section class="block"><div class="container">

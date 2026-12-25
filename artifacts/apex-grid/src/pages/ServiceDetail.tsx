@@ -334,6 +334,21 @@ export default function ServiceDetail() {
         </section>
       )}
 
+      {serviceId === "mep" && (
+        <section className="py-16 bg-card border-t border-border">
+          <div className="container mx-auto px-4 md:px-8 max-w-6xl">
+            <h2 className="text-2xl font-display font-bold mb-4 text-white">MEP Engineering for Multifamily Developments</h2>
+            <p className="text-muted-foreground max-w-2xl leading-relaxed">
+              Multifamily work asks MEP to balance individual unit comfort with building-wide system efficiency. Our{" "}
+              <Link href="/industries/multifamily/mep-engineering/" className="font-semibold text-primary hover:underline">
+                multifamily mep engineer
+              </Link>{" "}
+              page sets out how unit HVAC selection, electrical service and metering, domestic water sizing, and corridor ventilation are coordinated for apartment and residential buildings.
+            </p>
+          </div>
+        </section>
+      )}
+
       {/* Industries we serve */}
       <section className="py-16 bg-background border-t border-border">
         <div className="container mx-auto px-4 md:px-8 max-w-6xl">

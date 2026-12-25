@@ -278,6 +278,15 @@ export default function IndustryDetail() {
                     page.
                   </p>
                 )}
+                {industry.slug === "multifamily-residential-engineering" && d.name === "MEP Engineering" && (
+                  <p className="mt-6 max-w-3xl text-foreground/80 leading-relaxed">
+                    That unit-module scope — MEP systems tuned to the repetitive unit module and the shared building infrastructure, from electrical service and metering to unit HVAC selection and domestic water sizing — is set out in full on our{" "}
+                    <Link href="/industries/multifamily/mep-engineering/" className="font-semibold text-primary hover:underline">
+                      multifamily mep engineer
+                    </Link>{" "}
+                    page.
+                  </p>
+                )}
                 {d.href && (
                   <Link href={d.href} className="inline-flex items-center gap-2 text-sm font-semibold text-primary mt-6 hover:gap-3 transition-all">
                     Explore {d.name} <ArrowRight className="w-4 h-4" />
