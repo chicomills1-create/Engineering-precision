@@ -302,6 +302,14 @@ const CITY_VERTICAL_DEEP_DIVES: Record<string, string> = {
 </div></section>`,
 };
 
+/** Title overrides for vertical city pages whose ranked term the shared
+ *  template title cannot carry (rank-recovery lane). Keyed by
+ *  "<vertical>/<state>/<city>"; pages without an entry keep the template
+ *  title exactly. */
+const CITY_VERTICAL_TITLE_OVERRIDES: Record<string, string> = {
+  "architecture/florida/madeira-beach": "Architect Madeira Beach, FL | Permit-Ready Architectural Design | Apex Grid",
+};
+
 /** Lead block lifted to the first content block for vertical city pages whose
  *  ranked term sits buried mid-page (rank-recovery lane). Keyed by
  *  "<vertical>/<state>/<city>"; the copy is the page's own existing sentence,
@@ -311,6 +319,11 @@ const CITY_VERTICAL_LEAD_INS: Record<string, string> = {
   "architecture/texas/rowlett": `<section class="block"><div class="container">
   <div class="prose">
     <p>Choosing an architect Rowlett Texas owners can hold to one standard \u2014 a permit set that clears the City of Rowlett and Dallas County in one coordinated pass \u2014 is the decision this page exists to support.</p>
+  </div>
+</div></section>`,
+  "architecture/florida/madeira-beach": `<section class="block"><div class="container">
+  <div class="prose">
+    <p>Choosing an architect Madeira Beach owners can hold to one standard \u2014 Gulf-front design settled against the flood zone, the wind exposure, and the Florida Building Code before the City of Madeira Beach ever sees the set \u2014 is the decision this page exists to support.</p>
   </div>
 </div></section>`,
 };
@@ -356,9 +369,10 @@ export function verticalCityPage(
     (item) => item.slug !== vertical.slug && verticalAvailableInState(item, state.slug),
   );
   const title =
-    vertical.slug === "architecture"
+    CITY_VERTICAL_TITLE_OVERRIDES[`${vertical.slug}/${state.slug}/${city.slug}`] ??
+    (vertical.slug === "architecture"
       ? `Architectural Design in ${city.name}, ${state.abbrev} | Apex Grid`
-      : `General Contractor in ${city.name}, ${state.abbrev} | PCM by Apex Grid`;
+      : `General Contractor in ${city.name}, ${state.abbrev} | PCM by Apex Grid`);
   const description =
     vertical.slug === "architecture"
       ? `Architectural design in ${city.name}, ${state.abbrev}: planning, permit documents, code coordination, and integrated engineering from Apex Grid.`
