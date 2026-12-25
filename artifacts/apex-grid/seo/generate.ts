@@ -7237,6 +7237,7 @@ ${breadcrumb(crumbs)}
   <p class="kicker">${esc(state.name)} Service Area</p>
   <h1>Engineering Services <span class="dim">in ${esc(city.name)}, ${esc(state.abbrev)}</span></h1>
   <p class="lede">Licensed MEP, structural, civil, and energy-compliance engineering for ${esc(city.name)} projects${esc(populationContext)} — designed to the ${esc(state.buildingCode.baseCode)} and permitted with the local jurisdiction. We confirm ${esc(city.name)}'s governing code editions and any local amendments with the permit office at project kickoff.</p>
+${state.slug === "georgia" && city.slug === "sandy-springs" ? `  <p class="lede">The MEP engineer Sandy Springs project teams need is one who turns architectural backgrounds into a permit-ready set without a months-long queue. Apex Grid Engineering is that engineer for Sandy Springs owners, architects, and contractors — a veteran-owned firm whose licensed PEs design and stamp mechanical, electrical, and plumbing systems in 49 states. Send the backgrounds, the equipment schedule, and the deadline. We design from your records, coordinate the three trades against each other before anything is issued, and price the scope in writing up front — most Sandy Springs scopes move from intake to stamped drawings in days, not months.</p>` : ""}
 </div></section>
 ${familyVisual("location", `Service location shown: ${city.name}, ${state.name}.`)}
 <section class="block"><div class="container">
@@ -7371,7 +7372,7 @@ ${R31_CITYLITE_SECTIONS[`${state.slug}/${city.slug}`] ?? ""}
 </div></section>`;
 
   return htmlShell({
-    title: state.slug === "georgia" && city.slug === "roswell" ? "MEP Engineer in Roswell, GA | Permit-Ready, PE-Sealed MEP Plans — Apex Grid Engineering" : `Engineering Services in ${city.name}, ${state.abbrev} | MEP, Structural, Civil | Apex Grid`,
+    title: state.slug === "georgia" && city.slug === "roswell" ? "MEP Engineer in Roswell, GA | Permit-Ready, PE-Sealed MEP Plans — Apex Grid Engineering" : state.slug === "georgia" && city.slug === "sandy-springs" ? "MEP Engineer in Sandy Springs, GA | PE-Stamped MEP Engineering | Apex Grid" : `Engineering Services in ${city.name}, ${state.abbrev} | MEP, Structural, Civil | Apex Grid`,
     description: state.slug === "georgia" && city.slug === "roswell" ? "MEP engineer in Roswell, GA: mechanical, electrical & plumbing engineered as one coordinated set — GA-400 corridor tenant improvements, medical-office build-outs, Canton Street restaurant work — designed from your records and sealed by licensed PEs. Design & PE stamping only; no site visits." : `MEP, structural & civil engineering in ${city.name}, ${state.abbrev} — PE-stamped, permit-ready drawings designed to the ${state.buildingCode.baseCode}. Veteran-owned firm with 10+ licensed PEs; same-day quotes on qualifying scopes.`,
     canonical: `${SITE}/locations/${state.slug}/${city.slug}/`,
     schemaJson: [orgSchema, svcSchema, faqSchema, breadcrumbSchema(crumbs)],
