@@ -5630,6 +5630,18 @@ function brookingsMepFirstBlock(): string {
   return `<p class="lede">MEP engineering Brookings SD scopes we design and stamp include campus, retail, office, and light industrial buildings across the city — and every one starts with the building's records, not a road trip. Apex Grid designs mechanical, electrical, and plumbing systems for Brookings commercial projects from your backgrounds and equipment schedules, then stamps the coordinated set with a licensed PE. An MEP engineer Brookings owners can reach without a regional-office queue: veteran-owned, licensed in 49 states, priced in writing at intake, and worked on a days-not-months schedule through permit review.</p>`;
 }
 
+/** Monopoly Wave-1 (2026-12-24): "mep engineer rock hill" (#5) +
+ *  "mep engineering rock hill sc" (#6) + "mep engineering company
+ *  rock hill" (#8) — title + first-block repair on the Rock Hill MEP
+ *  child. This block renders as the first content block under the H1
+ *  (inside the hero, immediately after the lede), gated in
+ *  batch2ServicePage() to south-carolina/rock-hill/mep-engineering
+ *  only. The title repair rides the service record in
+ *  batch4-south-carolina.ts. */
+function rockHillMepFirstBlock(): string {
+  return `<h2>MEP Engineer Rock Hill: One Set, Stamped and Coordinated</h2><p>What an MEP engineering company Rock Hill owners actually need is not three consultants — it is one coordinated mechanical, electrical, and plumbing package, designed from your records and stamped by a licensed PE. MEP engineering Rock Hill SC scopes we design and stamp include tenant improvements, restaurants, retail fit-outs, and light commercial new construction. Apex Grid is veteran-owned, licensed in 49 states, priced in writing at intake, and worked in days not months.</p>`;
+}
+
 /** Climb Landing Wave (2026-11-26): SD state MEP page support for
  *  "mep engineer brookings" — prose exact anchor ADDED alongside the
  *  state page's existing "MEP engineer in Brookings" cross-link
@@ -10789,7 +10801,7 @@ function batch2ServicePage(
   const sourceLinks = batch2SourceLinks(sources);
   const body = `<main>
 ${breadcrumb(crumbs)}
-<section class="hero"><div class="container"><p class="kicker">${esc(service.kicker)}</p><h1>${esc(service.h1)}</h1><p class="lede">${esc(batch2AnswerLede(expansion, metro, service))} ${esc(service.lede)}</p>${expansion.stateSlug === "south-dakota" && metro.slug === "brookings" && service.serviceSlug === "mep-engineering" ? brookingsMepFirstBlock() : ""}</div></section>
+<section class="hero"><div class="container"><p class="kicker">${esc(service.kicker)}</p><h1>${esc(service.h1)}</h1><p class="lede">${esc(batch2AnswerLede(expansion, metro, service))} ${esc(service.lede)}</p>${expansion.stateSlug === "south-dakota" && metro.slug === "brookings" && service.serviceSlug === "mep-engineering" ? brookingsMepFirstBlock() : ""}${expansion.stateSlug === "south-carolina" && metro.slug === "rock-hill" && service.serviceSlug === "mep-engineering" ? rockHillMepFirstBlock() : ""}</div></section>
 ${familyVisual(motifForText(service.h1), `Service location shown: ${metro.name}, ${expansion.stateName}.`)}
 <section class="block"><div class="container"><h2>Permit <em>authority</em></h2><div class="prose"><p>${esc(service.permitAuthority)}</p></div></div></section>
 <section class="block"><div class="container"><h2>Code <em>context</em></h2><div class="prose"><p>${esc(service.codeContext)}</p></div></div></section>
