@@ -40,7 +40,7 @@ export const DISCIPLINE_HUBS: DisciplineHub[] = [
 
   {
     slug: "structural-engineering",
-    title: "Structural Engineering Services | Apex Grid Engineering",
+    title: "Structural Engineering Design Firm | Structural Engineering Services | Apex Grid Engineering",
     description: `Licensed structural engineering for commercial, industrial, multifamily, and government projects — calculations, permit drawings, inspections, and seismic design from engineers. ${LICENSING_COVERAGE_STATEMENT} ${PROJECT_JURISDICTION_NOTE}`,
     h1: "Structural Engineering",
     kicker: "Structural Engineering",

@@ -10337,6 +10337,12 @@ function disciplineHubPage(hub: DisciplineHub): string {
       </div></section>`
     : "";
 
+  const structuralDesignFirm = hub.slug === "structural-engineering"
+    ? `<section class="section section--white"><div class="container container--narrow">
+        <p>Choosing a structural engineering design firm is a licensure decision as much as a design one. Apex Grid fields licensed PEs across 49 states, so the engineers who design your frame are the engineers who seal it — gravity and lateral systems, calc books, and drawings produced as one package from your records. GCs, architects, and owners route repeat work here because the bench does not thin out at the state line: the same accountable team carries a tilt-panel warehouse, a steel retail shell, and a CMU multifamily block, each priced in writing and delivered in days instead of months. That is what a structural design firm owes every client: one bench, one stamp, no hand-offs.</p>
+      </div></section>`
+    : "";
+
   const body = `
     <div class="hero hero--page">
       <div class="hero-inner">
@@ -10346,7 +10352,7 @@ function disciplineHubPage(hub: DisciplineHub): string {
         <a class="btn btn--primary" href="/contact/">Request Engineering Support</a>
       </div>
     </div>
-
+${structuralDesignFirm}
     ${breadcrumb(crumbs)}
 
     ${familyVisual(motifForDiscipline(hub.slug))}
