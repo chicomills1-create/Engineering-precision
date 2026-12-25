@@ -118,7 +118,7 @@ export const WAVE_CS_ANSWER_PAGES: Phase0AeoPage[] = [
   },
   {
     slug: "modular-hotel-design",
-    title: "How Are Modular Hotels Engineered for Fast Construction?",
+    title: "Modular Hotel Engineering: How Modular Hotels Are Engineered for Fast Construction | Apex Grid",
     description: "Modular hotel engineering covers stacked module structural design, guest-room acoustics, corridor MEP distribution, and factory-to-site tolerance control.",
     h1: "How Are Modular Hotels Engineered for Fast Construction?",
     answer: "Modular hotel engineering is the design of hotels built from factory-finished guest room modules — typically one or two rooms per module, complete with bathrooms, finishes, and MEP rough-in — stacked and stitched together on site. The engineering case is speed: a modular hotel can open months ahead of a conventional build, and in hospitality, months of room revenue pay for a lot of engineering. The technical challenges are stacking tolerance over six to ten stories, acoustic separation between rooms that guests will absolutely notice, and corridor distribution of plumbing, electrical, and fire protection that has to connect cleanly at every module joint. I've seen modular hotels where you can't tell they were built in a factory, and ones where every corridor joint telegraphs through — the difference is engineering rigor at the interfaces.",
