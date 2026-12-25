@@ -477,6 +477,7 @@ export const WAVE_I_ANSWER_PAGES: Phase0AeoPage[] = [
       },
     ],
     extraLinks: [
+      { label: "industrial structural engineering", href: "/industries/industrial-warehouse/structural-engineering/" },
       { label: "Do I need a structural engineer?", href: "/answers/do-i-need-a-structural-engineer/" },
       { label: "How much does structural engineering cost?", href: "/answers/how-much-does-structural-engineering-cost/" },
       { label: "Retaining wall engineering cost", href: "/answers/retaining-wall-engineering-cost/" },

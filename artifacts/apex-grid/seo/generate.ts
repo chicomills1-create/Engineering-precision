@@ -8897,6 +8897,18 @@ function industryDisciplinePage(page: IndustryDisciplinePage): string {
       ? [...siblings, extraSibling]
       : siblings;
 
+  // Wave-1 industrial facilities cure: the rotation window above never
+  // pairs the industrial-warehouse MEP page with the structural page (the
+  // carrier sits behind it in the rotation), so add the packet's
+  // exact-phrase link in this section's linkrow for that one page only.
+  // The carrier card itself is not appended: the carrier entry's H1
+  // carries the "for" variant of the phrase, and the packet specifies
+  // the "of" anchor verbatim.
+  const industrialFacilitiesLink =
+    page.segments.join("/") === "industrial-warehouse/mep-engineering"
+      ? `<a href="/industries/industrial-warehouse/structural-engineering/">structural engineering of industrial facilities</a>`
+      : "";
+
   // Derive keyword hints from industry slug words + discipline label words
   const industryWords = page.industrySlug.split("-");
   const disciplineWords = page.disciplineLabel.toLowerCase().split(/[\s-]+/);
@@ -8962,7 +8974,7 @@ ${siblings.length ? `<section class="block"><div class="container">
   <div class="grid2">
   ${siblingCards.map((s) => `<a class="card" href="${getIndustryDisciplineUrl(s)}"><div class="label">${esc(s.kicker)}</div><h3>${esc(s.h1)}</h3><p>${esc(s.lede.slice(0, 120))}…</p></a>`).join("")}
   </div>
-  <div class="linkrow" style="margin-top:20px"><a href="${industryRootUrl(page.industrySlug)}">Back to ${esc(toTitle(page.industrySlug))} Engineering</a></div>
+  <div class="linkrow" style="margin-top:20px"><a href="${industryRootUrl(page.industrySlug)}">Back to ${esc(toTitle(page.industrySlug))} Engineering</a>${industrialFacilitiesLink}</div>
 </div></section>` : ""}
 
 ${glossaryTerms.length ? `<section class="block"><div class="container">
@@ -10277,6 +10289,12 @@ function disciplineHubPage(hub: DisciplineHub): string {
         <p>Broadcast masts run to 2,000 feet, carry high-power antennas serving whole markets, and sit in a higher TIA-222 structural class than cellular sites. Our <a href="/answers/broadcast-tower-engineering/">broadcast tower engineering</a> answer sets out that scope: heavy antenna and transmission-line loading, candelabra top configurations, FAA obstruction lighting and marking, and RF safety coordination for the high-power environment.</p>
       </div></section>`
     : "";
+  const structuralIndustrial = hub.slug === "structural-engineering"
+    ? `<section class="section section--light"><div class="container container--narrow">
+        <h2>Industrial Buildings Carry <em>Different Loads</em></h2>
+        <p>Manufacturing and warehouse structures are sized by what happens inside them — heavy floor loads, crane systems, mezzanines, equipment anchorage, and high-bay structural systems. Our <a href="/industries/industrial-warehouse/structural-engineering/">structural engineering of industrial facilities</a> page sets out that scope: tilt-up and steel primary structure, slabs engineered for forklift and racking loads, and foundations sized for the equipment the plant runs.</p>
+      </div></section>`
+    : "";
 
   const body = `
     <div class="hero hero--page">
@@ -10315,6 +10333,7 @@ ${structuralSupport}
 ${structuralChurches}
 ${structuralFacade}   
 ${structuralBroadcast}
+${structuralIndustrial}
 ${R31_DISCIPLINE_SECTIONS[hub.slug] ?? ""}
 ${residualsFaqSection(hub.faqs)}
 
