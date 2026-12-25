@@ -154,7 +154,7 @@ export const LOCATION_SERVICE_PAGES: LocationServicePage[] = [
     stateSlug: "arizona", stateName: "Arizona", stateAbbrev: "AZ",
     citySlug: "scottsdale", cityName: "Scottsdale", county: "Maricopa County",
     serviceSlug: "structural-engineering",
-    title: "Structural Engineer Scottsdale, AZ | Apex Grid Engineering",
+    title: "Structural Calculations and Drawings in Scottsdale, AZ | Structural Engineer Scottsdale | Apex Grid",
     h1: "Structural Engineering in Scottsdale",
     kicker: "Scottsdale, AZ · Structural Engineering",
     lede: "Scottsdale structural engineering spans custom luxury residences, commercial developments, and existing-building modifications — with engineering that navigates the City of Scottsdale's detailed review process and desert soil conditions.",

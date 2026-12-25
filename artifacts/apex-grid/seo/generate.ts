@@ -9154,6 +9154,15 @@ function arlingtonBatchSection(page: LocationServicePage): string {
 </div></section>`;
 }
 
+/** Wave-1 A25 cure: "structural calculations and drawings" carriage on the
+ *  Scottsdale structural carrier (was x1 deep-body; Scottsdale forms x0).
+ *  First block under the H1 only; the Scottsdale MEP carrier (R31 pilot
+ *  page C1) is a different data entry and is NOT touched, and this block
+ *  carries no links. Copy of record: wave-1 packet A25. */
+function scottsdaleStructuralCalcsFirstBlock(): string {
+  return `<p class="lede">A calc package is the part of a submittal a reviewer can actually check, so ours are built to be checked. Apex Grid produces structural calculations and drawings for Scottsdale custom homes, remodels, and commercial work: a complete calc book — gravity, lateral, and foundation packages — behind drawings sealed by a licensed Arizona PE, all engineered from your architectural and geotechnical records. City of Scottsdale reviewers get member-by-member math instead of a stamp and a promise, which is why the structural calculations Scottsdale projects leave this desk carrying rarely come back for arithmetic. Priced in writing, delivered in days, veteran-owned.</p>`;
+}
+
 function locationServicePage(page: LocationServicePage, city?: CityData): string {
   const url = `/locations/${page.stateSlug}/${page.citySlug}/${page.serviceSlug}/`;
   const cityUrl = `/locations/${page.stateSlug}/${page.citySlug}/`;
@@ -9193,7 +9202,7 @@ function locationServicePage(page: LocationServicePage, city?: CityData): string
     <div class="hero hero--page">
       <div class="hero-inner">
         <div class="kicker">${esc(page.kicker)}</div>
-        <h1>${esc(page.h1)}</h1>
+        <h1>${esc(page.h1)}</h1>${page.stateSlug === "arizona" && page.citySlug === "scottsdale" && page.serviceSlug === "structural-engineering" ? "\n        " + scottsdaleStructuralCalcsFirstBlock() : ""}
         <p class="lede">Apex Grid Engineering provides ${esc(toTitle(page.serviceSlug))} in ${esc(page.cityName)}, ${esc(page.stateName)} — a veteran-owned firm with 10+ licensed PEs; quotes land within 12–24 hours on qualifying scopes. ${esc(page.lede)}</p>
         <a class="btn btn--primary" href="/contact/">Request a Proposal</a>
       </div>
