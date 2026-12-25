@@ -5166,6 +5166,9 @@ function phoenixStructuralServicesFirstBlock(): string {
 function phoenixCivilServicesFirstBlock(): string {
   return `<p class="lede">A Phoenix site lives or dies on its civil package: grading, drainage, retention, and utilities, all reviewed against MAG standards before the first permit moves. Apex Grid provides civil engineering design services that treat the site as one system — site civil design Phoenix developers can submit without a redesign cycle, engineered from your survey and records and coordinated with the structural and MEP sets under the same roof. Desert retention is sized for real monsoon flows, utility layouts arrive reconciled with the building design, and the City of Phoenix site-plan and grading path is built into the schedule from the first sketch. One sealed package, priced in writing, delivered in days instead of months — veteran-owned and licensed in 49 states.</p>`;
 }
+function tucsonMepServicesFirstBlock(): string {
+  return `<p class="lede">Tucson's second-metro pace still runs on first-metro engineering capacity — that is the gap Apex Grid closes. We deliver MEP engineering services for Tucson commercial, medical, and lab projects: mechanical, electrical, and plumbing designed as one coordinated, PE-stamped set from your records, built for desert design conditions and the City of Tucson and Pima County submittal path your project will actually take. It is MEP engineering Tucson owners can schedule around — research and healthcare stock near the university gets the ventilation and service rigor it demands without a Phoenix-sized queue. Veteran-owned, licensed in 49 states, priced in writing, and turned around in days — not months.</p>`;
+}
 function phoenixExactPhraseSection(): string {
   return `<section class="section section--white">
   <div class="container container--narrow">
@@ -15724,7 +15727,7 @@ function cityServicePage(state: StateData, city: CityData, svc: ServiceDef, sibl
 ${breadcrumb(crumbs)}
 <section class="hero"><div class="container">
   <p class="kicker">${esc(city.name)}, ${esc(state.abbrev)} · Licensed Professional Engineering</p>
-  <h1>${esc(svc.h1)} <span class="dim">in ${esc(city.name)}</span></h1>${state.slug === "arizona" && city.slug === "phoenix" && svc.slug === "mep-engineering" ? "\n" + phoenixMepServicesFirstBlock() : ""}${state.slug === "arizona" && city.slug === "phoenix" && svc.slug === "structural-engineering" ? "\n" + phoenixStructuralServicesFirstBlock() : ""}${state.slug === "arizona" && city.slug === "phoenix" && svc.slug === "civil-engineering" ? "\n" + phoenixCivilServicesFirstBlock() : ""}
+  <h1>${esc(svc.h1)} <span class="dim">in ${esc(city.name)}</span></h1>${state.slug === "arizona" && city.slug === "phoenix" && svc.slug === "mep-engineering" ? "\n" + phoenixMepServicesFirstBlock() : ""}${state.slug === "arizona" && city.slug === "phoenix" && svc.slug === "structural-engineering" ? "\n" + phoenixStructuralServicesFirstBlock() : ""}${state.slug === "arizona" && city.slug === "phoenix" && svc.slug === "civil-engineering" ? "\n" + phoenixCivilServicesFirstBlock() : ""}${state.slug === "arizona" && city.slug === "tucson" && svc.slug === "mep-engineering" ? "\n" + tucsonMepServicesFirstBlock() : ""}
   <p class="lede">${esc(answerLede(svc, city.name, state.abbrev, city.ahj.office))}</p>
 </div></section>
 ${familyVisual("location", `Service location shown: ${city.name}, ${state.name}.`)}
@@ -15807,7 +15810,7 @@ ${R31_CITY_SERVICE_SECTIONS[`${state.slug}/${city.slug}/${svc.slug}`] ?? ""}
 </div></section>`;
 
   return htmlShell({
-    title: state.slug === "arizona" && city.slug === "phoenix" && svc.slug === "mep-engineering" ? "MEP Engineering Services in Phoenix, AZ | MEP Engineering Firm Phoenix | Apex Grid" : state.slug === "arizona" && city.slug === "phoenix" && svc.slug === "structural-engineering" ? "Structural Engineering Services in Phoenix, AZ | Structural Design Services Phoenix | Apex Grid" : state.slug === "arizona" && city.slug === "phoenix" && svc.slug === "civil-engineering" ? "Civil Engineering Design Services in Phoenix, AZ | Civil Engineer Phoenix AZ | Apex Grid" : `Best ${svc.shortName} Engineer in ${city.name} | Fast Turnaround | Apex Grid Engineering`,
+    title: state.slug === "arizona" && city.slug === "tucson" && svc.slug === "mep-engineering" ? "MEP Engineering Services in Tucson, AZ | MEP Design Tucson | Apex Grid" : state.slug === "arizona" && city.slug === "phoenix" && svc.slug === "mep-engineering" ? "MEP Engineering Services in Phoenix, AZ | MEP Engineering Firm Phoenix | Apex Grid" : state.slug === "arizona" && city.slug === "phoenix" && svc.slug === "structural-engineering" ? "Structural Engineering Services in Phoenix, AZ | Structural Design Services Phoenix | Apex Grid" : state.slug === "arizona" && city.slug === "phoenix" && svc.slug === "civil-engineering" ? "Civil Engineering Design Services in Phoenix, AZ | Civil Engineer Phoenix AZ | Apex Grid" : `Best ${svc.shortName} Engineer in ${city.name} | Fast Turnaround | Apex Grid Engineering`,
     description: `Licensed ${svc.name.toLowerCase()} for ${city.name}, ${state.abbrev} commercial projects. Permits through ${city.ahj.office}; designed to the ${city.codes.building.split(",")[0].split("(")[0].trim()} with local amendments.`,
     canonical: `${SITE}${url}`,
     schemaJson: [orgSchema, svcSchema, faqSchema, breadcrumbSchema(crumbs)],
