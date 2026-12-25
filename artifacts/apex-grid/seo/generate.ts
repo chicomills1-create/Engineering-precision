@@ -3885,7 +3885,7 @@ function phase1MetroServicePage(metro: Phase1Metro, service: Phase1ServiceSlug):
    * gated to the las-vegas-henderson-north-las-vegas-nv / mep-engineering carrier only. */
   const body = `<main data-phase1="true">
 ${breadcrumb(crumbs)}
-<section class="hero"><div class="container"><p class="kicker">${esc(label)} · ${esc(metro.representativeCity)} metro</p><h1>${esc(label)} for the ${esc(metro.metroName)} Metro</h1>${metro.slug === "las-vegas-henderson-north-las-vegas-nv" && service === "mep-engineering" ? `<p class="lede">MEP documentation Las Vegas reviewers approve lives or dies on coordination. The set a reviewer in Las Vegas, Henderson, or North Las Vegas can approve is not three separate drawing packages — it is one record: load calculations that match the panel schedules, duct layouts that clear the plumbing vents, equipment schedules that match the specifications, and every sheet stamped by a licensed PE. Apex Grid builds MEP documentation for Las Vegas projects from your architectural backgrounds and equipment lists, cross-checks the trades against each other before issue, and turns the package around in days rather than months — priced in writing before design begins.</p>` : ""}<p class="lede">${esc(phase1ServiceSummaries[service])} Apex Grid is a veteran-owned firm — 20+ engineers, 10+ licensed PEs, rated 5.0 stars on Google — delivering coordinated, PE-stamped documents for ${esc(metro.metroName)} projects, with same-day quotes on qualifying scopes.</p><p class="note">By ${esc(PHASE1_AUTHOR)}</p></div></section>
+<section class="hero"><div class="container"><p class="kicker">${esc(label)} · ${esc(metro.representativeCity)} metro</p><h1>${esc(label)} for the ${esc(metro.metroName)} Metro</h1>${metro.slug === "las-vegas-henderson-north-las-vegas-nv" && service === "mep-engineering" ? `<p class="lede">MEP documentation Las Vegas reviewers approve lives or dies on coordination. The set a reviewer in Las Vegas, Henderson, or North Las Vegas can approve is not three separate drawing packages — it is one record: load calculations that match the panel schedules, duct layouts that clear the plumbing vents, equipment schedules that match the specifications, and every sheet stamped by a licensed PE. Apex Grid builds MEP documentation for Las Vegas projects from your architectural backgrounds and equipment lists, cross-checks the trades against each other before issue, and turns the package around in days rather than months — priced in writing before design begins.</p>` : ""}<p class="lede">${esc(phase1ServiceSummaries[service])} Apex Grid is a veteran-owned firm — 20+ engineers, 10+ licensed PEs, rated 5.0 stars on Google — delivering coordinated, PE-stamped documents for ${esc(metro.metroName)} projects, with same-day quotes on qualifying scopes.</p>${metro.slug === "evansville-in" && service === "mep-engineering" ? evansvilleMepFirstBlock() : ""}<p class="note">By ${esc(PHASE1_AUTHOR)}</p></div></section>
 ${familyVisual(motifForText(label), `Service location shown: ${metro.representativeCity}, ${metro.representativeState}.`)}
 <section class="block"><div class="container"><h2>${esc(details.heading)}</h2><div class="prose">${details.paragraphs.map((paragraph) => `<p>${esc(paragraph)}</p>`).join("")}</div></div></section>
 <section class="block"><div class="container"><h2>Scope and <em>intake evidence</em></h2><div class="prose"><p>${esc(metro.editorial.deliveryLens)}</p><ul class="scope">${details.bullets.map((bullet) => `<li>${esc(bullet)}</li>`).join("")}</ul></div></div></section>
@@ -3906,7 +3906,7 @@ ${phase0FaqMarkup(faqs)}
     areaServed: { "@type": "Place", name: metro.metroName },
   };
   return phase1Html(htmlShell({
-    title: `${label} ${metro.representativeCity} | PE-Stamped, Same-Day Quotes | Apex Grid`,
+    title: metro.slug === "evansville-in" && service === "mep-engineering" ? "MEP Engineering in Evansville, IN | PE-Stamped, Same-Day Quotes | Apex Grid" : `${label} ${metro.representativeCity} | PE-Stamped, Same-Day Quotes | Apex Grid`,
     description: `${label} for the ${metro.metroName} metro — PE-stamped documents from a veteran-owned firm with 10+ licensed PEs and 20+ engineers. Same-day quotes on qualifying scopes.`,
     canonical: `${SITE}${url}`,
     schemaJson: [serviceSchema, phase0FaqSchema(faqs), breadcrumbSchema(crumbs)],
@@ -5640,6 +5640,16 @@ function brookingsMepFirstBlock(): string {
  *  batch4-south-carolina.ts. */
 function rockHillMepFirstBlock(): string {
   return `<h2>MEP Engineer Rock Hill: One Set, Stamped and Coordinated</h2><p>What an MEP engineering company Rock Hill owners actually need is not three consultants — it is one coordinated mechanical, electrical, and plumbing package, designed from your records and stamped by a licensed PE. MEP engineering Rock Hill SC scopes we design and stamp include tenant improvements, restaurants, retail fit-outs, and light commercial new construction. Apex Grid is veteran-owned, licensed in 49 states, priced in writing at intake, and worked in days not months.</p>`;
+}
+
+/** Monopoly Wave-1 (2026-12-24): "mep engineering evansville in" (#9)
+ *  — title + first-block repair on the Evansville metro MEP carrier.
+ *  This block renders as the first content block under the H1 (inside
+ *  the hero, immediately after the lede), gated in
+ *  phase1MetroServicePage() to evansville-in/mep-engineering only.
+ *  The title repair rides the same function's gated title. */
+function evansvilleMepFirstBlock(): string {
+  return `<h2>MEP Engineering in Evansville, IN, Delivered as One Coordinated Set</h2><p>If you are hiring for MEP engineering in Evansville, IN, send the architectural backgrounds and equipment information you already have. Apex Grid Engineering designs the mechanical, electrical, and plumbing systems together, reconciles loads against schedules before issue, and seals the finished set for permit under the responsible licensed PE. We are a veteran-owned firm with licensed PEs in 49 states, and we quote qualifying scopes the same day we receive a complete package. Owners, architects, and contractors get design and PE stamping only, worked from client-provided records — in days, not months, and priced to be the best-value option in the market. Tell us the deadline the permit set has to meet, and we will confirm scope, licensure, and turnaround before design begins.</p>`;
 }
 
 /** Climb Landing Wave (2026-11-26): SD state MEP page support for
