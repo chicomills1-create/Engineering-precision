@@ -6633,6 +6633,17 @@ function carrollStructuralSection(): string {
 </div></section>`;
 }
 
+/** Wave-1 monopoly (2026-12-25): "mepf services in nebraska" #8 \u2014
+ *  the Columbus city page carries the state-level query, but its existing
+ *  MEPF comparison paragraph sat mid-page in the Services section. Cure:
+ *  promote that existing paragraph (moved, not duplicated) to the first
+ *  block under the H1, and carry the phrase in the title. H1 unchanged. */
+function columbusMepfFirstBlock(): string {
+  return `<section class=\"block\"><div class=\"container\">
+  <div class=\"prose\"><p>For owners comparing MEPF services in Nebraska, Apex Grid coordinates mechanical, electrical, plumbing, and fire protection design for Columbus projects as one permit-ready package.</p></div>
+</div></section>`;
+}
+
 const CARROLL_DEFENSE_SOURCE_SLUGS = new Set([
   "lidderdale", "willey", "halbur", "glidden",
 ]);
@@ -7320,7 +7331,7 @@ ${state.slug === "georgia" && city.slug === "sandy-springs" ? `  <p class="lede"
 ${state.slug === "arizona" && city.slug === "casa-grande" ? `  <p class="lede">Most owners who find this page searched one of two ways — MEP engineering firm Casa Grande or MEP engineer Casa Grande — and both searches land on the same deliverable: one coordinated mechanical, electrical, and plumbing package, designed from your records and stamped by a licensed PE. Apex Grid prices that package in writing before design starts, works it on a days-not-months clock, and stands behind it through permit review in Casa Grande.</p>` : ""}
 ${state.slug === "colorado" && city.slug === "broomfield" ? `  <p class="lede">If you are comparing every MEP engineering firm Broomfield has on offer, compare the deliverable, not the pitch: one coordinated, PE-stamped mechanical, electrical, and plumbing set, designed from your records, priced in writing before work starts, and turned around in days instead of months. That is the standard Apex Grid Engineering — veteran-owned, licensed in 49 states — holds on every Broomfield scope.</p>` : ""}
 </div></section>
-${state.slug === "texas" && city.slug === "rockwall" ? rockwallExactPhraseSection() : ""}${state.slug === "iowa" && city.slug === "carroll" ? carrollStructuralFirstBlock() : ""}${familyVisual("location", `Service location shown: ${city.name}, ${state.name}.`)}
+${state.slug === "texas" && city.slug === "rockwall" ? rockwallExactPhraseSection() : ""}${state.slug === "iowa" && city.slug === "carroll" ? carrollStructuralFirstBlock() : ""}${state.slug === "nebraska" && city.slug === "columbus" ? columbusMepfFirstBlock() : ""}${familyVisual("location", `Service location shown: ${city.name}, ${state.name}.`)}
 <section class="block"><div class="container">
   <h2>One Organization, <em>Connected Delivery</em></h2>
   <div class="grid3">
@@ -7338,7 +7349,7 @@ ${availableVerticals
   ${faqs.map((faq) => `<details><summary>${esc(faq.q)}</summary><div class="a">${esc(faq.a)}</div></details>`).join("")}
 </div></section>
 <section class="block"><div class="container">
-  <h2>Services for <em>${esc(city.name)}</em> Projects</h2>${state.slug === "nebraska" && city.slug === "columbus" ? `<div class="prose"><p>For owners comparing MEPF services in Nebraska, Apex Grid coordinates mechanical, electrical, plumbing, and fire protection design for Columbus projects as one permit-ready package.</p></div>` : ""}
+  <h2>Services for <em>${esc(city.name)}</em> Projects</h2>
   <div class="grid2">
   ${SERVICES.map(
     (s) => `<a class="card" href="/locations/${state.slug}/${s.slug}/"><div class="label">${esc(s.shortName)}</div><h3>${esc(s.name)} in ${esc(state.name)}</h3><p>${esc(s.intro)}</p></a>`,
@@ -7453,7 +7464,7 @@ ${R31_CITYLITE_SECTIONS[`${state.slug}/${city.slug}`] ?? ""}
 </div></section>`;
 
   return htmlShell({
-    title: state.slug === "texas" && city.slug === "rockwall" ? "MEP Engineer in Rockwall, TX — Structural, Civil & MEP Services | Apex Grid" : state.slug === "georgia" && city.slug === "roswell" ? "MEP Engineer in Roswell, GA | Permit-Ready, PE-Sealed MEP Plans — Apex Grid Engineering" : state.slug === "georgia" && city.slug === "sandy-springs" ? "MEP Engineer in Sandy Springs, GA | PE-Stamped MEP Engineering | Apex Grid" : state.slug === "colorado" && city.slug === "broomfield" ? "Engineering Services in Broomfield, CO | MEP Engineering Firm Broomfield | Apex Grid" : state.slug === "colorado" && city.slug === "montrose" ? "Civil Engineering in Montrose, CO | MEP, Structural & Energy | Apex Grid" : `Engineering Services in ${city.name}, ${state.abbrev} | MEP, Structural, Civil | Apex Grid`,
+    title: state.slug === "texas" && city.slug === "rockwall" ? "MEP Engineer in Rockwall, TX — Structural, Civil & MEP Services | Apex Grid" : state.slug === "georgia" && city.slug === "roswell" ? "MEP Engineer in Roswell, GA | Permit-Ready, PE-Sealed MEP Plans — Apex Grid Engineering" : state.slug === "georgia" && city.slug === "sandy-springs" ? "MEP Engineer in Sandy Springs, GA | PE-Stamped MEP Engineering | Apex Grid" : state.slug === "colorado" && city.slug === "broomfield" ? "Engineering Services in Broomfield, CO | MEP Engineering Firm Broomfield | Apex Grid" : state.slug === "colorado" && city.slug === "montrose" ? "Civil Engineering in Montrose, CO | MEP, Structural & Energy | Apex Grid" : state.slug === "nebraska" && city.slug === "columbus" ? "MEPF Services in Nebraska \u2014 Engineering in Columbus, NE | MEP, Structural, Civil | Apex Grid" : `Engineering Services in ${city.name}, ${state.abbrev} | MEP, Structural, Civil | Apex Grid`,
     description: state.slug === "georgia" && city.slug === "roswell" ? "MEP engineer in Roswell, GA: mechanical, electrical & plumbing engineered as one coordinated set — GA-400 corridor tenant improvements, medical-office build-outs, Canton Street restaurant work — designed from your records and sealed by licensed PEs. Design & PE stamping only; no site visits." : `MEP, structural & civil engineering in ${city.name}, ${state.abbrev} — PE-stamped, permit-ready drawings designed to the ${state.buildingCode.baseCode}. Veteran-owned firm with 10+ licensed PEs; same-day quotes on qualifying scopes.`,
     canonical: `${SITE}/locations/${state.slug}/${city.slug}/`,
     schemaJson: [orgSchema, svcSchema, faqSchema, breadcrumbSchema(crumbs)],
