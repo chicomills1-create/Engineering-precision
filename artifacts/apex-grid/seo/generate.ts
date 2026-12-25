@@ -5157,6 +5157,9 @@ function scottsdaleExactPhraseSection(): string {
     </section>`;
 }
 
+function phoenixMepServicesFirstBlock(): string {
+  return `<p class="lede">Phoenix commercial projects do not wait on engineering, and neither do we. Apex Grid delivers MEP engineering services built for the Valley's pace: mechanical, electrical, and plumbing designed as one coordinated, PE-stamped set from your architectural records — load calculations, panel schedules, and equipment selections a plan reviewer can check in one pass. Our Phoenix sets are engineered for 115-degree cooling design days and APS and SRP service coordination from the first sketch, so what reaches the City of Phoenix is ready to be approved. That is why owners comparing every MEP engineering firm Phoenix has on offer end up here: veteran-owned, licensed in 49 states, priced in writing before work starts, and turned around in days — not months.</p>`;
+}
 function phoenixExactPhraseSection(): string {
   return `<section class="section section--white">
   <div class="container container--narrow">
@@ -15716,6 +15719,7 @@ ${breadcrumb(crumbs)}
 <section class="hero"><div class="container">
   <p class="kicker">${esc(city.name)}, ${esc(state.abbrev)} · Licensed Professional Engineering</p>
   <h1>${esc(svc.h1)} <span class="dim">in ${esc(city.name)}</span></h1>
+${state.slug === "arizona" && city.slug === "phoenix" && svc.slug === "mep-engineering" ? phoenixMepServicesFirstBlock() : ""}
   <p class="lede">${esc(answerLede(svc, city.name, state.abbrev, city.ahj.office))}</p>
 </div></section>
 ${familyVisual("location", `Service location shown: ${city.name}, ${state.name}.`)}
@@ -15798,7 +15802,7 @@ ${R31_CITY_SERVICE_SECTIONS[`${state.slug}/${city.slug}/${svc.slug}`] ?? ""}
 </div></section>`;
 
   return htmlShell({
-    title: `Best ${svc.shortName} Engineer in ${city.name} | Fast Turnaround | Apex Grid Engineering`,
+    title: state.slug === "arizona" && city.slug === "phoenix" && svc.slug === "mep-engineering" ? "MEP Engineering Services in Phoenix, AZ | MEP Engineering Firm Phoenix | Apex Grid" : `Best ${svc.shortName} Engineer in ${city.name} | Fast Turnaround | Apex Grid Engineering`,
     description: `Licensed ${svc.name.toLowerCase()} for ${city.name}, ${state.abbrev} commercial projects. Permits through ${city.ahj.office}; designed to the ${city.codes.building.split(",")[0].split("(")[0].trim()} with local amendments.`,
     canonical: `${SITE}${url}`,
     schemaJson: [orgSchema, svcSchema, faqSchema, breadcrumbSchema(crumbs)],
