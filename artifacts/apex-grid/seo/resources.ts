@@ -761,14 +761,14 @@ const BASE_RESOURCE_ARTICLES: ResourceArticle[] = [
 
   {
     slug: "mep-tenant-improvement",
-    title: "What MEP Engineering Is Required for a Tenant Improvement? | Apex Grid",
-    description: "Tenant improvements almost always require MEP engineering. Here's what disciplines are typically involved, what documents are needed, and how to keep the permit on schedule.",
+    title: "Tenant Improvement MEP Engineer: What MEP a TI Requires | Apex Grid",
+    description: "Tenant improvements almost always require MEP engineering. And nearly all of them require a tenant improvement mep engineer to scope what changes. Here's what disciplines are typically involved, what documents are needed, and how to keep the permit on schedule.",
     h1: "What MEP Engineering Is Required for a Tenant Improvement?",
     tag: "MEP Engineering",
     minutes: 8,
     html: `
 <h2>TIs Are the Most Common MEP Project Type</h2>
-<p>Commercial tenant improvement projects — new tenants moving into existing space, business expansions, building renovations — represent the most common category of commercial construction. And nearly all of them require a tenant improvement mep engineer to scope what changes. Here's how to understand what's needed for your TI.</p>
+<p>Commercial tenant improvement projects — new tenants moving into existing space, business expansions, building renovations — represent the most common category of commercial construction. Here's how to understand what's needed for your TI.</p>
 
 <h2>Mechanical Engineering for TIs</h2>
 <p>The mechanical scope depends on what's changing. Common TI mechanical scope includes:</p>
