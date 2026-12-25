@@ -5618,6 +5618,18 @@ function brookingsEngineerSection(): string {
 </div></section>`;
 }
 
+/** First-Fire #13 (2026-12-24): "mep engineering brookings sd" (#4) +
+ *  "mep engineer brookings" (#8) — title + first-block repair on the
+ *  Brookings MEP child. This passage renders as the first content block
+ *  under the H1 (inside the hero, immediately after the lede), gated in
+ *  batch2ServicePage() to south-dakota/brookings/mep-engineering only.
+ *  The title repair rides the service record in batch4-south-dakota.ts;
+ *  brookingsCarrierSection / brookingsEngineerSection carriage is
+ *  untouched. */
+function brookingsMepFirstBlock(): string {
+  return `<p class="lede">MEP engineering Brookings SD scopes we design and stamp include campus, retail, office, and light industrial buildings across the city — and every one starts with the building's records, not a road trip. Apex Grid designs mechanical, electrical, and plumbing systems for Brookings commercial projects from your backgrounds and equipment schedules, then stamps the coordinated set with a licensed PE. An MEP engineer Brookings owners can reach without a regional-office queue: veteran-owned, licensed in 49 states, priced in writing at intake, and worked on a days-not-months schedule through permit review.</p>`;
+}
+
 /** Climb Landing Wave (2026-11-26): SD state MEP page support for
  *  "mep engineer brookings" — prose exact anchor ADDED alongside the
  *  state page's existing "MEP engineer in Brookings" cross-link
@@ -10777,7 +10789,7 @@ function batch2ServicePage(
   const sourceLinks = batch2SourceLinks(sources);
   const body = `<main>
 ${breadcrumb(crumbs)}
-<section class="hero"><div class="container"><p class="kicker">${esc(service.kicker)}</p><h1>${esc(service.h1)}</h1><p class="lede">${esc(batch2AnswerLede(expansion, metro, service))} ${esc(service.lede)}</p></div></section>
+<section class="hero"><div class="container"><p class="kicker">${esc(service.kicker)}</p><h1>${esc(service.h1)}</h1><p class="lede">${esc(batch2AnswerLede(expansion, metro, service))} ${esc(service.lede)}</p>${expansion.stateSlug === "south-dakota" && metro.slug === "brookings" && service.serviceSlug === "mep-engineering" ? brookingsMepFirstBlock() : ""}</div></section>
 ${familyVisual(motifForText(service.h1), `Service location shown: ${metro.name}, ${expansion.stateName}.`)}
 <section class="block"><div class="container"><h2>Permit <em>authority</em></h2><div class="prose"><p>${esc(service.permitAuthority)}</p></div></div></section>
 <section class="block"><div class="container"><h2>Code <em>context</em></h2><div class="prose"><p>${esc(service.codeContext)}</p></div></div></section>
