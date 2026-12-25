@@ -299,7 +299,7 @@ const CTR_OVERRIDES: Record<string, CtrOverride> = {
     areaServed: "California, Oregon, Washington",
   },
   "/locations/iowa/carroll/": {
-    title: "Structural, Civil & MEP Engineers in Carroll, IA \u2014 PE-Stamped Drawings | Apex Grid",
+    title: "Carroll, IA Structural Engineering & Civil Engineer Services \u2014 PE-Stamped Drawings | Apex Grid",
     description: "PE-stamped structural, civil and MEP drawings for Carroll and Carroll County projects \u2014 permit-ready, designed to the IBC with Iowa amendments. Same-day quotes on qualifying scopes.",
     titleB: "Engineering Services in Carroll, IA | MEP, Structural, Civil | Apex Grid",
     descriptionB: "MEP, structural & civil engineering in Carroll, IA \u2014 PE-stamped, permit-ready drawings designed to the IBC with Iowa amendments; adoption reach varies by jurisdiction. Veteran-owned firm with 10+ licensed PEs; same-day quotes on qualifying scopes.",

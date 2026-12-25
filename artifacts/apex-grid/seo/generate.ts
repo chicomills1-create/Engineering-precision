@@ -6615,10 +6615,19 @@ function pearlandMepSection(): string {
 </div></section>`;
 }
 
-function carrollStructuralSection(): string {
+/** Wave-1 Carroll cure: the structural scope heading + opening sentence,
+ *  promoted to directly under the H1 (mirrors the Rockwall promotion);
+ *  the remainder of the section stays at its mid-page position. */
+function carrollStructuralFirstBlock(): string {
   return `<section class="block"><div class="container">
   <h2>The <em>Carroll IA Structural Engineering</em> Scope, in One Pass</h2>
-  <div class="prose"><p>Carroll IA structural engineering covers the frames, foundations, and load paths behind commercial, institutional, and agricultural-industrial buildings. It is the structural portion of the MEP, structural, civil, and energy-code services Apex Grid provides for Carroll projects.</p>
+  <div class="prose"><p>Carroll IA structural engineering covers the frames, foundations, and load paths behind commercial, institutional, and agricultural-industrial buildings.</p></div>
+</div></section>`;
+}
+
+function carrollStructuralSection(): string {
+  return `<section class="block"><div class="container">
+  <div class="prose"><p>It is the structural portion of the MEP, structural, civil, and energy-code services Apex Grid provides for Carroll projects.</p>
   <p>A Carroll IA structural engineering review begins with the available drawings, surveys, and project records. Apex evaluates the proposed structural work, documented existing conditions, applicable design loads, and permitting requirements to establish what engineering is needed. Design and professional sealing are performed from the project information supplied, without Apex conducting site visits or field inspections.</p>
   <p>Send the project drawings and supporting information, and Apex can scope the Carroll IA structural engineering work against the submitted materials \u2014 identifying what may be ready for professional review and sealing, what requires additional design or documentation, and the proposed fee and schedule.</p></div>
 </div></section>`;
@@ -7305,13 +7314,13 @@ function cityLitePage(state: StateData, city: DirectoryCity, siblings: Directory
 ${breadcrumb(crumbs)}
 <section class="hero"><div class="container">
   <p class="kicker">${esc(state.name)} Service Area</p>
-${state.slug === "texas" && city.slug === "rockwall" ? `  <h1>MEP Engineer Services <span class="dim">in Rockwall, TX — Plus Structural &amp; Civil</span></h1>` : `  <h1>Engineering Services <span class="dim">in ${esc(city.name)}, ${esc(state.abbrev)}</span></h1>`}
+${state.slug === "iowa" && city.slug === "carroll" ? `  <h1>Carroll, IA Structural Engineering, Civil &amp; MEP <span class="dim">Services</span></h1>` : state.slug === "texas" && city.slug === "rockwall" ? `  <h1>MEP Engineer Services <span class="dim">in Rockwall, TX — Plus Structural &amp; Civil</span></h1>` : `  <h1>Engineering Services <span class="dim">in ${esc(city.name)}, ${esc(state.abbrev)}</span></h1>`}
   <p class="lede">Licensed MEP, structural, civil, and energy-compliance engineering for ${esc(city.name)} projects${esc(populationContext)} — designed to the ${esc(state.buildingCode.baseCode)} and permitted with the local jurisdiction.${state.slug === "north-dakota" && city.slug === "bismarck" ? " MEP engineering Bismarck ND projects can request through Apex Grid Engineering include mechanical and HVAC design, electrical power and lighting, and plumbing services as applicable to the building and engagement." : ""} We confirm ${esc(city.name)}'s governing code editions and any local amendments with the permit office at project kickoff.</p>
 ${state.slug === "georgia" && city.slug === "sandy-springs" ? `  <p class="lede">The MEP engineer Sandy Springs project teams need is one who turns architectural backgrounds into a permit-ready set without a months-long queue. Apex Grid Engineering is that engineer for Sandy Springs owners, architects, and contractors — a veteran-owned firm whose licensed PEs design and stamp mechanical, electrical, and plumbing systems in 49 states. Send the backgrounds, the equipment schedule, and the deadline. We design from your records, coordinate the three trades against each other before anything is issued, and price the scope in writing up front — most Sandy Springs scopes move from intake to stamped drawings in days, not months.</p>` : ""}
 ${state.slug === "arizona" && city.slug === "casa-grande" ? `  <p class="lede">Most owners who find this page searched one of two ways — MEP engineering firm Casa Grande or MEP engineer Casa Grande — and both searches land on the same deliverable: one coordinated mechanical, electrical, and plumbing package, designed from your records and stamped by a licensed PE. Apex Grid prices that package in writing before design starts, works it on a days-not-months clock, and stands behind it through permit review in Casa Grande.</p>` : ""}
 ${state.slug === "colorado" && city.slug === "broomfield" ? `  <p class="lede">If you are comparing every MEP engineering firm Broomfield has on offer, compare the deliverable, not the pitch: one coordinated, PE-stamped mechanical, electrical, and plumbing set, designed from your records, priced in writing before work starts, and turned around in days instead of months. That is the standard Apex Grid Engineering — veteran-owned, licensed in 49 states — holds on every Broomfield scope.</p>` : ""}
 </div></section>
-${state.slug === "texas" && city.slug === "rockwall" ? rockwallExactPhraseSection() : ""}${familyVisual("location", `Service location shown: ${city.name}, ${state.name}.`)}
+${state.slug === "texas" && city.slug === "rockwall" ? rockwallExactPhraseSection() : ""}${state.slug === "iowa" && city.slug === "carroll" ? carrollStructuralFirstBlock() : ""}${familyVisual("location", `Service location shown: ${city.name}, ${state.name}.`)}
 <section class="block"><div class="container">
   <h2>One Organization, <em>Connected Delivery</em></h2>
   <div class="grid3">
