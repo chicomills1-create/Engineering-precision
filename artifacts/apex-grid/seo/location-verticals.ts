@@ -290,7 +290,7 @@ const CITY_VERTICAL_DEEP_DIVES: Record<string, string> = {
     <p>Rowlett sits on the Lake Ray Hubbard peninsula in Dallas County, and its architecture carries the address. Waterfront and near-water homes in neighborhoods like Dalrock and the Bayside district are designed for views, wind exposure off the lake, and the storm patterns that cross North Texas every spring. An architect in Rowlett, Texas, spends as much time on structure and envelope as on floor plans: expansive Blackland clay moves foundations seasonally, so slab and pier decisions are made with the soils report open, and roof and glazing choices are checked against wind-driven rain off the water.</p>
     <p>The project types that fill a Rowlett practice are consistent: custom single-family homes and lake houses; additions and whole-house renovations in the established neighborhoods along Miller Road and Rowlett Road; small commercial and restaurant work on the Lakeview Parkway corridor; and civic and worship facilities serving one of the fastest-growing suburbs in the Dallas\u2013Fort Worth metroplex. Each type passes through Dallas County and City of Rowlett permitting, where a complete, coordinated set \u2014 architecture, structural, and MEP drawn to the same grid \u2014 is what keeps a review on schedule.</p>
     <p>That coordination is the pattern behind this firm's Rowlett work: the architect, the structural engineer, and the MEP designer work from one model, so the lake house's window wall is engineered as it is drawn, the restaurant's rooftop units land on structure that was designed for them, and the permit set goes in once. Buyers comparing an architect in Rowlett, Texas, should ask who engineers the design, how foundations are handled on local clay, and whether the same team carries the project from first sketch to sealed construction documents.</p>
-    <p>Choosing an architect Rowlett Texas owners can hold to one standard \u2014 a permit set that clears the City of Rowlett and Dallas County in one coordinated pass \u2014 is the decision this page exists to support. The architect Rowlett Texas projects are bought against is the one who designs with the soils report, the wind exposure, and the review calendar open at the same time: architecture, structural, and MEP in one model, sealed construction documents that answer the reviewer before the comment letter is written. That is the working definition of an architect Rowlett Texas teams scope against here \u2014 lake, clay, and county handled inside the design, not discovered after it.</p>
+    <p>The architect Rowlett Texas projects are bought against is the one who designs with the soils report, the wind exposure, and the review calendar open at the same time: architecture, structural, and MEP in one model, sealed construction documents that answer the reviewer before the comment letter is written. That is the working definition of an architect Rowlett Texas teams scope against here \u2014 lake, clay, and county handled inside the design, not discovered after it.</p>
   </div>
 </div></section>`,
   "architecture/florida/vero-beach": `
@@ -298,6 +298,19 @@ const CITY_VERTICAL_DEEP_DIVES: Record<string, string> = {
   <h2>Sebastian &amp; <em>the Northern County</em></h2>
   <div class="prose">
     <p>Vero Beach's commercial work runs county-wide in practice: owners and tenants with space on both sides of the Indian River County map draw on the same design team, and the northern county's lagoon-front scopes are documented in our <a href="/architecture/locations/florida/sebastian/">architecture services Sebastian FL</a> page \u2014 one coordinated pattern of architectural, structural, MEP, civil, and energy-code documents, confirmed against the permitting jurisdiction before submittal.</p>
+  </div>
+</div></section>`,
+};
+
+/** Lead block lifted to the first content block for vertical city pages whose
+ *  ranked term sits buried mid-page (rank-recovery lane). Keyed by
+ *  "<vertical>/<state>/<city>"; the copy is the page's own existing sentence,
+ *  MOVED from its deep-dive section below — never duplicated. Pages without
+ *  an entry render exactly as before. */
+const CITY_VERTICAL_LEAD_INS: Record<string, string> = {
+  "architecture/texas/rowlett": `<section class="block"><div class="container">
+  <div class="prose">
+    <p>Choosing an architect Rowlett Texas owners can hold to one standard \u2014 a permit set that clears the City of Rowlett and Dallas County in one coordinated pass \u2014 is the decision this page exists to support.</p>
   </div>
 </div></section>`,
 };
@@ -333,6 +346,7 @@ export function verticalCityPage(
     })),
   };
   const nearby = nearbyCities(city, siblings);
+  const leadIn = CITY_VERTICAL_LEAD_INS[`${vertical.slug}/${state.slug}/${city.slug}`];
   const localCode = curatedCity?.codes.building ?? state.buildingCode.name;
   const localOffice = curatedCity?.ahj.office ?? `${city.name} permitting jurisdiction`;
   const localContext = curatedCity
@@ -361,7 +375,7 @@ ${breadcrumb(crumbs)}
   )}</p>
 </div></section>
 
-<section class="block"><div class="container">
+${leadIn ? `${leadIn}\n\n` : ""}<section class="block"><div class="container">
   <h2>Direct answer: can Apex Grid help in <em>${esc(city.name)}</em>?</h2>
   <div class="prose">
     <p>${esc(vertical.stateCredentials[state.slug])} ${esc(
