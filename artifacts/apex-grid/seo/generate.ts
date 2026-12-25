@@ -4390,6 +4390,7 @@ ${peStampBlock({
 </div></section>
 
 ${STATE_SERVICE_EXTRA_SECTIONS[`${state.slug}/${svc.slug}`] ?? ""}
+${state.slug === "arizona" ? casaGrandeServiceSupportSection(svc) : ""}
 ${state.slug === "arizona" && svc.slug === "mep-engineering" ? maricopaCarrierSection() : ""}
 ${state.slug === "north-dakota" && svc.slug === "mep-engineering" ? bismarckCarrierSection() : ""}
 ${state.slug === "north-dakota" && svc.slug === "mep-engineering" ? bismarckCompanyTopUpSection() : ""}
@@ -4594,6 +4595,23 @@ function casaGrandeCarrierSection(): string {
 </div></section>`;
 }
 
+/** Monopoly Wave-1 First-Fire #2 links leg (2026-12-24): support INTO the
+ *  Casa Grande carrier for "mep engineering firm casa grande" (#2) from
+ *  each Arizona state service page — the carrier's service family on this
+ *  site (no /locations/arizona/casa-grande/<service>/ child pages exist;
+ *  the city hub consolidates the discipline intents, so the state service
+ *  pages are the sibling service pages). One exact-anchor link per page;
+ *  the civil page carries the varied anchor. Copy traces to the carrier's
+ *  own published facts only; additions only. */
+function casaGrandeServiceSupportSection(svc: ServiceDef): string {
+  const anchor = svc.slug === "civil-engineering" ? "MEP engineer in Casa Grande" : "MEP engineering firm in Casa Grande";
+  const link = `<a href="/locations/arizona/casa-grande/">${anchor}</a>`;
+  return `<section class="block"><div class="container">
+  <h2>One Coordinated Set in <em>Casa Grande</em></h2>
+  <div class="prose"><p>Casa Grande projects in this discipline permit as part of a single coordinated package rather than a standalone set — the discipline documents are produced with the mechanical, electrical, and plumbing design and sealed as one submittal for the City of Casa Grande's review under the IBC with local amendments. The full market picture — the I-8/I-10 corridor stock, the city's own permitting track, and the coordinated package behind it — is set out on our ${link} page.</p></div>
+</div></section>`;
+}
+
 function goodyearFirmSection(): string {
   return `<section class="block"><div class="container">
   <h2>An <em>MEP Engineering Firm</em> Goodyear Project Teams Can Scope in One Pass</h2>
@@ -4623,7 +4641,8 @@ function arizonaCrownJewelHubSection(): string {
   return `<section class="block"><div class="container">
   <h2>Three Arizona Markets, <em>Documented in Full</em></h2>
   <div class="prose"><p>Three of this state's hardest-working markets sit outside the Phoenix metro editorial sections above, and each carries its full picture on its own page. High-country work runs through Prescott — the historic downtown corridors, the regional medical campus, and growth toward the airport — where the systems scope is set out by our <a href="/locations/arizona/prescott/">MEP engineer Prescott</a> page: heating-led design at a mile of elevation, freeze protection, and the City of Prescott's own review path under the IBC with local amendments.</p>
-  <p>Pinal County's interstate junction is Casa Grande, where logistics, industrial, and medical stock follows the I-8 and I-10 corridors; the systems picture there is documented by our <a href="/locations/arizona/casa-grande/">MEP engineering firm Casa Grande</a> page, including the city's own permitting track. And on the metro's west side, Goodyear's warehouse corridor, Civic Square growth, and Estrella build-out are covered by our <a href="/locations/arizona/goodyear/">MEP engineering firm Goodyear</a> page — mechanical, electrical, and plumbing documented as one sealed set for the city's review. Three markets, three review paths, one standard: the set arrives coordinated.</p></div>
+  <p>Pinal County's interstate junction is Casa Grande, where logistics, industrial, and medical stock follows the I-8 and I-10 corridors; the systems picture there is documented by our <a href="/locations/arizona/casa-grande/">MEP engineering firm Casa Grande</a> page, including the city's own permitting track. And on the metro's west side, Goodyear's warehouse corridor, Civic Square growth, and Estrella build-out are covered by our <a href="/locations/arizona/goodyear/">MEP engineering firm Goodyear</a> page — mechanical, electrical, and plumbing documented as one sealed set for the city's review. Three markets, three review paths, one standard: the set arrives coordinated.</p>
+  <p>For project teams scoping the systems half of a Casa Grande project first, the working entry point is our <a href="/locations/arizona/casa-grande/">MEP engineering firm in Casa Grande</a> page — one coordinated MEP package, priced in writing before design starts and carried through the city's permit review.</p></div>
 </div></section>`;
 }
 
@@ -7238,6 +7257,7 @@ ${breadcrumb(crumbs)}
   <h1>Engineering Services <span class="dim">in ${esc(city.name)}, ${esc(state.abbrev)}</span></h1>
   <p class="lede">Licensed MEP, structural, civil, and energy-compliance engineering for ${esc(city.name)} projects${esc(populationContext)} — designed to the ${esc(state.buildingCode.baseCode)} and permitted with the local jurisdiction. We confirm ${esc(city.name)}'s governing code editions and any local amendments with the permit office at project kickoff.</p>
 ${state.slug === "georgia" && city.slug === "sandy-springs" ? `  <p class="lede">The MEP engineer Sandy Springs project teams need is one who turns architectural backgrounds into a permit-ready set without a months-long queue. Apex Grid Engineering is that engineer for Sandy Springs owners, architects, and contractors — a veteran-owned firm whose licensed PEs design and stamp mechanical, electrical, and plumbing systems in 49 states. Send the backgrounds, the equipment schedule, and the deadline. We design from your records, coordinate the three trades against each other before anything is issued, and price the scope in writing up front — most Sandy Springs scopes move from intake to stamped drawings in days, not months.</p>` : ""}
+${state.slug === "arizona" && city.slug === "casa-grande" ? `  <p class="lede">Most owners who find this page searched one of two ways — MEP engineering firm Casa Grande or MEP engineer Casa Grande — and both searches land on the same deliverable: one coordinated mechanical, electrical, and plumbing package, designed from your records and stamped by a licensed PE. Apex Grid prices that package in writing before design starts, works it on a days-not-months clock, and stands behind it through permit review in Casa Grande.</p>` : ""}
 </div></section>
 ${familyVisual("location", `Service location shown: ${city.name}, ${state.name}.`)}
 <section class="block"><div class="container">
