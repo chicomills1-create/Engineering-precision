@@ -6842,6 +6842,21 @@ function coldStorageLinkSection(sourceKey: string): string {
  *  long-span sanctuary roofs, additions, historic renovation,
  *  bell tower / steeple evaluation, seating balconies,
  *  acoustical-ceiling support, renovation permit documents. */
+/** Monopoly Wave-1 First-Fire #12 (2026-12-24): substance cure for the
+ *  "structural engineer for churches" carrier (/industries/religious-worship/
+ *  structural-engineering/) — the thinnest industry carrier (~959 words)
+ *  with the exact phrase sitting below the first block. The packet block
+ *  lands directly under the H1, ahead of the hero lede and "What We
+ *  Engineer". Gated on the industry-discipline page key, same idiom as
+ *  religiousWorshipIndustrySection; every other page gets the empty
+ *  string and renders byte-identical. */
+function churchesStructuralHeroBlock(page: IndustryDisciplinePage): string {
+  const key = page.segments.join("/");
+  if (key !== "religious-worship/structural-engineering") return "";
+  return `
+  <p class="lede">What a church building asks of its structure is unlike any other commercial project. The sanctuary wants a long, column-free span so sightlines stay open. The balcony concentrates live load over the room below it. The steeple is a tall, wind-loaded element anchored to a roof system that was never drawn for it. Fellowship halls, classrooms, and kitchens change occupancy — and load — from one hour to the next. That is the work a structural engineer for churches actually carries, and Apex Grid designs and PE-stamps each of those conditions from your existing drawings and records: sanctuary framing and long-span members, balcony structure, steeple anchorage and lateral bracing, and the tie-ins where a new addition meets the original building. One coordinated structural package, priced in writing, delivered in days not months by a veteran-owned firm with licensed PEs in 49 states.</p>`;
+}
+
 function religiousWorshipIndustrySection(page: IndustryDisciplinePage): string {
   const key = page.segments.join("/");
   if (key === "religious-worship/structural-engineering") {
@@ -8841,7 +8856,7 @@ function industryDisciplinePage(page: IndustryDisciplinePage): string {
 ${breadcrumb(crumbs)}
 <section class="hero"><div class="container">
   <p class="kicker">${esc(page.kicker)}</p>
-  <h1>${esc(page.h1)}</h1>
+  <h1>${esc(page.h1)}</h1>${churchesStructuralHeroBlock(page)}
   <p class="lede">Apex Grid Engineering provides ${esc(page.disciplineLabel)} for ${esc(toTitle(page.industrySlug))} projects — a veteran-owned firm with 20+ engineers and 10+ licensed PEs, rated 5.0 stars on Google, with same-day quotes on qualifying scopes. ${esc(page.lede)}</p>
 </div></section>
 
