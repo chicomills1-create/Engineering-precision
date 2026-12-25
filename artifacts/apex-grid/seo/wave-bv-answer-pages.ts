@@ -893,7 +893,7 @@ export const WAVE_BV_ANSWER_PAGES: Phase0AeoPage[] = [
       },
     ],
     extraLinks: [
-      { label: "Broadcast tower engineering explained", href: "/answers/broadcast-tower-engineering/" },
+      { label: "Broadcast tower engineering", href: "/answers/broadcast-tower-engineering/" },
       { label: "Lightning protection system design", href: "/answers/lightning-protection-system-design/" },
       { label: "Seismic design categories explained", href: "/answers/seismic-design-categories-explained/" },
       { label: "Get an engineering estimate", href: "/estimate" },

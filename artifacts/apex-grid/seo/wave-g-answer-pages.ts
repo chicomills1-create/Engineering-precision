@@ -292,6 +292,7 @@ export const WAVE_G_ANSWER_PAGES: Phase0AeoPage[] = [
     ],
     extraLinks: [
       ...structuralLinks,
+      { label: "Broadcast tower engineering", href: "/answers/broadcast-tower-engineering/" },
       { label: "What is a structural load path?", href: "/answers/what-is-a-structural-load-path/" },
       { label: "Get an engineering estimate", href: "/estimate" },
     ],

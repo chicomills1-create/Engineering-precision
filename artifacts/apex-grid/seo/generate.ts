@@ -10235,6 +10235,12 @@ function disciplineHubPage(hub: DisciplineHub): string {
         <p>Sanctuaries, fellowship halls, and worship campuses carry long-span roofs, tall volumes, and assembly loads that set them apart from ordinary commercial work. Our <a href="/industries/religious-worship/structural-engineering/">structural engineer for churches</a> page sets out the framing, foundation, and retrofit scope for those buildings.</p>
       </div></section>`
     : "";
+  const structuralBroadcast = hub.slug === "structural-engineering"
+    ? `<section class="section section--white"><div class="container container--narrow">
+        <h2>Broadcast Towers Are <em>Not Cell Towers</em></h2>
+        <p>Broadcast masts run to 2,000 feet, carry high-power antennas serving whole markets, and sit in a higher TIA-222 structural class than cellular sites. Our <a href="/answers/broadcast-tower-engineering/">broadcast tower engineering</a> answer sets out that scope: heavy antenna and transmission-line loading, candelabra top configurations, FAA obstruction lighting and marking, and RF safety coordination for the high-power environment.</p>
+      </div></section>`
+    : "";
 
   const body = `
     <div class="hero hero--page">
@@ -10272,6 +10278,7 @@ ${extendedStructuralCards}
 ${structuralSupport}
 ${structuralChurches}
 ${structuralFacade}   
+${structuralBroadcast}
 ${R31_DISCIPLINE_SECTIONS[hub.slug] ?? ""}
 ${residualsFaqSection(hub.faqs)}
 

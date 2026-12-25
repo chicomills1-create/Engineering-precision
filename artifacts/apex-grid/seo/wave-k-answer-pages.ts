@@ -781,6 +781,7 @@ export const WAVE_K_ANSWER_PAGES: Phase0AeoPage[] = [
       },
     ],
     extraLinks: [
+      { label: "Broadcast tower engineering", href: "/answers/broadcast-tower-engineering/" },
       { label: "Surge protection for commercial buildings", href: "/answers/surge-protection-commercial-buildings/" },
       { label: "Electrical grounding and bonding explained", href: "/answers/electrical-grounding-and-bonding-explained/" },
       { label: "Electrical selective coordination explained", href: "/answers/electrical-selective-coordination-explained/" },

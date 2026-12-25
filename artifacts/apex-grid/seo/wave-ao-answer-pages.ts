@@ -452,6 +452,7 @@ export const WAVE_AO_ANSWER_PAGES: Phase0AeoPage[] = [
       },
     ],
     extraLinks: [
+      { label: "Broadcast tower engineering", href: "/answers/broadcast-tower-engineering/" },
       { label: "Emergency generator design explained", href: "/answers/emergency-generator-design-explained/" },
       { label: "CCTV security system design", href: "/answers/cctv-security-system-design/" },
       { label: "Backup vs standby vs emergency power", href: "/answers/backup-vs-standby-vs-emergency-power/" },
