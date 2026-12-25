@@ -8870,6 +8870,22 @@ function industryDisciplinePage(page: IndustryDisciplinePage): string {
         (_, offset) => sameIndustry[(currentIndex + offset + 1) % sameIndustry.length],
       );
 
+  // Wave-1 cleanroom cure: the rotation window above never pairs the
+  // life-science structural page with the cleanroom MEP page (the carrier
+  // sits 5th in the rotation), so append the carrier's card for that one
+  // page only. The card renders from the carrier entry's own data.
+  const extraSibling =
+    page.segments.join("/") === "life-science/structural-engineering"
+      ? CANONICAL_INDUSTRY_DISCIPLINE_PAGES.find(
+          (candidate) =>
+            candidate.segments.join("/") === "life-science/cleanroom-mep-engineering",
+        )
+      : undefined;
+  const siblingCards =
+    extraSibling && !siblings.includes(extraSibling)
+      ? [...siblings, extraSibling]
+      : siblings;
+
   // Derive keyword hints from industry slug words + discipline label words
   const industryWords = page.industrySlug.split("-");
   const disciplineWords = page.disciplineLabel.toLowerCase().split(/[\s-]+/);
@@ -8933,7 +8949,7 @@ ${multifamilyDefenseForIndustryPage(page)}
 ${siblings.length ? `<section class="block"><div class="container">
   <h2>More <em>Engineering Services</em> for This Sector</h2>
   <div class="grid2">
-  ${siblings.map((s) => `<a class="card" href="${getIndustryDisciplineUrl(s)}"><div class="label">${esc(s.kicker)}</div><h3>${esc(s.h1)}</h3><p>${esc(s.lede.slice(0, 120))}…</p></a>`).join("")}
+  ${siblingCards.map((s) => `<a class="card" href="${getIndustryDisciplineUrl(s)}"><div class="label">${esc(s.kicker)}</div><h3>${esc(s.h1)}</h3><p>${esc(s.lede.slice(0, 120))}…</p></a>`).join("")}
   </div>
   <div class="linkrow" style="margin-top:20px"><a href="${industryRootUrl(page.industrySlug)}">Back to ${esc(toTitle(page.industrySlug))} Engineering</a></div>
 </div></section>` : ""}
