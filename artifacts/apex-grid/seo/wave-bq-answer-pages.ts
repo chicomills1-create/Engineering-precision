@@ -62,7 +62,7 @@ export const WAVE_BQ_ANSWER_PAGES: Phase0AeoPage[] = [
   },
   {
     slug: "precast-parking-structure-design",
-    title: "How Does Precast Concrete Parking Structure Design Work?",
+    title: "Precast Concrete Parking Garage Design: How It Works | Apex Grid",
     description: "Precast parking structures use plant-cast double tees, beams, and columns for speed, with connection design, tolerances, and waterproofing driving success.",
     h1: "How Does Precast Concrete Parking Structure Design Work?",
     answer: "Precast parking structure design is the engineering behind garages assembled from concrete elements cast in a plant — typically double-tee deck units spanning between inverted-tee or L-shaped beams, supported on precast columns. The big selling points are speed and repetition: while foundations go in, the structure is being cast indoors, and erection can run several bays a day. The engineering work concentrates on the connections between pieces, the tolerances that let them fit, the lateral system that ties the whole garage together against wind and seismic loads, and durability details — because precast joints are exactly where water tries to get in. A well-detailed precast garage goes up fast and lasts; a poorly detailed one leaks at every joint within a few years.",
