@@ -308,6 +308,7 @@ const CITY_VERTICAL_DEEP_DIVES: Record<string, string> = {
  *  title exactly. */
 const CITY_VERTICAL_TITLE_OVERRIDES: Record<string, string> = {
   "architecture/florida/madeira-beach": "Architect Madeira Beach, FL | Permit-Ready Architectural Design | Apex Grid",
+  "architecture/florida/sebastian": "Architecture Services Sebastian FL | Permit-Ready Architectural Design | Apex Grid",
 };
 
 /** Lead block lifted to the first content block for vertical city pages whose
@@ -324,6 +325,11 @@ const CITY_VERTICAL_LEAD_INS: Record<string, string> = {
   "architecture/florida/madeira-beach": `<section class="block"><div class="container">
   <div class="prose">
     <p>Choosing an architect Madeira Beach owners can hold to one standard \u2014 Gulf-front design settled against the flood zone, the wind exposure, and the Florida Building Code before the City of Madeira Beach ever sees the set \u2014 is the decision this page exists to support.</p>
+  </div>
+</div></section>`,
+  "architecture/florida/sebastian": `<section class="block"><div class="container">
+  <div class="prose">
+    <p>Choosing architecture services Sebastian FL owners can hold to one standard \u2014 lagoon-front design settled against the flood zone, the coastal wind exposure, and the Florida Building Code before the City of Sebastian ever sees the set \u2014 is the decision this page exists to support.</p>
   </div>
 </div></section>`,
 };
