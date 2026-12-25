@@ -21,7 +21,10 @@ export const SERVICES: ServiceDef[] = [
     name: "MEP Engineering",
     shortName: "MEP",
     h1: "MEP Engineering",
-    metaTitle: (s) => `Best MEP Engineer in ${s.name} | Fast Turnaround | Apex Grid Engineering`,
+    metaTitle: (s) =>
+      s.slug === "west-virginia"
+        ? "MEPF Services in West Virginia | MEP Engineering, PE-Stamped | Apex Grid"
+        : `Best MEP Engineer in ${s.name} | Fast Turnaround | Apex Grid Engineering`,
     metaDescription: (s) =>
       `Licensed MEP engineering for ${s.name} commercial projects. HVAC, electrical, and plumbing design engineered for ${s.climate.zones.split(";")[0].split("(")[0].trim()} climate conditions and ${s.abbrev} code requirements.`,
     narrativeKey: "mep",
