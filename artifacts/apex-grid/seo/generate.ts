@@ -4349,7 +4349,7 @@ ${breadcrumb(crumbs)}
   <h1>${esc(svc.h1)} <span class="dim">in ${esc(state.name)}</span></h1>
   <p class="lede">${esc(answerLede(svc, state.name, state.abbrev, `the applicable ${state.name} permitting authority`))}</p>
 </div></section>
-${familyVisual(motifForText(`${svc.name} ${svc.h1}`), `Service location shown: ${state.name}.`)}
+${state.slug === "oklahoma" && svc.slug === "mep-engineering" ? STATE_SERVICE_EXTRA_SECTIONS["oklahoma/mep-engineering"] ?? "" : ""}${familyVisual(motifForText(`${svc.name} ${svc.h1}`), `Service location shown: ${state.name}.`)}
 
 ${peStampBlock({
   placeName: state.name,
@@ -4391,7 +4391,7 @@ ${peStampBlock({
   <div style="margin-top:20px" class="card"><div class="label">Market Context</div><p>${esc(state.marketNotes)}</p><p style="margin-top:10px">Key markets: ${esc(state.metros.join(", "))}.</p></div>
 </div></section>
 
-${STATE_SERVICE_EXTRA_SECTIONS[`${state.slug}/${svc.slug}`] ?? ""}
+${state.slug === "oklahoma" && svc.slug === "mep-engineering" ? "" : STATE_SERVICE_EXTRA_SECTIONS[`${state.slug}/${svc.slug}`] ?? ""}
 ${state.slug === "arizona" ? casaGrandeServiceSupportSection(svc) : ""}
 ${state.slug === "arizona" && svc.slug === "mep-engineering" ? maricopaCarrierSection() : ""}
 ${state.slug === "north-dakota" && svc.slug === "mep-engineering" ? bismarckCarrierSection() : ""}
