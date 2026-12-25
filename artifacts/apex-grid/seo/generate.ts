@@ -15712,6 +15712,7 @@ ${breadcrumb(crumbs)}
   <p class="kicker">${esc(city.county)} · ${esc(state.name)}</p>
   <h1>Engineering Services <span class="dim">in ${esc(city.name)}</span></h1>
   <p class="lede">Apex Grid Engineering provides MEP, structural, civil, and energy-compliance engineering for commercial projects in ${esc(city.name)}, ${esc(state.abbrev)} — a veteran-owned firm with 10+ licensed PEs, permitted through ${esc(city.ahj.office)} and designed to the city's adopted codes and amendments.</p>
+${state.slug === "georgia" && city.slug === "marietta" ? `  <p class="lede">The MEP engineer Marietta teams keep on speed dial does two things well: design systems that fit the building in front of them, and get the set through review without burning the schedule. Apex Grid Engineering does both from your records — mechanical, electrical, and plumbing design coordinated as one package and stamped by licensed PEs, from a veteran-owned firm licensed in 49 states. Marietta scopes are priced in writing at intake, and the working standard is days, not months: send the backgrounds and the equipment list, and the engineering starts.</p>` : ""}
 </div></section>
 ${peStampBlock({
   placeName: city.name,
@@ -15805,7 +15806,7 @@ ${R31_CITY_SECTIONS[`${state.slug}/${city.slug}`] ?? ""}
 </div></section>`;
 
   return htmlShell({
-    title: `Engineering Services in ${city.name}, ${state.abbrev} | MEP, Structural, Civil, Energy | Apex Grid`,
+    title: state.slug === "georgia" && city.slug === "marietta" ? "MEP Engineer in Marietta, GA | PE-Stamped MEP Engineering | Apex Grid" : `Engineering Services in ${city.name}, ${state.abbrev} | MEP, Structural, Civil, Energy | Apex Grid`,
     description: `Licensed MEP, structural, civil, and energy-compliance engineering in ${city.name}, ${state.abbrev}. Permitting through ${city.ahj.office} under the ${city.codes.building.split(",")[0].split("(")[0].trim()}. PE-stamped documents from a veteran-owned firm with 10+ licensed PEs — same-day quotes on qualifying scopes.`,
     canonical: `${SITE}/locations/${state.slug}/${city.slug}/`,
     schemaJson: [orgSchema, serviceSchema, faqSchema, breadcrumbSchema(crumbs)],
