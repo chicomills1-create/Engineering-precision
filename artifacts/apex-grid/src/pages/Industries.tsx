@@ -149,7 +149,11 @@ export default function Industries() {
         <div className="container mx-auto px-4">
           <h2 className="text-4xl font-display font-bold mb-8">Don't see your sector?</h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-12">
-            Our engineering fundamentals apply universally. If you have a specialized facility, reach out to discuss our relevant capabilities.
+            Our engineering fundamentals apply universally. If you have a specialized facility, reach out to discuss our relevant capabilities. Every sector is served by one firm —{" "}
+            <Link href="/" className="text-primary hover:underline">
+              Apex Grid Engineering
+            </Link>
+            .
           </p>
           <Link 
             href="/contact" 

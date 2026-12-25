@@ -143,7 +143,12 @@ export default function Services() {
             </h2>
             <p className="mt-6 max-w-2xl mx-auto text-foreground/70">
               Tell us what you need and where the project is — an engineer reviews
-              every request and replies with a written scope and fee.
+              every request and replies with a written scope and fee. Every service
+              is delivered by{" "}
+              <Link href="/" className="text-primary hover:underline">
+                Apex Grid Engineering
+              </Link>
+              .
             </p>
             <Link
               href="/contact"
