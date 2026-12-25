@@ -158,6 +158,9 @@ export default function PeStamp() {
             <p className="text-xl text-muted-foreground leading-relaxed mt-6">
               Understand the value of <Link href="/">Apex Grid Engineering</Link> in stamping services.
             </p>
+            <p className="text-xl text-muted-foreground leading-relaxed mt-6">
+              New to review-and-seal? Start with <Link href="/resources/permit/what-is-a-pe-stamp/">What an MEP PE stamp means</Link>.
+            </p>
           </div>
         </div>
       </section>
