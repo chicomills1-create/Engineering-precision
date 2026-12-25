@@ -850,7 +850,7 @@ export const WAVE_AE_ANSWER_PAGES: Phase0AeoPage[] = [
     sections: [
       {
         heading: "The concise answer",
-        body: "Façade retention engineering designs a temporary steel retention frame tied to the historic wall, engineers the demolition sequence that exposes it, specifies monitoring of wall movement throughout construction, and designs the permanent connection between the retained façade and the new building's floors and lateral system.\n\nThe retained facade is a structure, not scenery. From the moment demolition begins, that century-old masonry wall is a freestanding element in a construction zone, and it gets the full structural treatment: analysis, bracing design, monitoring, and a defined permanent condition.",
+        body: "Facade retention engineering — the unaccented spelling of façade retention engineering — is the discipline that keeps a historic street wall standing safely while the building behind it comes down and a new structure goes up in its place. Façade retention engineering designs a temporary steel retention frame tied to the historic wall, engineers the demolition sequence that exposes it, specifies monitoring of wall movement throughout construction, and designs the permanent connection between the retained façade and the new building's floors and lateral system.\n\nThe retained facade is a structure, not scenery. From the moment demolition begins, that century-old masonry wall is a freestanding element in a construction zone, and it gets the full structural treatment: analysis, bracing design, monitoring, and a defined permanent condition.",
       },
       {
         heading: "The retention system design",
