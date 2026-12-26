@@ -309,6 +309,7 @@ const CITY_VERTICAL_DEEP_DIVES: Record<string, string> = {
 const CITY_VERTICAL_TITLE_OVERRIDES: Record<string, string> = {
   "architecture/florida/madeira-beach": "Architect Madeira Beach, FL | Permit-Ready Architectural Design | Apex Grid",
   "architecture/florida/sebastian": "Architecture Services Sebastian FL | Permit-Ready Architectural Design | Apex Grid",
+  "architecture/arizona/avondale": "Architect Avondale, AZ | Permit-Ready Architectural Design | Apex Grid",
 };
 
 /** Lead block lifted to the first content block for vertical city pages whose
@@ -332,6 +333,25 @@ const CITY_VERTICAL_LEAD_INS: Record<string, string> = {
     <p>Choosing architecture services Sebastian FL owners can hold to one standard \u2014 lagoon-front design settled against the flood zone, the coastal wind exposure, and the Florida Building Code before the City of Sebastian ever sees the set \u2014 is the decision this page exists to support.</p>
   </div>
 </div></section>`,
+  "architecture/arizona/avondale": `<section class="block"><div class="container">
+  <div class="prose">
+    <p>Growth on Phoenix's west side moves fast, and an architect Avondale developers choose has to keep pace without cutting corners. Apex Grid delivers architecture services Avondale AZ projects rely on for commercial, retail, and light-industrial buildings: coordinated architectural plan sets developed with structural, MEP, and civil engineering under one roof, sealed for permit, and quoted in writing before work starts. Desert design here answers extreme heat, hard sun, and monsoon storms, so envelope performance, shading, and site drainage are engineered into the drawings from the beginning. Bring your site records and program; our veteran-owned team, licensed in 49 states, returns a submittal-ready set in days, not months.</p>
+  </div>
+</div></section>`,
+};
+
+/** Anchor-text overrides for links TO a vertical city page whose ranked term
+ *  the shared template anchor cannot carry (rank-recovery lane). The state-hub
+ *  card map is keyed by "<vertical>/<state>/<targetCity>"; the nearby-link map
+ *  is keyed by "<vertical>/<state>/<sourceCity>/<targetCity>" so only the
+ *  prescribed source pages change. Pages/pairs without an entry render the
+ *  template anchor exactly. */
+const CITY_VERTICAL_CARD_ANCHOR_OVERRIDES: Record<string, string> = {
+  "architecture/arizona/avondale": "Architect Avondale",
+};
+const CITY_VERTICAL_NEARBY_ANCHOR_OVERRIDES: Record<string, string> = {
+  "architecture/arizona/buckeye/avondale": "Architect Avondale",
+  "architecture/arizona/el-mirage/avondale": "Architect Avondale",
 };
 
 export function verticalCityPage(
@@ -445,7 +465,7 @@ ${CITY_VERTICAL_DEEP_DIVES[`${vertical.slug}/${state.slug}/${city.slug}`] ?? ""}
     ${indexable && siblingVertical ? `<a href="${verticalCityUrl(siblingVertical, state.slug, city.slug)}">${esc(siblingVertical.name)} in ${esc(city.name)}</a>` : ""}
   </div>
   <div class="linkrow">${nearby
-    .map((item) => `<a href="${verticalCityUrl(vertical, state.slug, item.slug)}">${esc(vertical.shortName)} in ${esc(item.name)}</a>`)
+    .map((item) => `<a href="${verticalCityUrl(vertical, state.slug, item.slug)}">${CITY_VERTICAL_NEARBY_ANCHOR_OVERRIDES[`${vertical.slug}/${state.slug}/${city.slug}/${item.slug}`] ?? `${esc(vertical.shortName)} in ${esc(item.name)}`}</a>`)
     .join("")}<a href="${verticalStateUrl(vertical, state.slug)}">All ${esc(state.name)} locations</a></div>
 </div></section>
 
@@ -502,7 +522,7 @@ ${breadcrumb(crumbs)}
   <div class="grid3">${cities
     .map(
       (city) =>
-        `<a class="card" href="${verticalCityUrl(vertical, state.slug, city.slug)}"><div class="label">${esc(city.designation ?? "Municipality")}</div><h3>${esc(vertical.shortName)} in ${esc(city.name)}</h3><p>Project-specific local requirements are verified before work begins.</p></a>`,
+        `<a class="card" href="${verticalCityUrl(vertical, state.slug, city.slug)}"><div class="label">${esc(city.designation ?? "Municipality")}</div><h3>${CITY_VERTICAL_CARD_ANCHOR_OVERRIDES[`${vertical.slug}/${state.slug}/${city.slug}`] ?? `${esc(vertical.shortName)} in ${esc(city.name)}`}</h3><p>Project-specific local requirements are verified before work begins.</p></a>`,
     )
     .join("")}</div>
 </div></section>
