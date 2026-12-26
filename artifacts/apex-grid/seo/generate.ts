@@ -3335,9 +3335,11 @@ function stampingServiceHub(hub: StampingServiceHub): string {
      * appends the Midland metro guide with the exact anchor
      * "Pe Stamp Midland". Wave-2 W2-A5 (2026-12-26)
      * appends the Corvallis metro guide with the exact anchor
-     * "Pe Stamp Corvallis". Other stamping hubs render
+     * "Pe Stamp Corvallis". Wave-2 W2-A29 (2026-12-26)
+     * appends the Anaheim locations guide with the exact anchor
+     * "Pe Stamping Anaheim CA". Other stamping hubs render
      * byte-identical. */
-    links: hub.serviceSlug === "pe-stamping" ? [...hub.links, { label: "Pe Stamp Rochester", href: "/metros/rochester-ny/pe-stamp/" }, { label: "Pe Stamp Huntsville", href: "/metros/huntsville-al/pe-stamp/" }, { label: "Pe Stamp Abilene", href: "/metros/abilene-tx/pe-stamp/" }, { label: "Pe Stamp Midland", href: "/metros/midland-tx/pe-stamp/" }, { label: "Pe Stamp Corvallis", href: "/metros/corvallis-or/pe-stamp/" }] : hub.links,
+    links: hub.serviceSlug === "pe-stamping" ? [...hub.links, { label: "Pe Stamp Rochester", href: "/metros/rochester-ny/pe-stamp/" }, { label: "Pe Stamp Huntsville", href: "/metros/huntsville-al/pe-stamp/" }, { label: "Pe Stamp Abilene", href: "/metros/abilene-tx/pe-stamp/" }, { label: "Pe Stamp Midland", href: "/metros/midland-tx/pe-stamp/" }, { label: "Pe Stamp Corvallis", href: "/metros/corvallis-or/pe-stamp/" }, { label: "Pe Stamping Anaheim CA", href: "/locations/california/anaheim/pe-stamping/" }] : hub.links,
     schemaType: "Service",
     visual: "stamping",
   });
@@ -5824,6 +5826,43 @@ function bridgeportEnergyAnaheimSection(): string {
   return `<section class="block"><div class="container"><h2>Energy Review on <em>Both Coasts</em></h2><div class="prose"><p>Bridgeport projects document energy performance against Connecticut's code frame; California work runs through Title 24, with its own forms, its own calculation trail, and reviewers who check the trail against the drawings. The <a href="/locations/california/anaheim/energy-code-compliance/">Energy Code Compliance Anaheim CA</a> guide documents how that West Coast treatment is assembled — compliance calculations integrated with the electrical and mechanical design and sealed as one coordinated set.</p></div></div></section>`;
 }
 
+/** Monopoly Wave-2 W2-A29 (2026-12-26): "pe stamping anaheim ca"
+ *  — first-block repair on the Anaheim PE-stamping child. This
+ *  passage renders as the first content block under the H1 (inside
+ *  the hero, before the lede), gated in cityServicePage() to
+ *  california/anaheim/pe-stamping only. The title repair rides the
+ *  same function's gated title ternary. Passage is the packet text
+ *  verbatim (zero links). */
+function anaheimPeStampFirstBlock(): string {
+  return `<p class="lede">A completed Anaheim design still cannot be filed until it is sealed. Apex Grid provides pe stamping Anaheim ca services by reviewing the drawings and calculations you supply, confirming the package is consistent and complete, and applying the California PE stamp to the documents that qualify. Contractors hunting for anaheim pe stamping capacity mid-schedule get a process built for that moment: written pricing before work begins, veteran-owned accountability, licensure across 49 states, and turnaround in days instead of months. Send the set in its current form; it returns stamped, ordered, and ready for the permit counter. If part of the set cannot be sealed as it stands, you hear precisely why, in the same reply, with the path to fix it stated.</p>`;
+}
+
+/** Monopoly Wave-2 W2-A29 (2026-12-26): the California state hub
+ *  gains a city pointer carrying one exact-anchor link to the
+ *  Anaheim PE-stamping carrier. California is a phase-1 state
+ *  rendered by statePage, so the gate rides statePage's gate line
+ *  inline beside the Fresno defense and Anaheim civil/electrical/
+ *  energy gates; every other state hub renders byte-identical. */
+function californiaAnaheimPeStampSection(): string {
+  return `<section class="block"><div class="container"><h2>Anaheim: <em>the seal that gets the set filed</em></h2><div class="prose"><p>Anaheim permits move when the set arrives sealed and internally consistent — the drawings, the calculations, and the stamp telling one story. The <a href="/locations/california/anaheim/pe-stamping/">Pe Stamping Anaheim CA</a> guide sets out that review: how a furnished package is checked for completeness, which documents qualify for the California PE stamp, and how the sealed set returns ordered for the permit counter.</p></div></div></section>`;
+}
+
+/** Monopoly Wave-2 W2-A29 (2026-12-26): sibling support section on
+ *  the Arvada PE-stamping child carrying one exact-anchor link to
+ *  the Anaheim PE-stamping carrier. Gated in cityServicePage() to
+ *  colorado/arvada/pe-stamping only. */
+function arvadaPeStampAnaheimSection(): string {
+  return `<section class="block"><div class="container"><h2>Sealing Practice <em>West of the Front Range</em></h2><div class="prose"><p>Arvada sealing work answers to Colorado licensure; the same review bench seals California sets, where the stamp goes on only after the drawings and calculations agree with each other. The <a href="/locations/california/anaheim/pe-stamping/">Pe Stamping Anaheim CA</a> guide documents that treatment — package review from the records supplied, deficiencies named plainly, and a stamped return organized for filing.</p></div></div></section>`;
+}
+
+/** Monopoly Wave-2 W2-A29 (2026-12-26): sibling support section on
+ *  the Bridgeport PE-stamping child carrying one exact-anchor link
+ *  to the Anaheim PE-stamping carrier. Gated in cityServicePage()
+ *  to connecticut/bridgeport/pe-stamping only. */
+function bridgeportPeStampAnaheimSection(): string {
+  return `<section class="block"><div class="container"><h2>Sealing Review on <em>Both Coasts</em></h2><div class="prose"><p>Bridgeport submittals are sealed under Connecticut's frame; California work carries its own licensure and its own reviewer expectations at the counter. The <a href="/locations/california/anaheim/pe-stamping/">Pe Stamping Anaheim CA</a> guide sets out how the West Coast version runs: the furnished set reviewed as one package, the California PE stamp applied to the documents that qualify, and anything that cannot be sealed named with the path to fix it.</p></div></div></section>`;
+}
+
 /** Monopoly Wave-1 (2026-12-24): "mep engineering evansville in" (#9)
  *  — title + first-block repair on the Evansville metro MEP carrier.
  *  This block renders as the first content block under the H1 (inside
@@ -7285,7 +7324,7 @@ ${state.slug === "colorado" ? coloradoEnergyHubSection() : ""}
 ${state.slug === "iowa" ? iowaCarrollStateHubSection() : ""}
 ${state.slug === "south-carolina" ? southCarolinaRockHillHubSection() : ""}
 ${state.slug === "arizona" ? maricopaCityDefenseSection("") : ""}
-${state.slug === "california" ? fresnoDefenseSection("") : ""}${state.slug === "california" ? californiaAnaheimCivilSection() : ""}${state.slug === "california" ? californiaAnaheimElectricalSection() : ""}${state.slug === "california" ? californiaAnaheimEnergySection() : ""}
+${state.slug === "california" ? fresnoDefenseSection("") : ""}${state.slug === "california" ? californiaAnaheimCivilSection() : ""}${state.slug === "california" ? californiaAnaheimElectricalSection() : ""}${state.slug === "california" ? californiaAnaheimEnergySection() : ""}${state.slug === "california" ? californiaAnaheimPeStampSection() : ""}
 ${state.slug === "hawaii" ? `<section class="block"><div class="container">
   <h2>Engineering Coverage in <em>Honolulu</em></h2>
   <div class="grid2">
@@ -16120,7 +16159,7 @@ function cityServicePage(state: StateData, city: CityData, svc: ServiceDef, sibl
 ${breadcrumb(crumbs)}
 <section class="hero"><div class="container">
   <p class="kicker">${esc(city.name)}, ${esc(state.abbrev)} · Licensed Professional Engineering</p>
-  <h1>${esc(svc.h1)} <span class="dim">in ${esc(city.name)}</span></h1>${state.slug === "arizona" && city.slug === "phoenix" && svc.slug === "mep-engineering" ? "\n" + phoenixMepServicesFirstBlock() : ""}${state.slug === "arizona" && city.slug === "phoenix" && svc.slug === "structural-engineering" ? "\n" + phoenixStructuralServicesFirstBlock() : ""}${state.slug === "arizona" && city.slug === "phoenix" && svc.slug === "civil-engineering" ? "\n" + phoenixCivilServicesFirstBlock() : ""}${state.slug === "arizona" && city.slug === "tucson" && svc.slug === "mep-engineering" ? "\n" + tucsonMepServicesFirstBlock() : ""}${state.slug === "arizona" && city.slug === "gilbert" && svc.slug === "civil-engineering" ? "\n" + gilbertSiteDevelopmentFirstBlock() : ""}${state.slug === "california" && city.slug === "anaheim" && svc.slug === "civil-engineering" ? "\n" + anaheimCivilFirstBlock() : ""}${state.slug === "california" && city.slug === "anaheim" && svc.slug === "electrical-engineering" ? "\n" + anaheimElectricalFirstBlock() : ""}${state.slug === "california" && city.slug === "anaheim" && svc.slug === "energy-code-compliance" ? "\n" + anaheimEnergyFirstBlock() : ""}
+  <h1>${esc(svc.h1)} <span class="dim">in ${esc(city.name)}</span></h1>${state.slug === "arizona" && city.slug === "phoenix" && svc.slug === "mep-engineering" ? "\n" + phoenixMepServicesFirstBlock() : ""}${state.slug === "arizona" && city.slug === "phoenix" && svc.slug === "structural-engineering" ? "\n" + phoenixStructuralServicesFirstBlock() : ""}${state.slug === "arizona" && city.slug === "phoenix" && svc.slug === "civil-engineering" ? "\n" + phoenixCivilServicesFirstBlock() : ""}${state.slug === "arizona" && city.slug === "tucson" && svc.slug === "mep-engineering" ? "\n" + tucsonMepServicesFirstBlock() : ""}${state.slug === "arizona" && city.slug === "gilbert" && svc.slug === "civil-engineering" ? "\n" + gilbertSiteDevelopmentFirstBlock() : ""}${state.slug === "california" && city.slug === "anaheim" && svc.slug === "civil-engineering" ? "\n" + anaheimCivilFirstBlock() : ""}${state.slug === "california" && city.slug === "anaheim" && svc.slug === "electrical-engineering" ? "\n" + anaheimElectricalFirstBlock() : ""}${state.slug === "california" && city.slug === "anaheim" && svc.slug === "energy-code-compliance" ? "\n" + anaheimEnergyFirstBlock() : ""}${state.slug === "california" && city.slug === "anaheim" && svc.slug === "pe-stamping" ? "\n" + anaheimPeStampFirstBlock() : ""}
   <p class="lede">${esc(answerLede(svc, city.name, state.abbrev, city.ahj.office))}</p>
 </div></section>
 ${familyVisual("location", `Service location shown: ${city.name}, ${state.name}.`)}
@@ -16129,7 +16168,7 @@ ${familyVisual("location", `Service location shown: ${city.name}, ${state.name}.
   <h2>${svc.slug === "pe-stamping" ? `PE Stamping &amp; Sealing for <em>${esc(city.name)}</em> Projects` : `${esc(svc.shortName)} Engineering for <em>${esc(city.name)}</em> Projects`}</h2>
   <div class="prose">${depthNarrative !== null ? depthNarrative.split("\n\n").map((p) => `<p>${esc(p)}</p>`).join("") : `<p>${esc(city.narratives[svc.narrativeKey] ?? "")}</p>`}</div>
 </div></section>
-${state.slug === "california" && city.slug === "fresno" && svc.slug === "mep-engineering" ? fresnoCarrierSection() : ""}${state.slug === "arizona" && city.slug === "avondale" && svc.slug === "civil-engineering" ? avondaleCivilBirminghamSection() : ""}${state.slug === "arizona" && city.slug === "avondale" && svc.slug === "civil-engineering" ? avondaleCivilAnaheimSection() : ""}${state.slug === "colorado" && city.slug === "arvada" && svc.slug === "electrical-engineering" ? arvadaElectricalAnaheimSection() : ""}${state.slug === "arizona" && city.slug === "avondale" && svc.slug === "electrical-engineering" ? avondaleElectricalAnaheimSection() : ""}${state.slug === "colorado" && city.slug === "arvada" && svc.slug === "energy-code-compliance" ? arvadaEnergyAnaheimSection() : ""}${state.slug === "connecticut" && city.slug === "bridgeport" && svc.slug === "energy-code-compliance" ? bridgeportEnergyAnaheimSection() : ""}
+${state.slug === "california" && city.slug === "fresno" && svc.slug === "mep-engineering" ? fresnoCarrierSection() : ""}${state.slug === "arizona" && city.slug === "avondale" && svc.slug === "civil-engineering" ? avondaleCivilBirminghamSection() : ""}${state.slug === "arizona" && city.slug === "avondale" && svc.slug === "civil-engineering" ? avondaleCivilAnaheimSection() : ""}${state.slug === "colorado" && city.slug === "arvada" && svc.slug === "electrical-engineering" ? arvadaElectricalAnaheimSection() : ""}${state.slug === "arizona" && city.slug === "avondale" && svc.slug === "electrical-engineering" ? avondaleElectricalAnaheimSection() : ""}${state.slug === "colorado" && city.slug === "arvada" && svc.slug === "energy-code-compliance" ? arvadaEnergyAnaheimSection() : ""}${state.slug === "connecticut" && city.slug === "bridgeport" && svc.slug === "energy-code-compliance" ? bridgeportEnergyAnaheimSection() : ""}${state.slug === "colorado" && city.slug === "arvada" && svc.slug === "pe-stamping" ? arvadaPeStampAnaheimSection() : ""}${state.slug === "connecticut" && city.slug === "bridgeport" && svc.slug === "pe-stamping" ? bridgeportPeStampAnaheimSection() : ""}
 ${state.slug === "north-dakota" && city.slug === "bismarck" && svc.slug === "mep-engineering" ? bismarckCityStateLinkSection() : ""}
 ${state.slug === "california" && city.slug === "bakersfield" && svc.slug === "mep-engineering" ? fresnoDefenseSection("bakersfield") : ""}
 ${state.slug === "texas" && city.slug === "mckinney" && svc.slug === "mep-engineering" ? mckinneyCarrierHtml() : ""}
@@ -16203,7 +16242,7 @@ ${R31_CITY_SERVICE_SECTIONS[`${state.slug}/${city.slug}/${svc.slug}`] ?? ""}
 </div></section>`;
 
   return htmlShell({
-    title: state.slug === "california" && city.slug === "anaheim" && svc.slug === "energy-code-compliance" ? "Energy Code Compliance Anaheim CA | Anaheim Energy Code Compliance Services | Apex Grid" : state.slug === "california" && city.slug === "anaheim" && svc.slug === "electrical-engineering" ? "Electrical Engineering Anaheim CA | Anaheim Electrical Engineering Services | Apex Grid" : state.slug === "california" && city.slug === "anaheim" && svc.slug === "civil-engineering" ? "Civil Engineering Anaheim CA | Anaheim Civil Engineering Services | Apex Grid" : state.slug === "arizona" && city.slug === "gilbert" && svc.slug === "civil-engineering" ? "Site Development Engineering in Gilbert, AZ | Land Development Gilbert AZ | Apex Grid" : state.slug === "arizona" && city.slug === "tucson" && svc.slug === "mep-engineering" ? "MEP Engineering Services in Tucson, AZ | MEP Design Tucson | Apex Grid" : state.slug === "arizona" && city.slug === "phoenix" && svc.slug === "mep-engineering" ? "MEP Engineering Services in Phoenix, AZ | MEP Engineering Firm Phoenix | Apex Grid" : state.slug === "arizona" && city.slug === "phoenix" && svc.slug === "structural-engineering" ? "Structural Engineering Services in Phoenix, AZ | Structural Design Services Phoenix | Apex Grid" : state.slug === "arizona" && city.slug === "phoenix" && svc.slug === "civil-engineering" ? "Civil Engineering Design Services in Phoenix, AZ | Civil Engineer Phoenix AZ | Apex Grid" : `Best ${svc.shortName} Engineer in ${city.name} | Fast Turnaround | Apex Grid Engineering`,
+    title: state.slug === "california" && city.slug === "anaheim" && svc.slug === "pe-stamping" ? "PE Stamping Anaheim CA | Anaheim PE Stamping Services | Apex Grid" : state.slug === "california" && city.slug === "anaheim" && svc.slug === "energy-code-compliance" ? "Energy Code Compliance Anaheim CA | Anaheim Energy Code Compliance Services | Apex Grid" : state.slug === "california" && city.slug === "anaheim" && svc.slug === "electrical-engineering" ? "Electrical Engineering Anaheim CA | Anaheim Electrical Engineering Services | Apex Grid" : state.slug === "california" && city.slug === "anaheim" && svc.slug === "civil-engineering" ? "Civil Engineering Anaheim CA | Anaheim Civil Engineering Services | Apex Grid" : state.slug === "arizona" && city.slug === "gilbert" && svc.slug === "civil-engineering" ? "Site Development Engineering in Gilbert, AZ | Land Development Gilbert AZ | Apex Grid" : state.slug === "arizona" && city.slug === "tucson" && svc.slug === "mep-engineering" ? "MEP Engineering Services in Tucson, AZ | MEP Design Tucson | Apex Grid" : state.slug === "arizona" && city.slug === "phoenix" && svc.slug === "mep-engineering" ? "MEP Engineering Services in Phoenix, AZ | MEP Engineering Firm Phoenix | Apex Grid" : state.slug === "arizona" && city.slug === "phoenix" && svc.slug === "structural-engineering" ? "Structural Engineering Services in Phoenix, AZ | Structural Design Services Phoenix | Apex Grid" : state.slug === "arizona" && city.slug === "phoenix" && svc.slug === "civil-engineering" ? "Civil Engineering Design Services in Phoenix, AZ | Civil Engineer Phoenix AZ | Apex Grid" : `Best ${svc.shortName} Engineer in ${city.name} | Fast Turnaround | Apex Grid Engineering`,
     description: `Licensed ${svc.name.toLowerCase()} for ${city.name}, ${state.abbrev} commercial projects. Permits through ${city.ahj.office}; designed to the ${city.codes.building.split(",")[0].split("(")[0].trim()} with local amendments.`,
     canonical: `${SITE}${url}`,
     schemaJson: [orgSchema, svcSchema, faqSchema, breadcrumbSchema(crumbs)],
