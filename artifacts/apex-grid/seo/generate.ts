@@ -7144,7 +7144,7 @@ ${state.slug === "colorado" ? broomfieldDefenseSection("") : ""}
 ${state.slug === "texas" ? celinaDefenseSection("") : ""}
 ${state.slug === "texas" ? prosperDefenseSection("") : ""}
 ${state.slug === "texas" ? mckinneyDefenseSection("") : ""}
-${state.slug === "texas" ? rockwallDefenseSection("") : ""}
+${state.slug === "texas" ? rockwallDefenseSection("") : ""}${state.slug === "texas" ? texasAbileneStateHubSection() : ""}
 ${state.slug === "north-dakota" ? bismarckCityDefenseSection("") : ""}
 ${state.slug === "north-dakota" ? bismarckStateHubSection() : ""}
 ${state.slug === "north-dakota" ? grandForksHubSupportSection() : ""}
@@ -10860,11 +10860,13 @@ function newYorkRochesterPeStampSection(): string {
 
 /** Wave-2 W2-A2 (2026-12-26): the Texas state hub gains one metro
  *  pointer — the Abilene metro's structural guide — carrying the
- *  exact anchor the metro carrier's own title carries. Texas-gated
- *  inline in batch2StatePage; every other state hub renders
- *  byte-identical. */
-function texasAbileneMetroSection(): string {
-  return `<section class="block"><div class="container"><h2>The Abilene <em>metro</em> guide</h2><div class="prose"><p>The city guides above cover work inside each city's limits; Abilene's market also runs at metro scale, where Taylor County growth pulls structural scopes across the city line and one review pattern covers the county. That treatment is set out in the <a href="/metros/abilene-tx/structural-engineering/">Structural Engineering Abilene</a> guide — load paths, sealed calculation sets, and permit coordination for the metro as one market.</p></div></div></section>`;
+ *  exact anchor the metro carrier's own title carries. Texas is a
+ *  phase-1 state rendered by statePage (NOT batch2StatePage — the
+ *  round-1 batch2 gate never fired for Texas; see landing log), so
+ *  the gate rides statePage's rockwall line inline; every other
+ *  state hub renders byte-identical. */
+function texasAbileneStateHubSection(): string {
+  return `<section class="block"><div class="container"><h2>The Abilene <em>metro</em> guide</h2><div class="prose"><p>Alongside the city and service guides on this hub, Abilene's market is also documented at metro scale, where Taylor County growth pulls structural scopes across the city line and one review pattern covers the county. That treatment is set out in the <a href="/metros/abilene-tx/structural-engineering/">Structural Engineering Abilene</a> guide — load paths, sealed calculation sets, and permit coordination for the metro as one market.</p></div></div></section>`;
 }
 
 function batch2StatePage(expansion: Batch2StateExpansion, stateCities: CityData[]): string {
@@ -10920,7 +10922,7 @@ ${expansion.stateSlug === "south-dakota" ? brookingsHubDefenseSection("") : ""}
 ${expansion.stateSlug === "new-mexico" ? roswellDefenseSection("") : ""}
 ${expansion.stateSlug === "montana" ? billingsStateHubSection() : ""}
 ${expansion.stateSlug === "louisiana" ? lakeCharlesSupportSection("state") : ""}
-${expansion.stateSlug === "tennessee" ? nashvilleSupportSection("state") : ""}${expansion.stateSlug === "alabama" ? alabamaHuntsvilleMetroSection() : ""}${expansion.stateSlug === "new-york" ? newYorkRochesterPeStampSection() : ""}${expansion.stateSlug === "texas" ? texasAbileneMetroSection() : ""}
+${expansion.stateSlug === "tennessee" ? nashvilleSupportSection("state") : ""}${expansion.stateSlug === "alabama" ? alabamaHuntsvilleMetroSection() : ""}${expansion.stateSlug === "new-york" ? newYorkRochesterPeStampSection() : ""}
 <section class="block"><div class="container"><h2>Five researched <em>local services</em></h2><p class="prose">Each linked service is organized around the selected metro’s permit authority, code context, local physical conditions, typical project types, permit steps, official references, and responsible-professional boundaries. These pages are information resources, not local-office claims or guarantees of licensure, approval, schedule, or construction outcome.</p><div class="linkrow">${serviceLinks}</div></div></section>
 <section class="block"><div class="container"><h2>${esc(expansion.stateName)} <em>metros and services</em></h2><div class="grid2">${metroLinks}</div></div></section>
 <section class="block"><div class="container"><h2>Established ${esc(expansion.stateName)} <em>city guides</em></h2><div class="linkrow">${establishedCityLinks}</div></div></section>
