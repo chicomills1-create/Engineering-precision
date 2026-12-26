@@ -5750,6 +5750,43 @@ function avondaleCivilAnaheimSection(): string {
   return `<section class="block"><div class="container"><h2>Site Civil Work on the <em>West Coast</em></h2><div class="prose"><p>Avondale's desert grading and retention practice has a California counterpart in the firm's researched civil work: the <a href="/locations/california/anaheim/civil-engineering/">Civil Engineering Anaheim CA</a> guide documents how an Anaheim set is built — drainage, stormwater quality, and site improvements coordinated from the client's records and sealed under California practice.</p></div></section>`;
 }
 
+/** Monopoly Wave-2 W2-A23 (2026-12-26): "electrical engineering
+ *  anaheim ca" — title + first-block repair on the Anaheim
+ *  electrical child. This passage renders as the first content
+ *  block under the H1 (inside the hero, before the lede), gated in
+ *  cityServicePage() to california/anaheim/electrical-engineering
+ *  only. The title repair rides the same function's gated title
+ *  ternary. Passage is the packet text verbatim (zero links). */
+function anaheimElectricalFirstBlock(): string {
+  return `<p class="lede">California electrical review is exacting, and Anaheim sets should be built that way from the first sketch. Apex Grid produces electrical engineering Anaheim ca submittals need: service and distribution design, load calculations, and panel schedules derived from your project records, aligned with Title 24 documentation where the scope calls for it, and PE-stamped as a coordinated whole. Clients comparing anaheim electrical engineering options get a veteran-owned firm licensed in 49 states, a firm written price before work begins, and delivery in days instead of months. Every schedule ties back to a calculation, and every calculation ties back to the drawings.</p>`;
+}
+
+/** Monopoly Wave-2 W2-A23 (2026-12-26): the California state hub
+ *  gains a city pointer carrying one exact-anchor link to the
+ *  Anaheim electrical carrier. California is a phase-1 state
+ *  rendered by statePage, so the gate rides statePage's gate line
+ *  inline beside the Fresno defense and Anaheim civil gates; every
+ *  other state hub renders byte-identical. */
+function californiaAnaheimElectricalSection(): string {
+  return `<section class="block"><div class="container"><h2>Anaheim: <em>electrical sets that hold together</em></h2><div class="prose"><p>California electrical review runs on load calculations that agree with the panel schedules, and Anaheim's counters check that agreement sheet by sheet. The <a href="/locations/california/anaheim/electrical-engineering/">Electrical Engineering Anaheim CA</a> guide sets out that treatment: service and distribution design, load calculations, and panel schedules derived from your project records, aligned with Title 24 documentation where the scope calls for it, and PE-stamped as one coordinated set.</p></div></div></section>`;
+}
+
+/** Monopoly Wave-2 W2-A23 (2026-12-26): sibling support section on
+ *  the Arvada electrical child carrying one exact-anchor link to
+ *  the Anaheim electrical carrier. Gated in cityServicePage() to
+ *  colorado/arvada/electrical-engineering only. */
+function arvadaElectricalAnaheimSection(): string {
+  return `<section class="block"><div class="container"><h2>Electrical Practice <em>Beyond the Front Range</em></h2><div class="prose"><p>Arvada electrical work is one stop on a national practice: the same discipline — service sizing, distribution design, and panel schedules tied back to their calculations — is documented for Southern California in the <a href="/locations/california/anaheim/electrical-engineering/">Electrical Engineering Anaheim CA</a> guide, where Title 24 documentation and an exacting review counter shape the submittal.</p></div></div></section>`;
+}
+
+/** Monopoly Wave-2 W2-A23 (2026-12-26): sibling support section on
+ *  the Avondale electrical child carrying one exact-anchor link to
+ *  the Anaheim electrical carrier. Gated in cityServicePage() to
+ *  arizona/avondale/electrical-engineering only. */
+function avondaleElectricalAnaheimSection(): string {
+  return `<section class="block"><div class="container"><h2>Desert Electrical Work, <em>a California Counterpart</em></h2><div class="prose"><p>Avondale's electrical sets are built for desert loads and plain-spoken review; the firm's researched California practice runs on the same standard. The <a href="/locations/california/anaheim/electrical-engineering/">Electrical Engineering Anaheim CA</a> guide documents how an Anaheim submittal is assembled — service and distribution design, load calculations, and panel schedules derived from the client's records and sealed as a coordinated whole.</p></div></div></section>`;
+}
+
 /** Monopoly Wave-1 (2026-12-24): "mep engineering evansville in" (#9)
  *  — title + first-block repair on the Evansville metro MEP carrier.
  *  This block renders as the first content block under the H1 (inside
@@ -7211,7 +7248,7 @@ ${state.slug === "colorado" ? coloradoEnergyHubSection() : ""}
 ${state.slug === "iowa" ? iowaCarrollStateHubSection() : ""}
 ${state.slug === "south-carolina" ? southCarolinaRockHillHubSection() : ""}
 ${state.slug === "arizona" ? maricopaCityDefenseSection("") : ""}
-${state.slug === "california" ? fresnoDefenseSection("") : ""}${state.slug === "california" ? californiaAnaheimCivilSection() : ""}
+${state.slug === "california" ? fresnoDefenseSection("") : ""}${state.slug === "california" ? californiaAnaheimCivilSection() : ""}${state.slug === "california" ? californiaAnaheimElectricalSection() : ""}
 ${state.slug === "hawaii" ? `<section class="block"><div class="container">
   <h2>Engineering Coverage in <em>Honolulu</em></h2>
   <div class="grid2">
@@ -10477,6 +10514,13 @@ function disciplineHubPage(hub: DisciplineHub): string {
       </div></section>`
     : "";
 
+  const electricalAnaheimGuide = hub.slug === "electrical-engineering"
+    ? `<section class="section section--white"><div class="container container--narrow">
+        <h2>Where the Schedules Have to <em>Match the Math</em></h2>
+        <p>Some review counters judge an electrical package on whether every panel schedule ties back to a load calculation. The <a href="/locations/california/anaheim/electrical-engineering/">Electrical Engineering Anaheim CA</a> guide sets out that treatment for Anaheim: service and distribution design derived from the client's project records, documented for Title 24 where the scope calls for it, and PE-stamped as one coordinated set.</p>
+      </div></section>`
+    : "";
+
   const body = `
     <div class="hero hero--page">
       <div class="hero-inner">
@@ -10514,7 +10558,7 @@ ${structuralSupport}
 ${structuralChurches}
 ${structuralFacade}   
 ${structuralBroadcast}
-${structuralIndustrial}${structuralMetroGuides}${structuralAbileneMetroGuide}${structuralMidlandMetroGuide}${structuralCorvallisMetroGuide}${civilBirminghamGuide}${civilAnaheimGuide}
+${structuralIndustrial}${structuralMetroGuides}${structuralAbileneMetroGuide}${structuralMidlandMetroGuide}${structuralCorvallisMetroGuide}${civilBirminghamGuide}${civilAnaheimGuide}${electricalAnaheimGuide}
 ${R31_DISCIPLINE_SECTIONS[hub.slug] ?? ""}
 ${residualsFaqSection(hub.faqs)}
 
@@ -16039,7 +16083,7 @@ function cityServicePage(state: StateData, city: CityData, svc: ServiceDef, sibl
 ${breadcrumb(crumbs)}
 <section class="hero"><div class="container">
   <p class="kicker">${esc(city.name)}, ${esc(state.abbrev)} · Licensed Professional Engineering</p>
-  <h1>${esc(svc.h1)} <span class="dim">in ${esc(city.name)}</span></h1>${state.slug === "arizona" && city.slug === "phoenix" && svc.slug === "mep-engineering" ? "\n" + phoenixMepServicesFirstBlock() : ""}${state.slug === "arizona" && city.slug === "phoenix" && svc.slug === "structural-engineering" ? "\n" + phoenixStructuralServicesFirstBlock() : ""}${state.slug === "arizona" && city.slug === "phoenix" && svc.slug === "civil-engineering" ? "\n" + phoenixCivilServicesFirstBlock() : ""}${state.slug === "arizona" && city.slug === "tucson" && svc.slug === "mep-engineering" ? "\n" + tucsonMepServicesFirstBlock() : ""}${state.slug === "arizona" && city.slug === "gilbert" && svc.slug === "civil-engineering" ? "\n" + gilbertSiteDevelopmentFirstBlock() : ""}${state.slug === "california" && city.slug === "anaheim" && svc.slug === "civil-engineering" ? "\n" + anaheimCivilFirstBlock() : ""}
+  <h1>${esc(svc.h1)} <span class="dim">in ${esc(city.name)}</span></h1>${state.slug === "arizona" && city.slug === "phoenix" && svc.slug === "mep-engineering" ? "\n" + phoenixMepServicesFirstBlock() : ""}${state.slug === "arizona" && city.slug === "phoenix" && svc.slug === "structural-engineering" ? "\n" + phoenixStructuralServicesFirstBlock() : ""}${state.slug === "arizona" && city.slug === "phoenix" && svc.slug === "civil-engineering" ? "\n" + phoenixCivilServicesFirstBlock() : ""}${state.slug === "arizona" && city.slug === "tucson" && svc.slug === "mep-engineering" ? "\n" + tucsonMepServicesFirstBlock() : ""}${state.slug === "arizona" && city.slug === "gilbert" && svc.slug === "civil-engineering" ? "\n" + gilbertSiteDevelopmentFirstBlock() : ""}${state.slug === "california" && city.slug === "anaheim" && svc.slug === "civil-engineering" ? "\n" + anaheimCivilFirstBlock() : ""}${state.slug === "california" && city.slug === "anaheim" && svc.slug === "electrical-engineering" ? "\n" + anaheimElectricalFirstBlock() : ""}
   <p class="lede">${esc(answerLede(svc, city.name, state.abbrev, city.ahj.office))}</p>
 </div></section>
 ${familyVisual("location", `Service location shown: ${city.name}, ${state.name}.`)}
@@ -16048,7 +16092,7 @@ ${familyVisual("location", `Service location shown: ${city.name}, ${state.name}.
   <h2>${svc.slug === "pe-stamping" ? `PE Stamping &amp; Sealing for <em>${esc(city.name)}</em> Projects` : `${esc(svc.shortName)} Engineering for <em>${esc(city.name)}</em> Projects`}</h2>
   <div class="prose">${depthNarrative !== null ? depthNarrative.split("\n\n").map((p) => `<p>${esc(p)}</p>`).join("") : `<p>${esc(city.narratives[svc.narrativeKey] ?? "")}</p>`}</div>
 </div></section>
-${state.slug === "california" && city.slug === "fresno" && svc.slug === "mep-engineering" ? fresnoCarrierSection() : ""}${state.slug === "arizona" && city.slug === "avondale" && svc.slug === "civil-engineering" ? avondaleCivilBirminghamSection() : ""}${state.slug === "arizona" && city.slug === "avondale" && svc.slug === "civil-engineering" ? avondaleCivilAnaheimSection() : ""}
+${state.slug === "california" && city.slug === "fresno" && svc.slug === "mep-engineering" ? fresnoCarrierSection() : ""}${state.slug === "arizona" && city.slug === "avondale" && svc.slug === "civil-engineering" ? avondaleCivilBirminghamSection() : ""}${state.slug === "arizona" && city.slug === "avondale" && svc.slug === "civil-engineering" ? avondaleCivilAnaheimSection() : ""}${state.slug === "colorado" && city.slug === "arvada" && svc.slug === "electrical-engineering" ? arvadaElectricalAnaheimSection() : ""}${state.slug === "arizona" && city.slug === "avondale" && svc.slug === "electrical-engineering" ? avondaleElectricalAnaheimSection() : ""}
 ${state.slug === "north-dakota" && city.slug === "bismarck" && svc.slug === "mep-engineering" ? bismarckCityStateLinkSection() : ""}
 ${state.slug === "california" && city.slug === "bakersfield" && svc.slug === "mep-engineering" ? fresnoDefenseSection("bakersfield") : ""}
 ${state.slug === "texas" && city.slug === "mckinney" && svc.slug === "mep-engineering" ? mckinneyCarrierHtml() : ""}
@@ -16122,7 +16166,7 @@ ${R31_CITY_SERVICE_SECTIONS[`${state.slug}/${city.slug}/${svc.slug}`] ?? ""}
 </div></section>`;
 
   return htmlShell({
-    title: state.slug === "california" && city.slug === "anaheim" && svc.slug === "civil-engineering" ? "Civil Engineering Anaheim CA | Anaheim Civil Engineering Services | Apex Grid" : state.slug === "arizona" && city.slug === "gilbert" && svc.slug === "civil-engineering" ? "Site Development Engineering in Gilbert, AZ | Land Development Gilbert AZ | Apex Grid" : state.slug === "arizona" && city.slug === "tucson" && svc.slug === "mep-engineering" ? "MEP Engineering Services in Tucson, AZ | MEP Design Tucson | Apex Grid" : state.slug === "arizona" && city.slug === "phoenix" && svc.slug === "mep-engineering" ? "MEP Engineering Services in Phoenix, AZ | MEP Engineering Firm Phoenix | Apex Grid" : state.slug === "arizona" && city.slug === "phoenix" && svc.slug === "structural-engineering" ? "Structural Engineering Services in Phoenix, AZ | Structural Design Services Phoenix | Apex Grid" : state.slug === "arizona" && city.slug === "phoenix" && svc.slug === "civil-engineering" ? "Civil Engineering Design Services in Phoenix, AZ | Civil Engineer Phoenix AZ | Apex Grid" : `Best ${svc.shortName} Engineer in ${city.name} | Fast Turnaround | Apex Grid Engineering`,
+    title: state.slug === "california" && city.slug === "anaheim" && svc.slug === "electrical-engineering" ? "Electrical Engineering Anaheim CA | Anaheim Electrical Engineering Services | Apex Grid" : state.slug === "california" && city.slug === "anaheim" && svc.slug === "civil-engineering" ? "Civil Engineering Anaheim CA | Anaheim Civil Engineering Services | Apex Grid" : state.slug === "arizona" && city.slug === "gilbert" && svc.slug === "civil-engineering" ? "Site Development Engineering in Gilbert, AZ | Land Development Gilbert AZ | Apex Grid" : state.slug === "arizona" && city.slug === "tucson" && svc.slug === "mep-engineering" ? "MEP Engineering Services in Tucson, AZ | MEP Design Tucson | Apex Grid" : state.slug === "arizona" && city.slug === "phoenix" && svc.slug === "mep-engineering" ? "MEP Engineering Services in Phoenix, AZ | MEP Engineering Firm Phoenix | Apex Grid" : state.slug === "arizona" && city.slug === "phoenix" && svc.slug === "structural-engineering" ? "Structural Engineering Services in Phoenix, AZ | Structural Design Services Phoenix | Apex Grid" : state.slug === "arizona" && city.slug === "phoenix" && svc.slug === "civil-engineering" ? "Civil Engineering Design Services in Phoenix, AZ | Civil Engineer Phoenix AZ | Apex Grid" : `Best ${svc.shortName} Engineer in ${city.name} | Fast Turnaround | Apex Grid Engineering`,
     description: `Licensed ${svc.name.toLowerCase()} for ${city.name}, ${state.abbrev} commercial projects. Permits through ${city.ahj.office}; designed to the ${city.codes.building.split(",")[0].split("(")[0].trim()} with local amendments.`,
     canonical: `${SITE}${url}`,
     schemaJson: [orgSchema, svcSchema, faqSchema, breadcrumbSchema(crumbs)],
