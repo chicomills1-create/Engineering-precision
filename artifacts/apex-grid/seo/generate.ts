@@ -5666,6 +5666,33 @@ function rockHillMepFirstBlock(): string {
   return `<h2>MEP Engineer Rock Hill: One Set, Stamped and Coordinated</h2><p>What an MEP engineering company Rock Hill owners actually need is not three consultants — it is one coordinated mechanical, electrical, and plumbing package, designed from your records and stamped by a licensed PE. MEP engineering Rock Hill SC scopes we design and stamp include tenant improvements, restaurants, retail fit-outs, and light commercial new construction. Apex Grid is veteran-owned, licensed in 49 states, priced in writing at intake, and worked in days not months.</p>`;
 }
 
+
+/** Monopoly Wave-2 W2-A17 (2026-12-25): "civil engineering birmingham
+ *  al" — title + first-block repair on the Birmingham civil child.
+ *  This passage renders as the first content block under the H1
+ *  (inside the hero, immediately after the lede), gated in
+ *  batch2ServicePage() to alabama/birmingham/civil-engineering only.
+ *  The title repair rides the same function's gated title. */
+function birminghamCivilFirstBlock(): string {
+  return `<p class="lede">Civil design is where a Birmingham site either becomes a project or becomes a dispute. Apex Grid delivers civil engineering Birmingham al developers and owners can permit against: grading, drainage, and site layout developed from your surveys and records, coordinated into a PE-stamped set a reviewer can approve. Anyone benchmarking birmingham civil engineering firms will notice the operating terms first — veteran-owned, licensed in 49 states, priced in writing before design begins, and delivered in days instead of months. Stormwater, access, and utility coordination are handled inside the set, not discovered after it, so the civil package supports the schedule instead of threatening it.</p>`;
+}
+
+/** Monopoly Wave-2 W2-A17 (2026-12-25): sibling support section on the
+ *  Bentonville civil child carrying one exact-anchor link to the
+ *  Birmingham civil carrier. Gated in batch2ServicePage() to
+ *  arkansas/bentonville/civil-engineering only. */
+function bentonvilleCivilBirminghamSection(): string {
+  return `<section class="block"><div class="container"><h2>The Same Civil Standard, <em>Applied in Alabama</em></h2><div class="prose"><p>Northwest Arkansas site work shares its review logic with the firm's researched civil practice in the Southeast — grading, drainage, and utility coordination documented against the local authority's published standards. That treatment is set out in the <a href="/locations/alabama/birmingham/civil-engineering/">Civil Engineering Birmingham AL</a> guide, where steep residual terrain and an older urban drainage network shape the permit set.</p></div></div></section>`;
+}
+
+/** Monopoly Wave-2 W2-A17 (2026-12-25): sibling support section on the
+ *  Avondale civil child carrying one exact-anchor link to the
+ *  Birmingham civil carrier. Gated in cityServicePage() to
+ *  arizona/avondale/civil-engineering only. */
+function avondaleCivilBirminghamSection(): string {
+  return `<section class="block"><div class="container"><h2>Site Civil Work <em>Beyond Arizona</em></h2><div class="prose"><p>Avondale site work is one stop on a national civil practice: the same grading, drainage, and utility coordination discipline is documented for the Southeast in the <a href="/locations/alabama/birmingham/civil-engineering/">Civil Engineering Birmingham AL</a> guide, where Valley-and-Ridge terrain and Birmingham Water Works coordination set the review pattern.</p></div></section>`;
+}
+
 /** Monopoly Wave-1 (2026-12-24): "mep engineering evansville in" (#9)
  *  — title + first-block repair on the Evansville metro MEP carrier.
  *  This block renders as the first content block under the H1 (inside
@@ -10358,6 +10385,13 @@ function disciplineHubPage(hub: DisciplineHub): string {
       </div></section>`
     : "";
 
+  const civilBirminghamGuide = hub.slug === "civil-engineering"
+    ? `<section class="section section--white"><div class="container container--narrow">
+        <h2>Civil Work, <em>City by City</em></h2>
+        <p>Civil scopes are documented market by market, against each jurisdiction's drainage, frontage, and utility standards. The <a href="/locations/alabama/birmingham/civil-engineering/">Civil Engineering Birmingham AL</a> guide sets out that treatment for Birmingham: grading and stormwater design for steep residual terrain, coordinated with the city's permit review and Birmingham Water Works.</p>
+      </div></section>`
+    : "";
+
   const body = `
     <div class="hero hero--page">
       <div class="hero-inner">
@@ -10395,7 +10429,7 @@ ${structuralSupport}
 ${structuralChurches}
 ${structuralFacade}   
 ${structuralBroadcast}
-${structuralIndustrial}${structuralMetroGuides}
+${structuralIndustrial}${structuralMetroGuides}${civilBirminghamGuide}
 ${R31_DISCIPLINE_SECTIONS[hub.slug] ?? ""}
 ${residualsFaqSection(hub.faqs)}
 
@@ -10778,7 +10812,7 @@ ${breadcrumb(crumbs)}
 <section class="hero"><div class="container"><p class="kicker">${esc(expansion.stateAbbrev)} • ${esc(metro.county)}</p><h1>Engineering Services in ${esc(metro.name)}</h1><p class="lede">Apex Grid’s five researched engineering services for ${esc(metro.name)}, ${esc(expansion.stateName)}. The responsible professional and local authority confirm project-specific scope, licensure, code edition, and filing requirements.</p></div></section>
 ${familyVisual("location", `Service location shown: ${metro.name}, ${expansion.stateName}.`)}
 <section class="block"><div class="container"><h2>${esc(metro.name)} <em>Service Paths</em></h2><div class="grid2">${metro.services.map((service) =>
-    `<a class="card" href="${esc(`${url}${service.serviceSlug}/`)}"><div class="label">${esc(service.kicker)}</div><h3>${esc(service.h1)}</h3><p>${esc(service.lede)}</p></a>`,
+    `<a class="card" href="${esc(`${url}${service.serviceSlug}/`)}"><div class="label">${esc(service.kicker)}</div><h3>${expansion.stateSlug === "alabama" && metro.slug === "birmingham" && service.serviceSlug === "civil-engineering" ? "Civil Engineering Birmingham AL" : esc(service.h1)}</h3><p>${esc(service.lede)}</p></a>`,
   ).join("")}</div></div></section>
 <section class="block"><div class="container"><h2>Local <em>project context</em></h2><div class="prose">${metro.services.slice(0, 3).map((service) =>
     `<p><strong>${esc(service.serviceSlug)}:</strong> ${esc(service.localConditions)} ${esc(service.projectTypes)}</p>`,
@@ -10826,7 +10860,7 @@ function batch2StatePage(expansion: Batch2StateExpansion, stateCities: CityData[
   const firstMetro = expansion.metros[0];
   const serviceLinks = BATCH2_CORE_SERVICE_SLUGS.map((slug) => {
     const service = firstMetro.services.find((candidate) => candidate.serviceSlug === slug)!;
-    return `<a href="/locations/${expansion.stateSlug}/${firstMetro.slug}/${slug}/">${esc(service.serviceSlug)} in ${esc(expansion.stateName)}</a>`;
+    return `<a href="/locations/${expansion.stateSlug}/${firstMetro.slug}/${slug}/">${expansion.stateSlug === "alabama" && slug === "civil-engineering" ? "Civil Engineering Birmingham AL" : `${esc(service.serviceSlug)} in ${esc(expansion.stateName)}`}</a>`;
   }).join("");
   const metroLinks = expansion.metros.map((metro) => {
     const links = metro.services.map((service) =>
@@ -10952,7 +10986,7 @@ function batch2ServicePage(
   const sourceLinks = batch2SourceLinks(sources);
   const body = `<main>
 ${breadcrumb(crumbs)}
-<section class="hero"><div class="container"><p class="kicker">${esc(service.kicker)}</p><h1>${esc(service.h1)}</h1><p class="lede">${esc(batch2AnswerLede(expansion, metro, service))} ${esc(service.lede)}</p>${expansion.stateSlug === "south-dakota" && metro.slug === "brookings" && service.serviceSlug === "mep-engineering" ? brookingsMepFirstBlock() : ""}${expansion.stateSlug === "south-carolina" && metro.slug === "rock-hill" && service.serviceSlug === "mep-engineering" ? rockHillMepFirstBlock() : ""}</div></section>
+<section class="hero"><div class="container"><p class="kicker">${esc(service.kicker)}</p><h1>${esc(service.h1)}</h1><p class="lede">${esc(batch2AnswerLede(expansion, metro, service))} ${esc(service.lede)}</p>${expansion.stateSlug === "south-dakota" && metro.slug === "brookings" && service.serviceSlug === "mep-engineering" ? brookingsMepFirstBlock() : ""}${expansion.stateSlug === "south-carolina" && metro.slug === "rock-hill" && service.serviceSlug === "mep-engineering" ? rockHillMepFirstBlock() : ""}${expansion.stateSlug === "alabama" && metro.slug === "birmingham" && service.serviceSlug === "civil-engineering" ? birminghamCivilFirstBlock() : ""}</div></section>
 ${familyVisual(motifForText(service.h1), `Service location shown: ${metro.name}, ${expansion.stateName}.`)}
 <section class="block"><div class="container"><h2>Permit <em>authority</em></h2><div class="prose"><p>${esc(service.permitAuthority)}</p></div></div></section>
 <section class="block"><div class="container"><h2>Code <em>context</em></h2><div class="prose"><p>${esc(service.codeContext)}</p></div></div></section>
@@ -10968,7 +11002,7 @@ ${expansion.stateSlug === "nebraska" && metro.slug === "omaha" && service.servic
 ${expansion.stateSlug === "new-mexico" && metro.slug === "albuquerque" && service.serviceSlug === "mep-engineering" ? albuquerqueMepfSupportSection() : ""}
 ${expansion.stateSlug === "nebraska" && metro.slug === "lincoln" && service.serviceSlug === "mep-engineering" ? lincolnMepfSupportSection() : ""}
 ${expansion.stateSlug === "illinois" && metro.slug === "chicago" && service.serviceSlug === "civil-engineering" ? chicagoCivilPermitSupportSection() : ""}
-${expansion.stateSlug === "illinois" && metro.slug === "peoria" && service.serviceSlug === "civil-engineering" ? peoriaCivilPermitSupportSection() : ""}
+${expansion.stateSlug === "illinois" && metro.slug === "peoria" && service.serviceSlug === "civil-engineering" ? peoriaCivilPermitSupportSection() : ""}${expansion.stateSlug === "arkansas" && metro.slug === "bentonville" && service.serviceSlug === "civil-engineering" ? bentonvilleCivilBirminghamSection() : ""}
 ${expansion.stateSlug === "north-dakota" && metro.slug === "grand-forks" && service.serviceSlug === "mep-engineering" ? grandForksMepCarrierSection() : ""}
 ${expansion.stateSlug === "north-dakota" && metro.slug === "grand-forks" && service.serviceSlug === "mep-engineering" ? grandForksPhraseTopUpSection() : ""}
 ${expansion.stateSlug === "north-dakota" && metro.slug === "bismarck" && service.serviceSlug === "mep-engineering" ? bismarckCityStateLinkSection() : ""}
@@ -10984,7 +11018,7 @@ ${METRO_SERVICE_EXTRA_SECTIONS[`${metro.slug}/${service.serviceSlug}`] ?? ""}<se
 <section class="ctaband"><div class="container"><h2>Discuss your ${esc(metro.name)} scope</h2><p>Send the address, existing records, proposed use, authority correspondence, and requested deliverable. Responsible professional review and availability are confirmed before work begins.</p><a class="cta" href="/contact">Request a Project Review</a></div></section>
 </main>`;
   const html = htmlShell({
-    title: service.title,
+    title: expansion.stateSlug === "alabama" && metro.slug === "birmingham" && service.serviceSlug === "civil-engineering" ? "Civil Engineering Birmingham AL | Birmingham Civil Engineering Services | Apex Grid" : service.title,
     description: service.description,
     canonical: `${SITE}${url}`,
     schemaJson: [
@@ -15787,7 +15821,7 @@ ${familyVisual("location", `Service location shown: ${city.name}, ${state.name}.
   <h2>${svc.slug === "pe-stamping" ? `PE Stamping &amp; Sealing for <em>${esc(city.name)}</em> Projects` : `${esc(svc.shortName)} Engineering for <em>${esc(city.name)}</em> Projects`}</h2>
   <div class="prose">${depthNarrative !== null ? depthNarrative.split("\n\n").map((p) => `<p>${esc(p)}</p>`).join("") : `<p>${esc(city.narratives[svc.narrativeKey] ?? "")}</p>`}</div>
 </div></section>
-${state.slug === "california" && city.slug === "fresno" && svc.slug === "mep-engineering" ? fresnoCarrierSection() : ""}
+${state.slug === "california" && city.slug === "fresno" && svc.slug === "mep-engineering" ? fresnoCarrierSection() : ""}${state.slug === "arizona" && city.slug === "avondale" && svc.slug === "civil-engineering" ? avondaleCivilBirminghamSection() : ""}
 ${state.slug === "north-dakota" && city.slug === "bismarck" && svc.slug === "mep-engineering" ? bismarckCityStateLinkSection() : ""}
 ${state.slug === "california" && city.slug === "bakersfield" && svc.slug === "mep-engineering" ? fresnoDefenseSection("bakersfield") : ""}
 ${state.slug === "texas" && city.slug === "mckinney" && svc.slug === "mep-engineering" ? mckinneyCarrierHtml() : ""}
