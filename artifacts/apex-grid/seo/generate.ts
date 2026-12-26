@@ -10812,7 +10812,7 @@ ${breadcrumb(crumbs)}
 <section class="hero"><div class="container"><p class="kicker">${esc(expansion.stateAbbrev)} • ${esc(metro.county)}</p><h1>Engineering Services in ${esc(metro.name)}</h1><p class="lede">Apex Grid’s five researched engineering services for ${esc(metro.name)}, ${esc(expansion.stateName)}. The responsible professional and local authority confirm project-specific scope, licensure, code edition, and filing requirements.</p></div></section>
 ${familyVisual("location", `Service location shown: ${metro.name}, ${expansion.stateName}.`)}
 <section class="block"><div class="container"><h2>${esc(metro.name)} <em>Service Paths</em></h2><div class="grid2">${metro.services.map((service) =>
-    `<a class="card" href="${esc(`${url}${service.serviceSlug}/`)}"><div class="label">${esc(service.kicker)}</div><h3>${expansion.stateSlug === "alabama" && metro.slug === "birmingham" && service.serviceSlug === "civil-engineering" ? "Civil Engineering Birmingham AL" : esc(service.h1)}</h3><p>${esc(service.lede)}</p></a>`,
+    `<a class="card" href="${esc(`${url}${service.serviceSlug}/`)}"><div class="label">${esc(service.kicker)}</div><h3>${esc(service.h1)}</h3><p>${esc(service.lede)}</p></a>`,
   ).join("")}</div></div></section>
 <section class="block"><div class="container"><h2>Local <em>project context</em></h2><div class="prose">${metro.services.slice(0, 3).map((service) =>
     `<p><strong>${esc(service.serviceSlug)}:</strong> ${esc(service.localConditions)} ${esc(service.projectTypes)}</p>`,
@@ -15952,7 +15952,7 @@ ${familyVisual("location", `Service location shown: ${city.name}, ${state.name}.
   <h2>Services in <em>${esc(city.name)}</em></h2>
   <div class="grid2">
   ${SERVICES.map(
-    (s) => `<a class="card" href="/locations/${state.slug}/${city.slug}/${s.slug}/"><div class="label">${esc(s.shortName)}</div><h3>${esc(s.name)} in ${esc(city.name)}</h3><p>${esc(s.intro)}</p></a>`,
+    (s) => `<a class="card" href="/locations/${state.slug}/${city.slug}/${s.slug}/"><div class="label">${esc(s.shortName)}</div><h3>${state.slug === "alabama" && city.slug === "birmingham" && s.slug === "civil-engineering" ? "Civil Engineering Birmingham AL" : `${esc(s.name)} in ${esc(city.name)}`}</h3><p>${esc(s.intro)}</p></a>`,
   ).join("")}
   </div>
 </div></section>
