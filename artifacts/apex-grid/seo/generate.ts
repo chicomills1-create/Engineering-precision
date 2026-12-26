@@ -5712,6 +5712,44 @@ function avondaleCivilBirminghamSection(): string {
   return `<section class="block"><div class="container"><h2>Site Civil Work <em>Beyond Arizona</em></h2><div class="prose"><p>Avondale site work is one stop on a national civil practice: the same grading, drainage, and utility coordination discipline is documented for the Southeast in the <a href="/locations/alabama/birmingham/civil-engineering/">Civil Engineering Birmingham AL</a> guide, where Valley-and-Ridge terrain and Birmingham Water Works coordination set the review pattern.</p></div></section>`;
 }
 
+/** Monopoly Wave-2 W2-A20 (2026-12-26): "civil engineering anaheim
+ *  ca" — title + first-block repair on the Anaheim civil child.
+ *  This passage renders as the first content block under the H1
+ *  (inside the hero, before the lede), gated in cityServicePage()
+ *  to california/anaheim/civil-engineering only. The title repair
+ *  rides the same function's gated title ternary. Passage is the
+ *  packet text verbatim (zero links). */
+function anaheimCivilFirstBlock(): string {
+  return `<p class="lede">Anaheim reviewers expect civil documents that agree with each other. Apex Grid supplies civil engineering Anaheim ca teams can file as a single story: grading, drainage, stormwater quality, and site improvements designed from your surveys and records under California practice, sealed and coordinated across every sheet. Anyone shortlisting anaheim civil engineering firms will find the commercial terms refreshingly plain — veteran-owned, licensed in 49 states, priced in writing before work begins, and produced in days instead of months. When the civil set is consistent, the permit conversation changes from corrections to conditions, and the project keeps the timeline it was promised.</p>`;
+}
+
+/** Monopoly Wave-2 W2-A20 (2026-12-26): the California state hub
+ *  gains a city pointer carrying one exact-anchor link to the
+ *  Anaheim civil carrier. California is a phase-1 state rendered
+ *  by statePage, so the gate rides statePage's gate line inline
+ *  beside the Fresno defense gate; every other state hub renders
+ *  byte-identical. */
+function californiaAnaheimCivilSection(): string {
+  return `<section class="block"><div class="container"><h2>Anaheim: <em>civil sets that agree</em></h2><div class="prose"><p>Orange County's largest review load runs through Anaheim, where grading, drainage, and stormwater quality have to arrive as one consistent story or the set comes back as corrections. The <a href="/locations/california/anaheim/civil-engineering/">Civil Engineering Anaheim CA</a> guide sets out that treatment for Anaheim: site improvements designed from your surveys and records under California practice, sealed and coordinated across every sheet.</p></div></div></section>`;
+}
+
+/** Monopoly Wave-2 W2-A20 (2026-12-26): sibling support section on
+ *  the Birmingham civil child carrying one exact-anchor link to
+ *  the Anaheim civil carrier. Gated in batch2ServicePage() to
+ *  alabama/birmingham/civil-engineering only; the W2-A17 treatment
+ *  on this page is otherwise untouched. */
+function birminghamCivilAnaheimSection(): string {
+  return `<section class="block"><div class="container"><h2>The Same Civil Standard, <em>Applied in California</em></h2><div class="prose"><p>Birmingham's review pattern — one coordinated set instead of a pile of sheets — is the same discipline the firm documents on the West Coast. The <a href="/locations/california/anaheim/civil-engineering/">Civil Engineering Anaheim CA</a> guide carries that treatment for Anaheim, where grading, drainage, and stormwater quality are designed under California practice and sealed as a single filing story.</p></div></div></section>`;
+}
+
+/** Monopoly Wave-2 W2-A20 (2026-12-26): sibling support section on
+ *  the Avondale civil child carrying one exact-anchor link to the
+ *  Anaheim civil carrier. Gated in cityServicePage() to
+ *  arizona/avondale/civil-engineering only. */
+function avondaleCivilAnaheimSection(): string {
+  return `<section class="block"><div class="container"><h2>Site Civil Work on the <em>West Coast</em></h2><div class="prose"><p>Avondale's desert grading and retention practice has a California counterpart in the firm's researched civil work: the <a href="/locations/california/anaheim/civil-engineering/">Civil Engineering Anaheim CA</a> guide documents how an Anaheim set is built — drainage, stormwater quality, and site improvements coordinated from the client's records and sealed under California practice.</p></div></section>`;
+}
+
 /** Monopoly Wave-1 (2026-12-24): "mep engineering evansville in" (#9)
  *  — title + first-block repair on the Evansville metro MEP carrier.
  *  This block renders as the first content block under the H1 (inside
@@ -7173,7 +7211,7 @@ ${state.slug === "colorado" ? coloradoEnergyHubSection() : ""}
 ${state.slug === "iowa" ? iowaCarrollStateHubSection() : ""}
 ${state.slug === "south-carolina" ? southCarolinaRockHillHubSection() : ""}
 ${state.slug === "arizona" ? maricopaCityDefenseSection("") : ""}
-${state.slug === "california" ? fresnoDefenseSection("") : ""}
+${state.slug === "california" ? fresnoDefenseSection("") : ""}${state.slug === "california" ? californiaAnaheimCivilSection() : ""}
 ${state.slug === "hawaii" ? `<section class="block"><div class="container">
   <h2>Engineering Coverage in <em>Honolulu</em></h2>
   <div class="grid2">
@@ -10432,6 +10470,13 @@ function disciplineHubPage(hub: DisciplineHub): string {
       </div></section>`
     : "";
 
+  const civilAnaheimGuide = hub.slug === "civil-engineering"
+    ? `<section class="section section--white"><div class="container container--narrow">
+        <h2>Where the Set Has to <em>Agree With Itself</em></h2>
+        <p>Some review counters judge a civil package on internal consistency above everything else. The <a href="/locations/california/anaheim/civil-engineering/">Civil Engineering Anaheim CA</a> guide sets out that treatment for Anaheim: grading, drainage, and stormwater quality designed from the client's surveys and records, sealed and coordinated across every sheet so the permit conversation runs on conditions, not corrections.</p>
+      </div></section>`
+    : "";
+
   const body = `
     <div class="hero hero--page">
       <div class="hero-inner">
@@ -10469,7 +10514,7 @@ ${structuralSupport}
 ${structuralChurches}
 ${structuralFacade}   
 ${structuralBroadcast}
-${structuralIndustrial}${structuralMetroGuides}${structuralAbileneMetroGuide}${structuralMidlandMetroGuide}${structuralCorvallisMetroGuide}${civilBirminghamGuide}
+${structuralIndustrial}${structuralMetroGuides}${structuralAbileneMetroGuide}${structuralMidlandMetroGuide}${structuralCorvallisMetroGuide}${civilBirminghamGuide}${civilAnaheimGuide}
 ${R31_DISCIPLINE_SECTIONS[hub.slug] ?? ""}
 ${residualsFaqSection(hub.faqs)}
 
@@ -11184,7 +11229,7 @@ ${expansion.stateSlug === "nebraska" && metro.slug === "omaha" && service.servic
 ${expansion.stateSlug === "new-mexico" && metro.slug === "albuquerque" && service.serviceSlug === "mep-engineering" ? albuquerqueMepfSupportSection() : ""}
 ${expansion.stateSlug === "nebraska" && metro.slug === "lincoln" && service.serviceSlug === "mep-engineering" ? lincolnMepfSupportSection() : ""}
 ${expansion.stateSlug === "illinois" && metro.slug === "chicago" && service.serviceSlug === "civil-engineering" ? chicagoCivilPermitSupportSection() : ""}
-${expansion.stateSlug === "illinois" && metro.slug === "peoria" && service.serviceSlug === "civil-engineering" ? peoriaCivilPermitSupportSection() : ""}${expansion.stateSlug === "arkansas" && metro.slug === "bentonville" && service.serviceSlug === "civil-engineering" ? bentonvilleCivilBirminghamSection() : ""}
+${expansion.stateSlug === "illinois" && metro.slug === "peoria" && service.serviceSlug === "civil-engineering" ? peoriaCivilPermitSupportSection() : ""}${expansion.stateSlug === "arkansas" && metro.slug === "bentonville" && service.serviceSlug === "civil-engineering" ? bentonvilleCivilBirminghamSection() : ""}${expansion.stateSlug === "alabama" && metro.slug === "birmingham" && service.serviceSlug === "civil-engineering" ? birminghamCivilAnaheimSection() : ""}
 ${expansion.stateSlug === "north-dakota" && metro.slug === "grand-forks" && service.serviceSlug === "mep-engineering" ? grandForksMepCarrierSection() : ""}
 ${expansion.stateSlug === "north-dakota" && metro.slug === "grand-forks" && service.serviceSlug === "mep-engineering" ? grandForksPhraseTopUpSection() : ""}
 ${expansion.stateSlug === "north-dakota" && metro.slug === "bismarck" && service.serviceSlug === "mep-engineering" ? bismarckCityStateLinkSection() : ""}
@@ -15994,7 +16039,7 @@ function cityServicePage(state: StateData, city: CityData, svc: ServiceDef, sibl
 ${breadcrumb(crumbs)}
 <section class="hero"><div class="container">
   <p class="kicker">${esc(city.name)}, ${esc(state.abbrev)} · Licensed Professional Engineering</p>
-  <h1>${esc(svc.h1)} <span class="dim">in ${esc(city.name)}</span></h1>${state.slug === "arizona" && city.slug === "phoenix" && svc.slug === "mep-engineering" ? "\n" + phoenixMepServicesFirstBlock() : ""}${state.slug === "arizona" && city.slug === "phoenix" && svc.slug === "structural-engineering" ? "\n" + phoenixStructuralServicesFirstBlock() : ""}${state.slug === "arizona" && city.slug === "phoenix" && svc.slug === "civil-engineering" ? "\n" + phoenixCivilServicesFirstBlock() : ""}${state.slug === "arizona" && city.slug === "tucson" && svc.slug === "mep-engineering" ? "\n" + tucsonMepServicesFirstBlock() : ""}${state.slug === "arizona" && city.slug === "gilbert" && svc.slug === "civil-engineering" ? "\n" + gilbertSiteDevelopmentFirstBlock() : ""}
+  <h1>${esc(svc.h1)} <span class="dim">in ${esc(city.name)}</span></h1>${state.slug === "arizona" && city.slug === "phoenix" && svc.slug === "mep-engineering" ? "\n" + phoenixMepServicesFirstBlock() : ""}${state.slug === "arizona" && city.slug === "phoenix" && svc.slug === "structural-engineering" ? "\n" + phoenixStructuralServicesFirstBlock() : ""}${state.slug === "arizona" && city.slug === "phoenix" && svc.slug === "civil-engineering" ? "\n" + phoenixCivilServicesFirstBlock() : ""}${state.slug === "arizona" && city.slug === "tucson" && svc.slug === "mep-engineering" ? "\n" + tucsonMepServicesFirstBlock() : ""}${state.slug === "arizona" && city.slug === "gilbert" && svc.slug === "civil-engineering" ? "\n" + gilbertSiteDevelopmentFirstBlock() : ""}${state.slug === "california" && city.slug === "anaheim" && svc.slug === "civil-engineering" ? "\n" + anaheimCivilFirstBlock() : ""}
   <p class="lede">${esc(answerLede(svc, city.name, state.abbrev, city.ahj.office))}</p>
 </div></section>
 ${familyVisual("location", `Service location shown: ${city.name}, ${state.name}.`)}
@@ -16003,7 +16048,7 @@ ${familyVisual("location", `Service location shown: ${city.name}, ${state.name}.
   <h2>${svc.slug === "pe-stamping" ? `PE Stamping &amp; Sealing for <em>${esc(city.name)}</em> Projects` : `${esc(svc.shortName)} Engineering for <em>${esc(city.name)}</em> Projects`}</h2>
   <div class="prose">${depthNarrative !== null ? depthNarrative.split("\n\n").map((p) => `<p>${esc(p)}</p>`).join("") : `<p>${esc(city.narratives[svc.narrativeKey] ?? "")}</p>`}</div>
 </div></section>
-${state.slug === "california" && city.slug === "fresno" && svc.slug === "mep-engineering" ? fresnoCarrierSection() : ""}${state.slug === "arizona" && city.slug === "avondale" && svc.slug === "civil-engineering" ? avondaleCivilBirminghamSection() : ""}
+${state.slug === "california" && city.slug === "fresno" && svc.slug === "mep-engineering" ? fresnoCarrierSection() : ""}${state.slug === "arizona" && city.slug === "avondale" && svc.slug === "civil-engineering" ? avondaleCivilBirminghamSection() : ""}${state.slug === "arizona" && city.slug === "avondale" && svc.slug === "civil-engineering" ? avondaleCivilAnaheimSection() : ""}
 ${state.slug === "north-dakota" && city.slug === "bismarck" && svc.slug === "mep-engineering" ? bismarckCityStateLinkSection() : ""}
 ${state.slug === "california" && city.slug === "bakersfield" && svc.slug === "mep-engineering" ? fresnoDefenseSection("bakersfield") : ""}
 ${state.slug === "texas" && city.slug === "mckinney" && svc.slug === "mep-engineering" ? mckinneyCarrierHtml() : ""}
@@ -16077,7 +16122,7 @@ ${R31_CITY_SERVICE_SECTIONS[`${state.slug}/${city.slug}/${svc.slug}`] ?? ""}
 </div></section>`;
 
   return htmlShell({
-    title: state.slug === "arizona" && city.slug === "gilbert" && svc.slug === "civil-engineering" ? "Site Development Engineering in Gilbert, AZ | Land Development Gilbert AZ | Apex Grid" : state.slug === "arizona" && city.slug === "tucson" && svc.slug === "mep-engineering" ? "MEP Engineering Services in Tucson, AZ | MEP Design Tucson | Apex Grid" : state.slug === "arizona" && city.slug === "phoenix" && svc.slug === "mep-engineering" ? "MEP Engineering Services in Phoenix, AZ | MEP Engineering Firm Phoenix | Apex Grid" : state.slug === "arizona" && city.slug === "phoenix" && svc.slug === "structural-engineering" ? "Structural Engineering Services in Phoenix, AZ | Structural Design Services Phoenix | Apex Grid" : state.slug === "arizona" && city.slug === "phoenix" && svc.slug === "civil-engineering" ? "Civil Engineering Design Services in Phoenix, AZ | Civil Engineer Phoenix AZ | Apex Grid" : `Best ${svc.shortName} Engineer in ${city.name} | Fast Turnaround | Apex Grid Engineering`,
+    title: state.slug === "california" && city.slug === "anaheim" && svc.slug === "civil-engineering" ? "Civil Engineering Anaheim CA | Anaheim Civil Engineering Services | Apex Grid" : state.slug === "arizona" && city.slug === "gilbert" && svc.slug === "civil-engineering" ? "Site Development Engineering in Gilbert, AZ | Land Development Gilbert AZ | Apex Grid" : state.slug === "arizona" && city.slug === "tucson" && svc.slug === "mep-engineering" ? "MEP Engineering Services in Tucson, AZ | MEP Design Tucson | Apex Grid" : state.slug === "arizona" && city.slug === "phoenix" && svc.slug === "mep-engineering" ? "MEP Engineering Services in Phoenix, AZ | MEP Engineering Firm Phoenix | Apex Grid" : state.slug === "arizona" && city.slug === "phoenix" && svc.slug === "structural-engineering" ? "Structural Engineering Services in Phoenix, AZ | Structural Design Services Phoenix | Apex Grid" : state.slug === "arizona" && city.slug === "phoenix" && svc.slug === "civil-engineering" ? "Civil Engineering Design Services in Phoenix, AZ | Civil Engineer Phoenix AZ | Apex Grid" : `Best ${svc.shortName} Engineer in ${city.name} | Fast Turnaround | Apex Grid Engineering`,
     description: `Licensed ${svc.name.toLowerCase()} for ${city.name}, ${state.abbrev} commercial projects. Permits through ${city.ahj.office}; designed to the ${city.codes.building.split(",")[0].split("(")[0].trim()} with local amendments.`,
     canonical: `${SITE}${url}`,
     schemaJson: [orgSchema, svcSchema, faqSchema, breadcrumbSchema(crumbs)],
