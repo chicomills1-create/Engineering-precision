@@ -5863,6 +5863,43 @@ function bridgeportPeStampAnaheimSection(): string {
   return `<section class="block"><div class="container"><h2>Sealing Review on <em>Both Coasts</em></h2><div class="prose"><p>Bridgeport submittals are sealed under Connecticut's frame; California work carries its own licensure and its own reviewer expectations at the counter. The <a href="/locations/california/anaheim/pe-stamping/">Pe Stamping Anaheim CA</a> guide sets out how the West Coast version runs: the furnished set reviewed as one package, the California PE stamp applied to the documents that qualify, and anything that cannot be sealed named with the path to fix it.</p></div></div></section>`;
 }
 
+/** Monopoly Wave-2 W2-A32 (2026-12-26): "structural engineering
+ *  arvada co" — first-block repair on the Arvada structural child.
+ *  This passage renders as the first content block under the H1
+ *  (inside the hero, before the lede), gated in cityServicePage()
+ *  to colorado/arvada/structural-engineering only. The title repair
+ *  rides the same function's gated title ternary. Passage is the
+ *  packet text verbatim (zero links). */
+function arvadaStructuralFirstBlock(): string {
+  return `<p class="lede">Arvada structural problems announce themselves early — in the first review letter. Apex Grid delivers structural engineering Arvada co sets designed to avoid that letter: foundations, framing, and lateral systems calculated from your architectural and existing-condition records and sealed as one coordinated package suited to Front Range conditions. Owners benchmarking arvada structural engineering firms get the standing terms — veteran-owned, licensed in 49 states, priced in writing before design begins, and delivered in days rather than months. Snow, wind, and soil assumptions are stated on the calculations where a reviewer can find them, so approval is a verification, not a negotiation.</p>`;
+}
+
+/** Monopoly Wave-2 W2-A32 (2026-12-26): the Colorado state hub
+ *  gains a city pointer carrying one exact-anchor link to the
+ *  Arvada structural carrier. Colorado is a researched-expansion
+ *  state rendered by batch2StatePage, so the gate rides that
+ *  function's state-gate line inline beside the Alabama/New
+ *  York/Oregon gates; every other state hub renders byte-identical. */
+function coloradoArvadaStructuralSection(): string {
+  return `<section class="block"><div class="container"><h2>Arvada: <em>Front Range structural sets</em></h2><div class="prose"><p>Colorado's researched guides are organized market by market, and the Denver metro's northwest corridor runs through Arvada — suburban additions, accessory dwellings, and commercial frames reviewed under Front Range snow and wind loads. The <a href="/locations/colorado/arvada/structural-engineering/">Structural Engineering Arvada CO</a> guide sets out that treatment: foundations, framing, and lateral systems calculated from the project records and sealed as one coordinated package.</p></div></div></section>`;
+}
+
+/** Monopoly Wave-2 W2-A32 (2026-12-26): sibling support section on
+ *  the Bridgeport structural child carrying one exact-anchor link
+ *  to the Arvada structural carrier. Gated in batch2ServicePage()
+ *  to connecticut/bridgeport/structural-engineering only. */
+function bridgeportStructuralArvadaSection(): string {
+  return `<section class="block"><div class="container"><h2>Structural Practice <em>at the Front Range</em></h2><div class="prose"><p>Bridgeport's structural work runs through port-adjacent reuse and multifamily rehabilitation on the Sound; the firm's Colorado practice answers a different geography — Front Range snow, wind, and expansive-soil conditions on Denver-metro projects. The <a href="/locations/colorado/arvada/structural-engineering/">Structural Engineering Arvada CO</a> guide documents that treatment: foundations, framing, and lateral systems calculated from the furnished records and sealed as one coordinated set.</p></div></div></section>`;
+}
+
+/** Monopoly Wave-2 W2-A32 (2026-12-26): sibling support section on
+ *  the Dover structural child carrying one exact-anchor link to
+ *  the Arvada structural carrier. Gated in batch2ServicePage()
+ *  to delaware/dover/structural-engineering only. */
+function doverStructuralArvadaSection(): string {
+  return `<section class="block"><div class="container"><h2>Structural Practice <em>in the Denver Metro</em></h2><div class="prose"><p>Dover's structural scopes center on capitol-district offices, small industrial buildings, and downtown infill; the firm's Front Range work is documented for Arvada, where suburban growth keeps foundations, framing, and lateral design in steady review. The <a href="/locations/colorado/arvada/structural-engineering/">Structural Engineering Arvada CO</a> guide sets out that treatment — calculations stated where a reviewer can find them, and the sealed set delivered as one package.</p></div></div></section>`;
+}
+
 /** Monopoly Wave-1 (2026-12-24): "mep engineering evansville in" (#9)
  *  — title + first-block repair on the Evansville metro MEP carrier.
  *  This block renders as the first content block under the H1 (inside
@@ -10597,6 +10634,13 @@ function disciplineHubPage(hub: DisciplineHub): string {
       </div></section>`
     : "";
 
+  const structuralArvadaLocationsGuide = hub.slug === "structural-engineering"
+    ? `<section class="section section--white"><div class="container container--narrow">
+        <h2>Structural Work in <em>Arvada, Colorado</em></h2>
+        <p>Some structural markets are documented city by city, against the review pattern that market actually runs. The <a href="/locations/colorado/arvada/structural-engineering/">Structural Engineering Arvada CO</a> guide sets out that treatment for Arvada: foundations, framing, and lateral systems designed for Front Range snow, wind, and soil conditions, calculated from the client's records and sealed as one coordinated package.</p>
+      </div></section>`
+    : "";
+
   const body = `
     <div class="hero hero--page">
       <div class="hero-inner">
@@ -10634,7 +10678,7 @@ ${structuralSupport}
 ${structuralChurches}
 ${structuralFacade}   
 ${structuralBroadcast}
-${structuralIndustrial}${structuralMetroGuides}${structuralAbileneMetroGuide}${structuralMidlandMetroGuide}${structuralCorvallisMetroGuide}${civilBirminghamGuide}${civilAnaheimGuide}${electricalAnaheimGuide}
+${structuralIndustrial}${structuralMetroGuides}${structuralAbileneMetroGuide}${structuralMidlandMetroGuide}${structuralCorvallisMetroGuide}${civilBirminghamGuide}${civilAnaheimGuide}${electricalAnaheimGuide}${structuralArvadaLocationsGuide}
 ${R31_DISCIPLINE_SECTIONS[hub.slug] ?? ""}
 ${residualsFaqSection(hub.faqs)}
 
@@ -11250,7 +11294,7 @@ ${expansion.stateSlug === "south-dakota" ? brookingsHubDefenseSection("") : ""}
 ${expansion.stateSlug === "new-mexico" ? roswellDefenseSection("") : ""}
 ${expansion.stateSlug === "montana" ? billingsStateHubSection() : ""}
 ${expansion.stateSlug === "louisiana" ? lakeCharlesSupportSection("state") : ""}
-${expansion.stateSlug === "tennessee" ? nashvilleSupportSection("state") : ""}${expansion.stateSlug === "alabama" ? alabamaHuntsvilleMetroSection() : ""}${expansion.stateSlug === "alabama" ? alabamaHuntsvillePeStampSection() : ""}${expansion.stateSlug === "alabama" ? alabamaHuntsvillePlanCheckSection() : ""}${expansion.stateSlug === "alabama" ? alabamaHuntsvillePermitGuideSection() : ""}${expansion.stateSlug === "new-york" ? newYorkRochesterPeStampSection() : ""}${expansion.stateSlug === "new-york" ? newYorkRochesterCalcsSection() : ""}${expansion.stateSlug === "oregon" ? oregonCorvallisMetroSection() : ""}${expansion.stateSlug === "oregon" ? oregonCorvallisPeStampSection() : ""}${expansion.stateSlug === "oregon" ? oregonCorvallisCalcsSection() : ""}${expansion.stateSlug === "oregon" ? oregonCorvallisPermitGuideSection() : ""}
+${expansion.stateSlug === "tennessee" ? nashvilleSupportSection("state") : ""}${expansion.stateSlug === "alabama" ? alabamaHuntsvilleMetroSection() : ""}${expansion.stateSlug === "alabama" ? alabamaHuntsvillePeStampSection() : ""}${expansion.stateSlug === "alabama" ? alabamaHuntsvillePlanCheckSection() : ""}${expansion.stateSlug === "alabama" ? alabamaHuntsvillePermitGuideSection() : ""}${expansion.stateSlug === "new-york" ? newYorkRochesterPeStampSection() : ""}${expansion.stateSlug === "new-york" ? newYorkRochesterCalcsSection() : ""}${expansion.stateSlug === "oregon" ? oregonCorvallisMetroSection() : ""}${expansion.stateSlug === "oregon" ? oregonCorvallisPeStampSection() : ""}${expansion.stateSlug === "oregon" ? oregonCorvallisCalcsSection() : ""}${expansion.stateSlug === "oregon" ? oregonCorvallisPermitGuideSection() : ""}${expansion.stateSlug === "colorado" ? coloradoArvadaStructuralSection() : ""}
 <section class="block"><div class="container"><h2>Five researched <em>local services</em></h2><p class="prose">Each linked service is organized around the selected metro’s permit authority, code context, local physical conditions, typical project types, permit steps, official references, and responsible-professional boundaries. These pages are information resources, not local-office claims or guarantees of licensure, approval, schedule, or construction outcome.</p><div class="linkrow">${serviceLinks}</div></div></section>
 <section class="block"><div class="container"><h2>${esc(expansion.stateName)} <em>metros and services</em></h2><div class="grid2">${metroLinks}</div></div></section>
 <section class="block"><div class="container"><h2>Established ${esc(expansion.stateName)} <em>city guides</em></h2><div class="linkrow">${establishedCityLinks}</div></div></section>
@@ -11349,7 +11393,7 @@ ${expansion.stateSlug === "nebraska" && metro.slug === "omaha" && service.servic
 ${expansion.stateSlug === "new-mexico" && metro.slug === "albuquerque" && service.serviceSlug === "mep-engineering" ? albuquerqueMepfSupportSection() : ""}
 ${expansion.stateSlug === "nebraska" && metro.slug === "lincoln" && service.serviceSlug === "mep-engineering" ? lincolnMepfSupportSection() : ""}
 ${expansion.stateSlug === "illinois" && metro.slug === "chicago" && service.serviceSlug === "civil-engineering" ? chicagoCivilPermitSupportSection() : ""}
-${expansion.stateSlug === "illinois" && metro.slug === "peoria" && service.serviceSlug === "civil-engineering" ? peoriaCivilPermitSupportSection() : ""}${expansion.stateSlug === "arkansas" && metro.slug === "bentonville" && service.serviceSlug === "civil-engineering" ? bentonvilleCivilBirminghamSection() : ""}${expansion.stateSlug === "alabama" && metro.slug === "birmingham" && service.serviceSlug === "civil-engineering" ? birminghamCivilAnaheimSection() : ""}
+${expansion.stateSlug === "illinois" && metro.slug === "peoria" && service.serviceSlug === "civil-engineering" ? peoriaCivilPermitSupportSection() : ""}${expansion.stateSlug === "arkansas" && metro.slug === "bentonville" && service.serviceSlug === "civil-engineering" ? bentonvilleCivilBirminghamSection() : ""}${expansion.stateSlug === "alabama" && metro.slug === "birmingham" && service.serviceSlug === "civil-engineering" ? birminghamCivilAnaheimSection() : ""}${expansion.stateSlug === "connecticut" && metro.slug === "bridgeport" && service.serviceSlug === "structural-engineering" ? bridgeportStructuralArvadaSection() : ""}${expansion.stateSlug === "delaware" && metro.slug === "dover" && service.serviceSlug === "structural-engineering" ? doverStructuralArvadaSection() : ""}
 ${expansion.stateSlug === "north-dakota" && metro.slug === "grand-forks" && service.serviceSlug === "mep-engineering" ? grandForksMepCarrierSection() : ""}
 ${expansion.stateSlug === "north-dakota" && metro.slug === "grand-forks" && service.serviceSlug === "mep-engineering" ? grandForksPhraseTopUpSection() : ""}
 ${expansion.stateSlug === "north-dakota" && metro.slug === "bismarck" && service.serviceSlug === "mep-engineering" ? bismarckCityStateLinkSection() : ""}
@@ -16159,7 +16203,7 @@ function cityServicePage(state: StateData, city: CityData, svc: ServiceDef, sibl
 ${breadcrumb(crumbs)}
 <section class="hero"><div class="container">
   <p class="kicker">${esc(city.name)}, ${esc(state.abbrev)} · Licensed Professional Engineering</p>
-  <h1>${esc(svc.h1)} <span class="dim">in ${esc(city.name)}</span></h1>${state.slug === "arizona" && city.slug === "phoenix" && svc.slug === "mep-engineering" ? "\n" + phoenixMepServicesFirstBlock() : ""}${state.slug === "arizona" && city.slug === "phoenix" && svc.slug === "structural-engineering" ? "\n" + phoenixStructuralServicesFirstBlock() : ""}${state.slug === "arizona" && city.slug === "phoenix" && svc.slug === "civil-engineering" ? "\n" + phoenixCivilServicesFirstBlock() : ""}${state.slug === "arizona" && city.slug === "tucson" && svc.slug === "mep-engineering" ? "\n" + tucsonMepServicesFirstBlock() : ""}${state.slug === "arizona" && city.slug === "gilbert" && svc.slug === "civil-engineering" ? "\n" + gilbertSiteDevelopmentFirstBlock() : ""}${state.slug === "california" && city.slug === "anaheim" && svc.slug === "civil-engineering" ? "\n" + anaheimCivilFirstBlock() : ""}${state.slug === "california" && city.slug === "anaheim" && svc.slug === "electrical-engineering" ? "\n" + anaheimElectricalFirstBlock() : ""}${state.slug === "california" && city.slug === "anaheim" && svc.slug === "energy-code-compliance" ? "\n" + anaheimEnergyFirstBlock() : ""}${state.slug === "california" && city.slug === "anaheim" && svc.slug === "pe-stamping" ? "\n" + anaheimPeStampFirstBlock() : ""}
+  <h1>${esc(svc.h1)} <span class="dim">in ${esc(city.name)}</span></h1>${state.slug === "arizona" && city.slug === "phoenix" && svc.slug === "mep-engineering" ? "\n" + phoenixMepServicesFirstBlock() : ""}${state.slug === "arizona" && city.slug === "phoenix" && svc.slug === "structural-engineering" ? "\n" + phoenixStructuralServicesFirstBlock() : ""}${state.slug === "arizona" && city.slug === "phoenix" && svc.slug === "civil-engineering" ? "\n" + phoenixCivilServicesFirstBlock() : ""}${state.slug === "arizona" && city.slug === "tucson" && svc.slug === "mep-engineering" ? "\n" + tucsonMepServicesFirstBlock() : ""}${state.slug === "arizona" && city.slug === "gilbert" && svc.slug === "civil-engineering" ? "\n" + gilbertSiteDevelopmentFirstBlock() : ""}${state.slug === "california" && city.slug === "anaheim" && svc.slug === "civil-engineering" ? "\n" + anaheimCivilFirstBlock() : ""}${state.slug === "california" && city.slug === "anaheim" && svc.slug === "electrical-engineering" ? "\n" + anaheimElectricalFirstBlock() : ""}${state.slug === "california" && city.slug === "anaheim" && svc.slug === "energy-code-compliance" ? "\n" + anaheimEnergyFirstBlock() : ""}${state.slug === "california" && city.slug === "anaheim" && svc.slug === "pe-stamping" ? "\n" + anaheimPeStampFirstBlock() : ""}${state.slug === "colorado" && city.slug === "arvada" && svc.slug === "structural-engineering" ? "\n" + arvadaStructuralFirstBlock() : ""}
   <p class="lede">${esc(answerLede(svc, city.name, state.abbrev, city.ahj.office))}</p>
 </div></section>
 ${familyVisual("location", `Service location shown: ${city.name}, ${state.name}.`)}
@@ -16242,7 +16286,7 @@ ${R31_CITY_SERVICE_SECTIONS[`${state.slug}/${city.slug}/${svc.slug}`] ?? ""}
 </div></section>`;
 
   return htmlShell({
-    title: state.slug === "california" && city.slug === "anaheim" && svc.slug === "pe-stamping" ? "PE Stamping Anaheim CA | Anaheim PE Stamping Services | Apex Grid" : state.slug === "california" && city.slug === "anaheim" && svc.slug === "energy-code-compliance" ? "Energy Code Compliance Anaheim CA | Anaheim Energy Code Compliance Services | Apex Grid" : state.slug === "california" && city.slug === "anaheim" && svc.slug === "electrical-engineering" ? "Electrical Engineering Anaheim CA | Anaheim Electrical Engineering Services | Apex Grid" : state.slug === "california" && city.slug === "anaheim" && svc.slug === "civil-engineering" ? "Civil Engineering Anaheim CA | Anaheim Civil Engineering Services | Apex Grid" : state.slug === "arizona" && city.slug === "gilbert" && svc.slug === "civil-engineering" ? "Site Development Engineering in Gilbert, AZ | Land Development Gilbert AZ | Apex Grid" : state.slug === "arizona" && city.slug === "tucson" && svc.slug === "mep-engineering" ? "MEP Engineering Services in Tucson, AZ | MEP Design Tucson | Apex Grid" : state.slug === "arizona" && city.slug === "phoenix" && svc.slug === "mep-engineering" ? "MEP Engineering Services in Phoenix, AZ | MEP Engineering Firm Phoenix | Apex Grid" : state.slug === "arizona" && city.slug === "phoenix" && svc.slug === "structural-engineering" ? "Structural Engineering Services in Phoenix, AZ | Structural Design Services Phoenix | Apex Grid" : state.slug === "arizona" && city.slug === "phoenix" && svc.slug === "civil-engineering" ? "Civil Engineering Design Services in Phoenix, AZ | Civil Engineer Phoenix AZ | Apex Grid" : `Best ${svc.shortName} Engineer in ${city.name} | Fast Turnaround | Apex Grid Engineering`,
+    title: state.slug === "colorado" && city.slug === "arvada" && svc.slug === "structural-engineering" ? "Structural Engineering Arvada CO | Arvada Structural Engineering Services | Apex Grid" : state.slug === "california" && city.slug === "anaheim" && svc.slug === "pe-stamping" ? "PE Stamping Anaheim CA | Anaheim PE Stamping Services | Apex Grid" : state.slug === "california" && city.slug === "anaheim" && svc.slug === "energy-code-compliance" ? "Energy Code Compliance Anaheim CA | Anaheim Energy Code Compliance Services | Apex Grid" : state.slug === "california" && city.slug === "anaheim" && svc.slug === "electrical-engineering" ? "Electrical Engineering Anaheim CA | Anaheim Electrical Engineering Services | Apex Grid" : state.slug === "california" && city.slug === "anaheim" && svc.slug === "civil-engineering" ? "Civil Engineering Anaheim CA | Anaheim Civil Engineering Services | Apex Grid" : state.slug === "arizona" && city.slug === "gilbert" && svc.slug === "civil-engineering" ? "Site Development Engineering in Gilbert, AZ | Land Development Gilbert AZ | Apex Grid" : state.slug === "arizona" && city.slug === "tucson" && svc.slug === "mep-engineering" ? "MEP Engineering Services in Tucson, AZ | MEP Design Tucson | Apex Grid" : state.slug === "arizona" && city.slug === "phoenix" && svc.slug === "mep-engineering" ? "MEP Engineering Services in Phoenix, AZ | MEP Engineering Firm Phoenix | Apex Grid" : state.slug === "arizona" && city.slug === "phoenix" && svc.slug === "structural-engineering" ? "Structural Engineering Services in Phoenix, AZ | Structural Design Services Phoenix | Apex Grid" : state.slug === "arizona" && city.slug === "phoenix" && svc.slug === "civil-engineering" ? "Civil Engineering Design Services in Phoenix, AZ | Civil Engineer Phoenix AZ | Apex Grid" : `Best ${svc.shortName} Engineer in ${city.name} | Fast Turnaround | Apex Grid Engineering`,
     description: `Licensed ${svc.name.toLowerCase()} for ${city.name}, ${state.abbrev} commercial projects. Permits through ${city.ahj.office}; designed to the ${city.codes.building.split(",")[0].split("(")[0].trim()} with local amendments.`,
     canonical: `${SITE}${url}`,
     schemaJson: [orgSchema, svcSchema, faqSchema, breadcrumbSchema(crumbs)],
