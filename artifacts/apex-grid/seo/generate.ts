@@ -5791,6 +5791,45 @@ function anaheimCivilAvondaleSection(): string {
 function bentonvilleCivilAvondaleSection(): string {
   return `<section class="block"><div class="container"><h2>The Same Civil Standard, <em>Applied in the Desert</em></h2><div class="prose"><p>Northwest Arkansas site work has a far-west counterpart in the firm's researched civil practice. The <a href="/locations/arizona/avondale/civil-engineering/">Civil Engineering Avondale AZ</a> guide sets out the Avondale treatment: site grading, stormwater handling, and paving and utility layouts built from furnished surveys and records and sealed as one coordinated set, with drainage and finished elevations handled as first-order design.</p></div></div></section>`;
 }
+/** Monopoly Wave-2 W2-A19 (2026-12-26): "civil engineering
+ *  bentonville ar" — title + first-block repair on the Bentonville
+ *  civil child. This passage renders as the first content block
+ *  under the H1 (inside the hero, immediately after the lede),
+ *  gated in batch2ServicePage() to arkansas/bentonville/
+ *  civil-engineering only. The title repair rides the same
+ *  function's gated title ternary. Passage is the packet text
+ *  verbatim (zero links). */
+function bentonvilleCivilFirstBlock(): string {
+  return `<p class="lede">Northwest Arkansas growth rewards civil sets that arrive complete. Apex Grid performs civil engineering Bentonville ar work from the ground data up: grading plans, drainage and stormwater design, and site circulation laid out from your surveys and project records, delivered PE-stamped and ready for city review. Developers weighing bentonville civil engineering providers tend to ask about three things — price certainty, speed, and stamp coverage. The answers here are a firm written quote before design starts, delivery in days not months, and a veteran-owned practice licensed in 49 states. One coordinated civil package, built to pass review and simple to build from.</p>`;
+}
+
+/** Monopoly Wave-2 W2-A19 (2026-12-26): city-hub support section on
+ *  the Bentonville city hub carrying one exact-anchor link to the
+ *  Bentonville civil carrier (the hub linked no Bentonville service
+ *  children). Gated in cityLitePage() to arkansas/bentonville
+ *  only. */
+function bentonvilleCityHubCivilSection(): string {
+  return `<section class="block"><div class="container"><h2>Civil Engineering, <em>Documented for Bentonville</em></h2><div class="prose"><p>The service paths above are summarized at state level; the Bentonville civil scope carries its own full treatment. The <a href="/locations/arkansas/bentonville/civil-engineering/">Civil Engineering Bentonville AR</a> guide documents grading plans, drainage and stormwater design, and site circulation for Northwest Arkansas projects — developed from the surveys and records the client furnishes, PE-stamped, and laid out for City of Bentonville review.</p></div></div></section>`;
+}
+
+/** Monopoly Wave-2 W2-A19 (2026-12-26): sibling support section on
+ *  the Birmingham civil child carrying one exact-anchor link to the
+ *  Bentonville civil carrier. Gated in batch2ServicePage() to
+ *  alabama/birmingham/civil-engineering only; the A17 treatment on
+ *  that page is untouched. */
+function birminghamCivilBentonvilleSection(): string {
+  return `<section class="block"><div class="container"><h2>The Same Civil Standard, <em>Applied in Arkansas</em></h2><div class="prose"><p>Birmingham's terrain-driven civil review has a counterpart in the firm's Northwest Arkansas practice. The <a href="/locations/arkansas/bentonville/civil-engineering/">Civil Engineering Bentonville AR</a> guide sets out the Bentonville treatment — grading, drainage and stormwater design, and site circulation developed from furnished surveys and project records, sealed as one coordinated set for city review.</p></div></div></section>`;
+}
+
+/** Monopoly Wave-2 W2-A19 (2026-12-26): sibling support section on
+ *  the Anaheim civil child carrying one exact-anchor link to the
+ *  Bentonville civil carrier. Gated in cityServicePage() to
+ *  california/anaheim/civil-engineering only; the A20 treatment on
+ *  that page is untouched. */
+function anaheimCivilBentonvilleSection(): string {
+  return `<section class="block"><div class="container"><h2>The Same Civil Standard, <em>Applied in the Ozarks</em></h2><div class="prose"><p>Anaheim's consistency-first review has a counterpart in the firm's Northwest Arkansas civil practice. The <a href="/locations/arkansas/bentonville/civil-engineering/">Civil Engineering Bentonville AR</a> guide documents the Bentonville treatment — grading plans, drainage and stormwater design, and site circulation built from the client's own surveys and records, then sealed as one coordinated package ready for city review.</p></div></div></section>`;
+}
+
 
 /** Monopoly Wave-2 W2-A23 (2026-12-26): "electrical engineering
  *  anaheim ca" — title + first-block repair on the Anaheim
@@ -7785,7 +7824,7 @@ ${state.slug === "arizona" && city.slug === "casa-grande" ? `  <p class="lede">M
 ${state.slug === "colorado" && city.slug === "broomfield" ? `  <p class="lede">If you are comparing every MEP engineering firm Broomfield has on offer, compare the deliverable, not the pitch: one coordinated, PE-stamped mechanical, electrical, and plumbing set, designed from your records, priced in writing before work starts, and turned around in days instead of months. That is the standard Apex Grid Engineering — veteran-owned, licensed in 49 states — holds on every Broomfield scope.</p>` : ""}
 ${state.slug === "missouri" && city.slug === "macon" ? `  <p class="lede">If you are looking for a Macon Missouri engineer, compare the deliverable: one coordinated set of mechanical, electrical, plumbing, structural, and civil drawings for your Macon County project, designed from your records and sealed by a licensed Missouri PE. Apex Grid Engineering is the Macon MO engineer that owners, architects, and contractors across the US-36/US-63 junction call for school, hospital, ag-processing, and highway-commercial work \u2014 a veteran-owned firm that prices every scope in writing before design starts and turns stamped drawings in days, not months. Design and PE stamping only, from client-provided records \u2014 no site visits.</p>` : ""}
 </div></section>
-${state.slug === "texas" && city.slug === "rockwall" ? rockwallExactPhraseSection() : ""}${state.slug === "iowa" && city.slug === "carroll" ? carrollStructuralFirstBlock() : ""}${state.slug === "nebraska" && city.slug === "columbus" ? columbusMepfFirstBlock() : ""}${familyVisual("location", `Service location shown: ${city.name}, ${state.name}.`)}
+${state.slug === "texas" && city.slug === "rockwall" ? rockwallExactPhraseSection() : ""}${state.slug === "iowa" && city.slug === "carroll" ? carrollStructuralFirstBlock() : ""}${state.slug === "nebraska" && city.slug === "columbus" ? columbusMepfFirstBlock() : ""}${state.slug === "arkansas" && city.slug === "bentonville" ? bentonvilleCityHubCivilSection() : ""}${familyVisual("location", `Service location shown: ${city.name}, ${state.name}.`)}
 <section class="block"><div class="container">
   <h2>One Organization, <em>Connected Delivery</em></h2>
   <div class="grid3">
@@ -10828,6 +10867,13 @@ function disciplineHubPage(hub: DisciplineHub): string {
       </div></section>`
     : "";
 
+  const civilBentonvilleGuide = hub.slug === "civil-engineering"
+    ? `<section class="section section--white"><div class="container container--narrow">
+        <h2>Where Growth Writes the <em>Review Agenda</em></h2>
+        <p>In fast-growing Northwest Arkansas, a civil package is judged on whether it arrives complete. The <a href="/locations/arkansas/bentonville/civil-engineering/">Civil Engineering Bentonville AR</a> guide sets out that treatment for Bentonville: grading plans, drainage and stormwater design, and site circulation laid out from the client's surveys and project records, delivered PE-stamped and ready for city review.</p>
+      </div></section>`
+    : "";
+
   const electricalAnaheimGuide = hub.slug === "electrical-engineering"
     ? `<section class="section section--white"><div class="container container--narrow">
         <h2>Where the Schedules Have to <em>Match the Math</em></h2>
@@ -10893,7 +10939,7 @@ ${structuralSupport}
 ${structuralChurches}
 ${structuralFacade}   
 ${structuralBroadcast}
-${structuralIndustrial}${structuralMetroGuides}${structuralAbileneMetroGuide}${structuralMidlandMetroGuide}${structuralCorvallisMetroGuide}${civilBirminghamGuide}${civilAnaheimGuide}${civilAvondaleGuide}${electricalAnaheimGuide}${structuralArvadaLocationsGuide}${electricalArvadaLocationsGuide}${electricalAvondaleLocationsGuide}
+${structuralIndustrial}${structuralMetroGuides}${structuralAbileneMetroGuide}${structuralMidlandMetroGuide}${structuralCorvallisMetroGuide}${civilBirminghamGuide}${civilAnaheimGuide}${civilAvondaleGuide}${civilBentonvilleGuide}${electricalAnaheimGuide}${structuralArvadaLocationsGuide}${electricalArvadaLocationsGuide}${electricalAvondaleLocationsGuide}
 ${R31_DISCIPLINE_SECTIONS[hub.slug] ?? ""}
 ${residualsFaqSection(hub.faqs)}
 
@@ -11592,7 +11638,7 @@ function batch2ServicePage(
   const sourceLinks = batch2SourceLinks(sources);
   const body = `<main>
 ${breadcrumb(crumbs)}
-<section class="hero"><div class="container"><p class="kicker">${esc(service.kicker)}</p><h1>${esc(service.h1)}</h1><p class="lede">${esc(batch2AnswerLede(expansion, metro, service))} ${esc(service.lede)}</p>${expansion.stateSlug === "south-dakota" && metro.slug === "brookings" && service.serviceSlug === "mep-engineering" ? brookingsMepFirstBlock() : ""}${expansion.stateSlug === "south-carolina" && metro.slug === "rock-hill" && service.serviceSlug === "mep-engineering" ? rockHillMepFirstBlock() : ""}${expansion.stateSlug === "alabama" && metro.slug === "birmingham" && service.serviceSlug === "civil-engineering" ? birminghamCivilFirstBlock() : ""}</div></section>
+<section class="hero"><div class="container"><p class="kicker">${esc(service.kicker)}</p><h1>${esc(service.h1)}</h1><p class="lede">${esc(batch2AnswerLede(expansion, metro, service))} ${esc(service.lede)}</p>${expansion.stateSlug === "south-dakota" && metro.slug === "brookings" && service.serviceSlug === "mep-engineering" ? brookingsMepFirstBlock() : ""}${expansion.stateSlug === "south-carolina" && metro.slug === "rock-hill" && service.serviceSlug === "mep-engineering" ? rockHillMepFirstBlock() : ""}${expansion.stateSlug === "alabama" && metro.slug === "birmingham" && service.serviceSlug === "civil-engineering" ? birminghamCivilFirstBlock() : ""}${expansion.stateSlug === "arkansas" && metro.slug === "bentonville" && service.serviceSlug === "civil-engineering" ? bentonvilleCivilFirstBlock() : ""}</div></section>
 ${familyVisual(motifForText(service.h1), `Service location shown: ${metro.name}, ${expansion.stateName}.`)}
 <section class="block"><div class="container"><h2>Permit <em>authority</em></h2><div class="prose"><p>${esc(service.permitAuthority)}</p></div></div></section>
 <section class="block"><div class="container"><h2>Code <em>context</em></h2><div class="prose"><p>${esc(service.codeContext)}</p></div></div></section>
@@ -11608,7 +11654,7 @@ ${expansion.stateSlug === "nebraska" && metro.slug === "omaha" && service.servic
 ${expansion.stateSlug === "new-mexico" && metro.slug === "albuquerque" && service.serviceSlug === "mep-engineering" ? albuquerqueMepfSupportSection() : ""}
 ${expansion.stateSlug === "nebraska" && metro.slug === "lincoln" && service.serviceSlug === "mep-engineering" ? lincolnMepfSupportSection() : ""}
 ${expansion.stateSlug === "illinois" && metro.slug === "chicago" && service.serviceSlug === "civil-engineering" ? chicagoCivilPermitSupportSection() : ""}
-${expansion.stateSlug === "illinois" && metro.slug === "peoria" && service.serviceSlug === "civil-engineering" ? peoriaCivilPermitSupportSection() : ""}${expansion.stateSlug === "arkansas" && metro.slug === "bentonville" && service.serviceSlug === "civil-engineering" ? bentonvilleCivilBirminghamSection() : ""}${expansion.stateSlug === "alabama" && metro.slug === "birmingham" && service.serviceSlug === "civil-engineering" ? birminghamCivilAnaheimSection() : ""}${expansion.stateSlug === "connecticut" && metro.slug === "bridgeport" && service.serviceSlug === "structural-engineering" ? bridgeportStructuralArvadaSection() : ""}${expansion.stateSlug === "delaware" && metro.slug === "dover" && service.serviceSlug === "structural-engineering" ? doverStructuralArvadaSection() : ""}${expansion.stateSlug === "arkansas" && metro.slug === "bentonville" && service.serviceSlug === "civil-engineering" ? bentonvilleCivilAvondaleSection() : ""}
+${expansion.stateSlug === "illinois" && metro.slug === "peoria" && service.serviceSlug === "civil-engineering" ? peoriaCivilPermitSupportSection() : ""}${expansion.stateSlug === "arkansas" && metro.slug === "bentonville" && service.serviceSlug === "civil-engineering" ? bentonvilleCivilBirminghamSection() : ""}${expansion.stateSlug === "alabama" && metro.slug === "birmingham" && service.serviceSlug === "civil-engineering" ? birminghamCivilAnaheimSection() : ""}${expansion.stateSlug === "alabama" && metro.slug === "birmingham" && service.serviceSlug === "civil-engineering" ? birminghamCivilBentonvilleSection() : ""}${expansion.stateSlug === "connecticut" && metro.slug === "bridgeport" && service.serviceSlug === "structural-engineering" ? bridgeportStructuralArvadaSection() : ""}${expansion.stateSlug === "delaware" && metro.slug === "dover" && service.serviceSlug === "structural-engineering" ? doverStructuralArvadaSection() : ""}${expansion.stateSlug === "arkansas" && metro.slug === "bentonville" && service.serviceSlug === "civil-engineering" ? bentonvilleCivilAvondaleSection() : ""}
 ${expansion.stateSlug === "north-dakota" && metro.slug === "grand-forks" && service.serviceSlug === "mep-engineering" ? grandForksMepCarrierSection() : ""}
 ${expansion.stateSlug === "north-dakota" && metro.slug === "grand-forks" && service.serviceSlug === "mep-engineering" ? grandForksPhraseTopUpSection() : ""}
 ${expansion.stateSlug === "north-dakota" && metro.slug === "bismarck" && service.serviceSlug === "mep-engineering" ? bismarckCityStateLinkSection() : ""}
@@ -11624,7 +11670,7 @@ ${METRO_SERVICE_EXTRA_SECTIONS[`${metro.slug}/${service.serviceSlug}`] ?? ""}<se
 <section class="ctaband"><div class="container"><h2>Discuss your ${esc(metro.name)} scope</h2><p>Send the address, existing records, proposed use, authority correspondence, and requested deliverable. Responsible professional review and availability are confirmed before work begins.</p><a class="cta" href="/contact">Request a Project Review</a></div></section>
 </main>`;
   const html = htmlShell({
-    title: expansion.stateSlug === "alabama" && metro.slug === "birmingham" && service.serviceSlug === "civil-engineering" ? "Civil Engineering Birmingham AL | Birmingham Civil Engineering Services | Apex Grid" : service.title,
+    title: expansion.stateSlug === "arkansas" && metro.slug === "bentonville" && service.serviceSlug === "civil-engineering" ? "Civil Engineering Bentonville AR | Bentonville Civil Engineering Services | Apex Grid" : expansion.stateSlug === "alabama" && metro.slug === "birmingham" && service.serviceSlug === "civil-engineering" ? "Civil Engineering Birmingham AL | Birmingham Civil Engineering Services | Apex Grid" : service.title,
     description: service.description,
     canonical: `${SITE}${url}`,
     schemaJson: [
@@ -16427,7 +16473,7 @@ ${familyVisual("location", `Service location shown: ${city.name}, ${state.name}.
   <h2>${svc.slug === "pe-stamping" ? `PE Stamping &amp; Sealing for <em>${esc(city.name)}</em> Projects` : `${esc(svc.shortName)} Engineering for <em>${esc(city.name)}</em> Projects`}</h2>
   <div class="prose">${depthNarrative !== null ? depthNarrative.split("\n\n").map((p) => `<p>${esc(p)}</p>`).join("") : `<p>${esc(city.narratives[svc.narrativeKey] ?? "")}</p>`}</div>
 </div></section>
-${state.slug === "california" && city.slug === "fresno" && svc.slug === "mep-engineering" ? fresnoCarrierSection() : ""}${state.slug === "arizona" && city.slug === "avondale" && svc.slug === "civil-engineering" ? avondaleCivilBirminghamSection() : ""}${state.slug === "arizona" && city.slug === "avondale" && svc.slug === "civil-engineering" ? avondaleCivilAnaheimSection() : ""}${state.slug === "colorado" && city.slug === "arvada" && svc.slug === "electrical-engineering" ? arvadaElectricalAnaheimSection() : ""}${state.slug === "arizona" && city.slug === "avondale" && svc.slug === "electrical-engineering" ? avondaleElectricalAnaheimSection() : ""}${state.slug === "arizona" && city.slug === "avondale" && svc.slug === "electrical-engineering" ? avondaleElectricalArvadaSection() : ""}${state.slug === "arkansas" && city.slug === "fayetteville" && svc.slug === "electrical-engineering" ? fayettevilleElectricalArvadaSection() : ""}${state.slug === "arkansas" && city.slug === "fayetteville" && svc.slug === "electrical-engineering" ? fayettevilleElectricalAvondaleSection() : ""}${state.slug === "colorado" && city.slug === "arvada" && svc.slug === "energy-code-compliance" ? arvadaEnergyAnaheimSection() : ""}${state.slug === "connecticut" && city.slug === "bridgeport" && svc.slug === "energy-code-compliance" ? bridgeportEnergyAnaheimSection() : ""}${state.slug === "connecticut" && city.slug === "bridgeport" && svc.slug === "energy-code-compliance" ? bridgeportEnergyArvadaSection() : ""}${state.slug === "arkansas" && city.slug === "fayetteville" && svc.slug === "energy-code-compliance" ? fayettevilleEnergyArvadaSection() : ""}${state.slug === "colorado" && city.slug === "arvada" && svc.slug === "pe-stamping" ? arvadaPeStampAnaheimSection() : ""}${state.slug === "connecticut" && city.slug === "bridgeport" && svc.slug === "pe-stamping" ? bridgeportPeStampAnaheimSection() : ""}${state.slug === "connecticut" && city.slug === "bridgeport" && svc.slug === "pe-stamping" ? bridgeportPeStampArvadaSection() : ""}${state.slug === "california" && city.slug === "anaheim" && svc.slug === "pe-stamping" ? anaheimPeStampArvadaSection() : ""}${state.slug === "california" && city.slug === "anaheim" && svc.slug === "civil-engineering" ? anaheimCivilAvondaleSection() : ""}${state.slug === "california" && city.slug === "anaheim" && svc.slug === "electrical-engineering" ? anaheimElectricalAvondaleSection() : ""}
+${state.slug === "california" && city.slug === "fresno" && svc.slug === "mep-engineering" ? fresnoCarrierSection() : ""}${state.slug === "arizona" && city.slug === "avondale" && svc.slug === "civil-engineering" ? avondaleCivilBirminghamSection() : ""}${state.slug === "arizona" && city.slug === "avondale" && svc.slug === "civil-engineering" ? avondaleCivilAnaheimSection() : ""}${state.slug === "colorado" && city.slug === "arvada" && svc.slug === "electrical-engineering" ? arvadaElectricalAnaheimSection() : ""}${state.slug === "arizona" && city.slug === "avondale" && svc.slug === "electrical-engineering" ? avondaleElectricalAnaheimSection() : ""}${state.slug === "arizona" && city.slug === "avondale" && svc.slug === "electrical-engineering" ? avondaleElectricalArvadaSection() : ""}${state.slug === "arkansas" && city.slug === "fayetteville" && svc.slug === "electrical-engineering" ? fayettevilleElectricalArvadaSection() : ""}${state.slug === "arkansas" && city.slug === "fayetteville" && svc.slug === "electrical-engineering" ? fayettevilleElectricalAvondaleSection() : ""}${state.slug === "colorado" && city.slug === "arvada" && svc.slug === "energy-code-compliance" ? arvadaEnergyAnaheimSection() : ""}${state.slug === "connecticut" && city.slug === "bridgeport" && svc.slug === "energy-code-compliance" ? bridgeportEnergyAnaheimSection() : ""}${state.slug === "connecticut" && city.slug === "bridgeport" && svc.slug === "energy-code-compliance" ? bridgeportEnergyArvadaSection() : ""}${state.slug === "arkansas" && city.slug === "fayetteville" && svc.slug === "energy-code-compliance" ? fayettevilleEnergyArvadaSection() : ""}${state.slug === "colorado" && city.slug === "arvada" && svc.slug === "pe-stamping" ? arvadaPeStampAnaheimSection() : ""}${state.slug === "connecticut" && city.slug === "bridgeport" && svc.slug === "pe-stamping" ? bridgeportPeStampAnaheimSection() : ""}${state.slug === "connecticut" && city.slug === "bridgeport" && svc.slug === "pe-stamping" ? bridgeportPeStampArvadaSection() : ""}${state.slug === "california" && city.slug === "anaheim" && svc.slug === "pe-stamping" ? anaheimPeStampArvadaSection() : ""}${state.slug === "california" && city.slug === "anaheim" && svc.slug === "civil-engineering" ? anaheimCivilAvondaleSection() : ""}${state.slug === "california" && city.slug === "anaheim" && svc.slug === "civil-engineering" ? anaheimCivilBentonvilleSection() : ""}${state.slug === "california" && city.slug === "anaheim" && svc.slug === "electrical-engineering" ? anaheimElectricalAvondaleSection() : ""}
 ${state.slug === "north-dakota" && city.slug === "bismarck" && svc.slug === "mep-engineering" ? bismarckCityStateLinkSection() : ""}
 ${state.slug === "california" && city.slug === "bakersfield" && svc.slug === "mep-engineering" ? fresnoDefenseSection("bakersfield") : ""}
 ${state.slug === "texas" && city.slug === "mckinney" && svc.slug === "mep-engineering" ? mckinneyCarrierHtml() : ""}
