@@ -3769,6 +3769,8 @@ ${phase0FaqMarkup(faqs)}
 }
 
 const METRO_SERVICE_EXTRA_SECTIONS: Record<string, string> = {
+  "abilene-tx/structural-engineering": `<section class="block"><div class="container"><h2>Structural Engineering in <em>Other Metros</em></h2><div class="prose"><p>The metro treatment above — load path first, sealed calculations, permit coordination — is documented the same way for the Huntsville, AL metro. <a href="/metros/huntsville-al/structural-engineering/">Structural Engineering Huntsville</a> sets out that market's structural scopes: gravity and lateral systems for Madison County's research, defense, and commercial stock, produced as one sealed package from the project records.</p></div></div></section>`,
+  "midland-tx/structural-engineering": `<section class="block"><div class="container"><h2>The Huntsville Metro, <em>Same Format</em></h2><div class="prose"><p>Midland's Permian Basin scopes run through the guide above. Project teams coordinating Alabama work in parallel will find the Huntsville metro documented in the same format — <a href="/metros/huntsville-al/structural-engineering/">Structural Engineering Huntsville</a> covers the load path, the sealed calculation set, and the Madison County review pattern for that market's commercial and industrial frames.</p></div></div></section>`,
   "omaha-ne-ia/mep-engineering": `<section class="block"><div class="container"><h2>MEP engineering in <em>Sioux City</em></h2><div class="prose"><p>The Omaha, NE-IA metro and the Sioux City, IA-NE-SD metro share the Iowa-Nebraska border region, and project teams regularly coordinate work in both. See <a href="/metros/sioux-city-ia-ne-sd/mep-engineering/">MEP engineering in Sioux City</a> for coordinated mechanical, electrical, and plumbing documents in the tri-state metro.</p></div></div></section>`,
   "des-moines-west-des-moines-ia/mep-engineering": `<section class="block"><div class="container"><h2>MEP engineering in <em>Sioux City</em></h2><div class="prose"><p>Iowa project teams working across the state's metros can use the companion guide for the tri-state metro. See <a href="/metros/sioux-city-ia-ne-sd/mep-engineering/">MEP engineering in Sioux City</a> for coordinated mechanical, electrical, and plumbing documents in the Sioux City, IA-NE-SD metro.</p></div></div></section>`,
   "cedar-rapids-ia/mep-engineering": `<section class="block"><div class="container"><h2>MEP engineering in <em>Sioux City</em></h2><div class="prose"><p>Iowa project teams working across the state's metros can use the companion guide for the tri-state metro. See <a href="/metros/sioux-city-ia-ne-sd/mep-engineering/">MEP engineering in Sioux City</a> for coordinated mechanical, electrical, and plumbing documents in the Sioux City, IA-NE-SD metro.</p></div></div></section>`,
@@ -10343,6 +10345,13 @@ function disciplineHubPage(hub: DisciplineHub): string {
       </div></section>`
     : "";
 
+  const structuralMetroGuides = hub.slug === "structural-engineering"
+    ? `<section class="section section--white"><div class="container container--narrow">
+        <h2>Structural Work, <em>Metro by Metro</em></h2>
+        <p>Some structural markets are documented at metro scale, where one permitting pattern runs across a whole county. The <a href="/metros/huntsville-al/structural-engineering/">Structural Engineering Huntsville</a> guide sets out that treatment for the Huntsville, AL metro: the load path, the sealed calculation set, and the permit coordination that market's reviewers expect.</p>
+      </div></section>`
+    : "";
+
   const body = `
     <div class="hero hero--page">
       <div class="hero-inner">
@@ -10380,7 +10389,7 @@ ${structuralSupport}
 ${structuralChurches}
 ${structuralFacade}   
 ${structuralBroadcast}
-${structuralIndustrial}
+${structuralIndustrial}${structuralMetroGuides}
 ${R31_DISCIPLINE_SECTIONS[hub.slug] ?? ""}
 ${residualsFaqSection(hub.faqs)}
 
@@ -10784,6 +10793,15 @@ ${expansion.stateSlug === "georgia" && metro.slug === "augusta" ? augustaMetroHu
   });
 }
 
+/** Wave-2 W2-A1 (2026-12-25): the Alabama state hub gains one metro
+ *  pointer — the Huntsville metro's structural guide — carrying the
+ *  exact anchor the metro carrier's own title carries. Alabama-gated
+ *  inline in batch2StatePage; every other state hub renders
+ *  byte-identical. */
+function alabamaHuntsvilleMetroSection(): string {
+  return `<section class="block"><div class="container"><h2>The Huntsville <em>metro</em> guide</h2><div class="prose"><p>The city guides above cover work inside each city's limits; Huntsville's market also runs at metro scale, where Madison County growth pulls structural scopes across the city line and one review pattern covers the county. That treatment is set out in the <a href="/metros/huntsville-al/structural-engineering/">Structural Engineering Huntsville</a> guide — load paths, sealed calculation sets, and permit coordination for the metro as one market.</p></div></div></section>`;
+}
+
 function batch2StatePage(expansion: Batch2StateExpansion, stateCities: CityData[]): string {
   const url = `/locations/${expansion.stateSlug}/`;
   const crumbs = [
@@ -10837,7 +10855,7 @@ ${expansion.stateSlug === "south-dakota" ? brookingsHubDefenseSection("") : ""}
 ${expansion.stateSlug === "new-mexico" ? roswellDefenseSection("") : ""}
 ${expansion.stateSlug === "montana" ? billingsStateHubSection() : ""}
 ${expansion.stateSlug === "louisiana" ? lakeCharlesSupportSection("state") : ""}
-${expansion.stateSlug === "tennessee" ? nashvilleSupportSection("state") : ""}
+${expansion.stateSlug === "tennessee" ? nashvilleSupportSection("state") : ""}${expansion.stateSlug === "alabama" ? alabamaHuntsvilleMetroSection() : ""}
 <section class="block"><div class="container"><h2>Five researched <em>local services</em></h2><p class="prose">Each linked service is organized around the selected metro’s permit authority, code context, local physical conditions, typical project types, permit steps, official references, and responsible-professional boundaries. These pages are information resources, not local-office claims or guarantees of licensure, approval, schedule, or construction outcome.</p><div class="linkrow">${serviceLinks}</div></div></section>
 <section class="block"><div class="container"><h2>${esc(expansion.stateName)} <em>metros and services</em></h2><div class="grid2">${metroLinks}</div></div></section>
 <section class="block"><div class="container"><h2>Established ${esc(expansion.stateName)} <em>city guides</em></h2><div class="linkrow">${establishedCityLinks}</div></div></section>
