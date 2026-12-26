@@ -310,6 +310,7 @@ const CITY_VERTICAL_TITLE_OVERRIDES: Record<string, string> = {
   "architecture/florida/madeira-beach": "Architect Madeira Beach, FL | Permit-Ready Architectural Design | Apex Grid",
   "architecture/florida/sebastian": "Architecture Services Sebastian FL | Permit-Ready Architectural Design | Apex Grid",
   "architecture/arizona/avondale": "Architect Avondale, AZ | Permit-Ready Architectural Design | Apex Grid",
+  "architecture/arizona/apache-junction": "Architect Apache Junction, AZ | Permit-Ready Architectural Design | Apex Grid",
 };
 
 /** Lead block lifted to the first content block for vertical city pages whose
@@ -338,6 +339,11 @@ const CITY_VERTICAL_LEAD_INS: Record<string, string> = {
     <p>Growth on Phoenix's west side moves fast, and an architect Avondale developers choose has to keep pace without cutting corners. Apex Grid delivers architecture services Avondale AZ projects rely on for commercial, retail, and light-industrial buildings: coordinated architectural plan sets developed with structural, MEP, and civil engineering under one roof, sealed for permit, and quoted in writing before work starts. Desert design here answers extreme heat, hard sun, and monsoon storms, so envelope performance, shading, and site drainage are engineered into the drawings from the beginning. Bring your site records and program; our veteran-owned team, licensed in 49 states, returns a submittal-ready set in days, not months.</p>
   </div>
 </div></section>`,
+  "architecture/arizona/apache-junction": `<section class="block"><div class="container">
+  <div class="prose">
+    <p>Hiring an architect Apache Junction builders can actually permit with means starting from the desert, not fighting it. Apex Grid delivers architecture services Apache Junction AZ projects rely on for commercial, retail, and light-industrial buildings: coordinated plan sets developed with structural, MEP, and civil engineering under one roof, sealed for permit, and quoted in writing before work starts. High-desert design here answers extreme summer heat, intense sun, and monsoon downpours, so shading, envelope performance, and site drainage are settled in the drawings rather than patched later. Bring your site records and program; our veteran-owned team, licensed in 49 states, works from your documents and returns a submittal-ready set in days, not months.</p>
+  </div>
+</div></section>`,
 };
 
 /** Anchor-text overrides for links TO a vertical city page whose ranked term
@@ -348,10 +354,13 @@ const CITY_VERTICAL_LEAD_INS: Record<string, string> = {
  *  template anchor exactly. */
 const CITY_VERTICAL_CARD_ANCHOR_OVERRIDES: Record<string, string> = {
   "architecture/arizona/avondale": "Architect Avondale",
+  "architecture/arizona/apache-junction": "Architect Apache Junction",
 };
 const CITY_VERTICAL_NEARBY_ANCHOR_OVERRIDES: Record<string, string> = {
   "architecture/arizona/buckeye/avondale": "Architect Avondale",
   "architecture/arizona/el-mirage/avondale": "Architect Avondale",
+  "architecture/arizona/chandler/apache-junction": "Architect Apache Junction",
+  "architecture/arizona/florence/apache-junction": "Architect Apache Junction",
 };
 
 export function verticalCityPage(
