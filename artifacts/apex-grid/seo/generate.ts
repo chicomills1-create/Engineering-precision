@@ -3777,7 +3777,8 @@ const METRO_SERVICE_EXTRA_SECTIONS: Record<string, string> = {
   "abilene-tx/pe-stamp": `<section class="block"><div class="container"><h2>The Rochester Metro, <em>Same Format</em></h2><div class="prose"><p>Abilene's sealing scopes run through the guide above. Teams coordinating New York work in parallel will find the Rochester metro documented in the same format — <a href="/metros/rochester-ny/pe-stamp/">Pe Stamp Rochester</a> covers the review behind the seal, the records a qualifying set is checked against, and the submittal order for that market.</p></div></div></section>`,
   "abilene-tx/structural-engineering": `<section class="block"><div class="container"><h2>Structural Engineering in <em>Other Metros</em></h2><div class="prose"><p>The metro treatment above — load path first, sealed calculations, permit coordination — is documented the same way for the Huntsville, AL metro. <a href="/metros/huntsville-al/structural-engineering/">Structural Engineering Huntsville</a> sets out that market's structural scopes: gravity and lateral systems for Madison County's research, defense, and commercial stock, produced as one sealed package from the project records.</p></div></div></section>`,
   "midland-tx/structural-engineering": `<section class="block"><div class="container"><h2>The Huntsville Metro, <em>Same Format</em></h2><div class="prose"><p>Midland's Permian Basin scopes run through the guide above. Project teams coordinating Alabama work in parallel will find the Huntsville metro documented in the same format — <a href="/metros/huntsville-al/structural-engineering/">Structural Engineering Huntsville</a> covers the load path, the sealed calculation set, and the Madison County review pattern for that market's commercial and industrial frames.</p></div></div></section><section class="block"><div class="container"><h2>West Texas, <em>One Bench</em></h2><div class="prose"><p>Permian Basin teams running a second project up the road in Taylor County work from the same bench. <a href="/metros/abilene-tx/structural-engineering/">Structural Engineering Abilene</a> documents that metro's structural scopes in this same format — gravity and lateral design, sealed calculations, and permit coordination for Abilene's commercial, institutional, and industrial stock, produced as one package from the project records.</p></div></div></section>`,
-  "corvallis-or/structural-engineering": `<section class="block"><div class="container"><h2>The Abilene Metro, <em>Same Format</em></h2><div class="prose"><p>Corvallis scopes run through the guide above. Project teams coordinating Texas work in parallel will find the Abilene metro documented in the same format — <a href="/metros/abilene-tx/structural-engineering/">Structural Engineering Abilene</a> covers the framing systems, the sealed calculation set, and the Taylor County review pattern for that market's commercial and institutional frames.</p></div></div></section>`,
+  "corvallis-or/structural-engineering": `<section class="block"><div class="container"><h2>The Abilene Metro, <em>Same Format</em></h2><div class="prose"><p>Corvallis scopes run through the guide above. Project teams coordinating Texas work in parallel will find the Abilene metro documented in the same format — <a href="/metros/abilene-tx/structural-engineering/">Structural Engineering Abilene</a> covers the framing systems, the sealed calculation set, and the Taylor County review pattern for that market's commercial and institutional frames.</p></div></div></section><section class="block"><div class="container"><h2>Permian Basin Work, <em>Same Bench</em></h2><div class="prose"><p>Oregon teams with a second front in West Texas work from the same bench. <a href="/metros/midland-tx/structural-engineering/">Structural Engineering Midland</a> documents that metro's structural scopes in this same format — gravity and lateral design, sealed calculations, and permit coordination for Midland's energy, commercial, and industrial stock, produced as one package from the project records.</p></div></div></section>`,
+  "huntsville-al/structural-engineering": `<section class="block"><div class="container"><h2>West Texas, <em>Documented the Same Way</em></h2><div class="prose"><p>The metro treatment above — load path first, sealed calculations, permit coordination — is documented the same way for the Midland, TX metro. <a href="/metros/midland-tx/structural-engineering/">Structural Engineering Midland</a> sets out that market's structural scopes: gravity and lateral systems for the Permian Basin's energy, commercial, and industrial frames, produced as one sealed package from the project records.</p></div></div></section>`,
   "omaha-ne-ia/mep-engineering": `<section class="block"><div class="container"><h2>MEP engineering in <em>Sioux City</em></h2><div class="prose"><p>The Omaha, NE-IA metro and the Sioux City, IA-NE-SD metro share the Iowa-Nebraska border region, and project teams regularly coordinate work in both. See <a href="/metros/sioux-city-ia-ne-sd/mep-engineering/">MEP engineering in Sioux City</a> for coordinated mechanical, electrical, and plumbing documents in the tri-state metro.</p></div></div></section>`,
   "des-moines-west-des-moines-ia/mep-engineering": `<section class="block"><div class="container"><h2>MEP engineering in <em>Sioux City</em></h2><div class="prose"><p>Iowa project teams working across the state's metros can use the companion guide for the tri-state metro. See <a href="/metros/sioux-city-ia-ne-sd/mep-engineering/">MEP engineering in Sioux City</a> for coordinated mechanical, electrical, and plumbing documents in the Sioux City, IA-NE-SD metro.</p></div></div></section>`,
   "cedar-rapids-ia/mep-engineering": `<section class="block"><div class="container"><h2>MEP engineering in <em>Sioux City</em></h2><div class="prose"><p>Iowa project teams working across the state's metros can use the companion guide for the tri-state metro. See <a href="/metros/sioux-city-ia-ne-sd/mep-engineering/">MEP engineering in Sioux City</a> for coordinated mechanical, electrical, and plumbing documents in the Sioux City, IA-NE-SD metro.</p></div></div></section>`,
@@ -7144,7 +7145,7 @@ ${state.slug === "colorado" ? broomfieldDefenseSection("") : ""}
 ${state.slug === "texas" ? celinaDefenseSection("") : ""}
 ${state.slug === "texas" ? prosperDefenseSection("") : ""}
 ${state.slug === "texas" ? mckinneyDefenseSection("") : ""}
-${state.slug === "texas" ? rockwallDefenseSection("") : ""}${state.slug === "texas" ? texasAbileneStateHubSection() : ""}
+${state.slug === "texas" ? rockwallDefenseSection("") : ""}${state.slug === "texas" ? texasAbileneStateHubSection() : ""}${state.slug === "texas" ? texasMidlandStateHubSection() : ""}
 ${state.slug === "north-dakota" ? bismarckCityDefenseSection("") : ""}
 ${state.slug === "north-dakota" ? bismarckStateHubSection() : ""}
 ${state.slug === "north-dakota" ? grandForksHubSupportSection() : ""}
@@ -10393,6 +10394,13 @@ function disciplineHubPage(hub: DisciplineHub): string {
       </div></section>`
     : "";
 
+  const structuralMidlandMetroGuide = hub.slug === "structural-engineering"
+    ? `<section class="section section--white"><div class="container container--narrow">
+        <h2>Structural Work in the <em>Midland Metro</em></h2>
+        <p>Permian Basin structural work is documented at metro scale as well. The <a href="/metros/midland-tx/structural-engineering/">Structural Engineering Midland</a> guide sets out that treatment for the Midland, TX metro: load paths, sealed calculation sets, and permit coordination for the basin's energy and commercial stock.</p>
+      </div></section>`
+    : "";
+
   const civilBirminghamGuide = hub.slug === "civil-engineering"
     ? `<section class="section section--white"><div class="container container--narrow">
         <h2>Civil Work, <em>City by City</em></h2>
@@ -10437,7 +10445,7 @@ ${structuralSupport}
 ${structuralChurches}
 ${structuralFacade}   
 ${structuralBroadcast}
-${structuralIndustrial}${structuralMetroGuides}${structuralAbileneMetroGuide}${civilBirminghamGuide}
+${structuralIndustrial}${structuralMetroGuides}${structuralAbileneMetroGuide}${structuralMidlandMetroGuide}${civilBirminghamGuide}
 ${R31_DISCIPLINE_SECTIONS[hub.slug] ?? ""}
 ${residualsFaqSection(hub.faqs)}
 
@@ -10867,6 +10875,16 @@ function newYorkRochesterPeStampSection(): string {
  *  state hub renders byte-identical. */
 function texasAbileneStateHubSection(): string {
   return `<section class="block"><div class="container"><h2>The Abilene <em>metro</em> guide</h2><div class="prose"><p>Alongside the city and service guides on this hub, Abilene's market is also documented at metro scale, where Taylor County growth pulls structural scopes across the city line and one review pattern covers the county. That treatment is set out in the <a href="/metros/abilene-tx/structural-engineering/">Structural Engineering Abilene</a> guide — load paths, sealed calculation sets, and permit coordination for the metro as one market.</p></div></div></section>`;
+}
+
+/** Wave-2 W2-A3 (2026-12-26): the Texas state hub gains a second
+ *  metro pointer — the Midland metro's structural guide — carrying
+ *  the exact anchor the metro carrier's own title carries. Texas
+ *  is a phase-1 state rendered by statePage (the W2-A2 correction),
+ *  so the gate rides statePage's rockwall line inline next to the
+ *  Abilene gate; every other state hub renders byte-identical. */
+function texasMidlandStateHubSection(): string {
+  return `<section class="block"><div class="container"><h2>The Midland <em>metro</em> guide</h2><div class="prose"><p>Alongside the city and service guides on this hub, Midland's market is also documented at metro scale, where Permian Basin energy work pulls structural scopes across the county and one review pattern covers the metro. That treatment is set out in the <a href="/metros/midland-tx/structural-engineering/">Structural Engineering Midland</a> guide — load paths, sealed calculation sets, and permit coordination for the metro as one market.</p></div></div></section>`;
 }
 
 function batch2StatePage(expansion: Batch2StateExpansion, stateCities: CityData[]): string {
