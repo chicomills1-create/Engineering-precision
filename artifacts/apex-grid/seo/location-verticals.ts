@@ -314,6 +314,7 @@ const CITY_VERTICAL_TITLE_OVERRIDES: Record<string, string> = {
   "architecture/california/adelanto": "Architect Adelanto, CA | Permit-Ready Architectural Design | Apex Grid",
   "architecture/florida/alachua": "Architect Alachua, FL | Permit-Ready Architectural Design | Apex Grid",
   "architecture/washington/aberdeen": "Architect Aberdeen, WA | Permit-Ready Architectural Design | Apex Grid",
+  "architecture/alabama/adamsville": "Architect Adamsville, AL | Permit-Ready Architectural Design | Apex Grid",
 };
 
 /** Lead block lifted to the first content block for vertical city pages whose
@@ -362,6 +363,11 @@ const CITY_VERTICAL_LEAD_INS: Record<string, string> = {
     <p>An architect Aberdeen WA project teams hire designs for the Pacific Northwest as it is: wet, gray, and shaking distance from the coast. Apex Grid supplies architecture services Aberdeen WA clients use for commercial, civic, and light-industrial buildings, with architectural plan sets coordinated against structural, MEP, and civil engineering, sealed for permit, and quoted in writing before design begins. Persistent rain and moisture drive the envelope, flashing, and roof detailing, while Washington's seismic requirements shape the structural coordination from the start. Share your site records and program; our veteran-owned firm, licensed in 49 states, works from your documents and returns a review-ready set in days, not months.</p>
   </div>
 </div></section>`,
+  "architecture/alabama/adamsville": `<section class="block"><div class="container">
+  <div class="prose">
+    <p>An architect Adamsville businesses can build with brings Birmingham-metro expectations to a community-scale project: coordinated drawings, honest pricing, and a set that passes review. Apex Grid provides architecture services Adamsville AL clients use for commercial, retail, and light-industrial buildings — architectural plan sets developed alongside structural, MEP, and civil engineering, sealed for permit, and priced in writing before design begins. North-central Alabama's humid summers and severe storm seasons shape the envelope, roof, and drainage coordination, settled on paper rather than improvised on site. Send the program and your existing records; a veteran-owned team licensed in 49 states turns the design around in days, not months.</p>
+  </div>
+</div></section>`,
 };
 
 /** Anchor-text overrides for links TO a vertical city page whose ranked term
@@ -376,6 +382,7 @@ const CITY_VERTICAL_CARD_ANCHOR_OVERRIDES: Record<string, string> = {
   "architecture/california/adelanto": "Architect Adelanto",
   "architecture/florida/alachua": "Architect Alachua",
   "architecture/washington/aberdeen": "Architect Aberdeen",
+  "architecture/alabama/adamsville": "Architect Adamsville",
 };
 const CITY_VERTICAL_NEARBY_ANCHOR_OVERRIDES: Record<string, string> = {
   "architecture/arizona/buckeye/avondale": "Architect Avondale",
@@ -388,6 +395,8 @@ const CITY_VERTICAL_NEARBY_ANCHOR_OVERRIDES: Record<string, string> = {
   "architecture/florida/brooker/alachua": "Architect Alachua",
   "architecture/washington/cosmopolis/aberdeen": "Architect Aberdeen",
   "architecture/washington/elma/aberdeen": "Architect Aberdeen",
+  "architecture/alabama/brookside/adamsville": "Architect Adamsville",
+  "architecture/alabama/cardiff/adamsville": "Architect Adamsville",
 };
 
 export function verticalCityPage(
