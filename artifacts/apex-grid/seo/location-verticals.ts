@@ -317,6 +317,7 @@ const CITY_VERTICAL_TITLE_OVERRIDES: Record<string, string> = {
   "architecture/alabama/adamsville": "Architect Adamsville, AL | Permit-Ready Architectural Design | Apex Grid",
   "architecture/alabama/abbeville": "Architect Abbeville, AL | Permit-Ready Architectural Design | Apex Grid",
   "architecture/illinois/abingdon": "Architect Abingdon, IL | Permit-Ready Architectural Design | Apex Grid",
+  "architecture/louisiana/abbeville": "Architect Abbeville, LA | Permit-Ready Architectural Design | Apex Grid",
 };
 
 /** Lead block lifted to the first content block for vertical city pages whose
@@ -380,6 +381,11 @@ const CITY_VERTICAL_LEAD_INS: Record<string, string> = {
     <p>Working with an architect Abingdon property owners can build from means drawings that respect a Midwest climate and a small-town main street alike. Apex Grid delivers architecture services Abingdon IL clients use for commercial, municipal, and light-industrial projects: architectural plan sets coordinated with structural, MEP, and civil engineering, sealed for permit, and priced in writing before design starts. Illinois work here is planned through freeze-thaw cycles, snow loads, and summer storms, so foundations, roof systems, and envelope detailing are resolved early instead of in the field. Send your existing records and what the building must do; a veteran-owned firm licensed in 49 states returns a submittal-ready set in days, not months.</p>
   </div>
 </div></section>`,
+  "architecture/louisiana/abbeville": `<section class="block"><div class="container">
+  <div class="prose">
+    <p>An architect Abbeville LA teams call for Gulf Coast work designs against wind and water from the first line. Apex Grid provides architecture services Abbeville LA clients use for commercial, civic, and light-industrial buildings: coordinated architectural plan sets developed with structural, MEP, and civil engineering in one pass, sealed for permit, and quoted in writing before design begins. South Louisiana's hurricane exposure, heavy rainfall, and persistent humidity shape the roof, envelope, and elevation decisions, so those calls are made in the drawings where they are cheapest to get right. Bring the site records and program; our veteran-owned team, licensed in 49 states, works from your documents and delivers in days, not months.</p>
+  </div>
+</div></section>`,
 };
 
 /** Anchor-text overrides for links TO a vertical city page whose ranked term
@@ -397,6 +403,7 @@ const CITY_VERTICAL_CARD_ANCHOR_OVERRIDES: Record<string, string> = {
   "architecture/alabama/adamsville": "Architect Adamsville",
   "architecture/alabama/abbeville": "Architect Abbeville",
   "architecture/illinois/abingdon": "Architect Abingdon",
+  "architecture/louisiana/abbeville": "Architect Abbeville",
 };
 const CITY_VERTICAL_NEARBY_ANCHOR_OVERRIDES: Record<string, string> = {
   "architecture/arizona/buckeye/avondale": "Architect Avondale",
@@ -415,6 +422,7 @@ const CITY_VERTICAL_NEARBY_ANCHOR_OVERRIDES: Record<string, string> = {
   "architecture/alabama/blue-springs/abbeville": "Architect Abbeville",
   "architecture/illinois/avon/abingdon": "Architect Abingdon",
   "architecture/illinois/east-galesburg/abingdon": "Architect Abingdon",
+  "architecture/louisiana/delcambre/abbeville": "Architect Abbeville",
 };
 
 export function verticalCityPage(
