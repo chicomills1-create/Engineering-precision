@@ -315,6 +315,7 @@ const CITY_VERTICAL_TITLE_OVERRIDES: Record<string, string> = {
   "architecture/florida/alachua": "Architect Alachua, FL | Permit-Ready Architectural Design | Apex Grid",
   "architecture/washington/aberdeen": "Architect Aberdeen, WA | Permit-Ready Architectural Design | Apex Grid",
   "architecture/alabama/adamsville": "Architect Adamsville, AL | Permit-Ready Architectural Design | Apex Grid",
+  "architecture/alabama/abbeville": "Architect Abbeville, AL | Permit-Ready Architectural Design | Apex Grid",
 };
 
 /** Lead block lifted to the first content block for vertical city pages whose
@@ -368,6 +369,11 @@ const CITY_VERTICAL_LEAD_INS: Record<string, string> = {
     <p>An architect Adamsville businesses can build with brings Birmingham-metro expectations to a community-scale project: coordinated drawings, honest pricing, and a set that passes review. Apex Grid provides architecture services Adamsville AL clients use for commercial, retail, and light-industrial buildings — architectural plan sets developed alongside structural, MEP, and civil engineering, sealed for permit, and priced in writing before design begins. North-central Alabama's humid summers and severe storm seasons shape the envelope, roof, and drainage coordination, settled on paper rather than improvised on site. Send the program and your existing records; a veteran-owned team licensed in 49 states turns the design around in days, not months.</p>
   </div>
 </div></section>`,
+  "architecture/alabama/abbeville": `<section class="block"><div class="container">
+  <div class="prose">
+    <p>When a project needs an architect Abbeville owners and developers can build from, the deliverable that matters is a permit-ready plan set, not a rendering. Apex Grid provides architecture services Abbeville AL clients use to move commercial, civic, and light-industrial projects from concept to an approved set: coordinated architectural drawings developed alongside structural, MEP, and civil engineering, sealed for permit and priced in writing before design begins. Southeastern Alabama work is planned for humid summers, heavy rain, and severe storm seasons, so envelopes, drainage coordination, and roof systems are resolved on paper early. Send your program, site information, and existing records; a veteran-owned team licensed in 49 states turns the design around in days, not months.</p>
+  </div>
+</div></section>`,
 };
 
 /** Anchor-text overrides for links TO a vertical city page whose ranked term
@@ -383,6 +389,7 @@ const CITY_VERTICAL_CARD_ANCHOR_OVERRIDES: Record<string, string> = {
   "architecture/florida/alachua": "Architect Alachua",
   "architecture/washington/aberdeen": "Architect Aberdeen",
   "architecture/alabama/adamsville": "Architect Adamsville",
+  "architecture/alabama/abbeville": "Architect Abbeville",
 };
 const CITY_VERTICAL_NEARBY_ANCHOR_OVERRIDES: Record<string, string> = {
   "architecture/arizona/buckeye/avondale": "Architect Avondale",
@@ -397,6 +404,8 @@ const CITY_VERTICAL_NEARBY_ANCHOR_OVERRIDES: Record<string, string> = {
   "architecture/washington/elma/aberdeen": "Architect Aberdeen",
   "architecture/alabama/brookside/adamsville": "Architect Adamsville",
   "architecture/alabama/cardiff/adamsville": "Architect Adamsville",
+  "architecture/alabama/bakerhill/abbeville": "Architect Abbeville",
+  "architecture/alabama/blue-springs/abbeville": "Architect Abbeville",
 };
 
 export function verticalCityPage(
