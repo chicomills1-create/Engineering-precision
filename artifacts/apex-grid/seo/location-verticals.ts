@@ -311,6 +311,7 @@ const CITY_VERTICAL_TITLE_OVERRIDES: Record<string, string> = {
   "architecture/florida/sebastian": "Architecture Services Sebastian FL | Permit-Ready Architectural Design | Apex Grid",
   "architecture/arizona/avondale": "Architect Avondale, AZ | Permit-Ready Architectural Design | Apex Grid",
   "architecture/arizona/apache-junction": "Architect Apache Junction, AZ | Permit-Ready Architectural Design | Apex Grid",
+  "architecture/california/adelanto": "Architect Adelanto, CA | Permit-Ready Architectural Design | Apex Grid",
 };
 
 /** Lead block lifted to the first content block for vertical city pages whose
@@ -344,6 +345,11 @@ const CITY_VERTICAL_LEAD_INS: Record<string, string> = {
     <p>Hiring an architect Apache Junction builders can actually permit with means starting from the desert, not fighting it. Apex Grid delivers architecture services Apache Junction AZ projects rely on for commercial, retail, and light-industrial buildings: coordinated plan sets developed with structural, MEP, and civil engineering under one roof, sealed for permit, and quoted in writing before work starts. High-desert design here answers extreme summer heat, intense sun, and monsoon downpours, so shading, envelope performance, and site drainage are settled in the drawings rather than patched later. Bring your site records and program; our veteran-owned team, licensed in 49 states, works from your documents and returns a submittal-ready set in days, not months.</p>
   </div>
 </div></section>`,
+  "architecture/california/adelanto": `<section class="block"><div class="container">
+  <div class="prose">
+    <p>An architect Adelanto project teams can depend on designs for the high desert first: wind, sun, and seismic country in California's Mojave. Apex Grid supplies architecture services Adelanto CA clients use for commercial, warehouse, and light-industrial buildings — coordinated architectural plan sets developed together with structural, MEP, and civil engineering, sealed for permit, and priced in writing before design begins. Wide daily temperature swings, blowing dust, and California's seismic and energy requirements shape the envelope and detailing choices from the first sketch. Send the site records and the program you need housed; a veteran-owned firm licensed in 49 states works from your documents and delivers a review-ready set in days, not months.</p>
+  </div>
+</div></section>`,
 };
 
 /** Anchor-text overrides for links TO a vertical city page whose ranked term
@@ -355,12 +361,15 @@ const CITY_VERTICAL_LEAD_INS: Record<string, string> = {
 const CITY_VERTICAL_CARD_ANCHOR_OVERRIDES: Record<string, string> = {
   "architecture/arizona/avondale": "Architect Avondale",
   "architecture/arizona/apache-junction": "Architect Apache Junction",
+  "architecture/california/adelanto": "Architect Adelanto",
 };
 const CITY_VERTICAL_NEARBY_ANCHOR_OVERRIDES: Record<string, string> = {
   "architecture/arizona/buckeye/avondale": "Architect Avondale",
   "architecture/arizona/el-mirage/avondale": "Architect Avondale",
   "architecture/arizona/chandler/apache-junction": "Architect Apache Junction",
   "architecture/arizona/florence/apache-junction": "Architect Apache Junction",
+  "architecture/california/apple-valley/adelanto": "Architect Adelanto",
+  "architecture/california/barstow/adelanto": "Architect Adelanto",
 };
 
 export function verticalCityPage(
