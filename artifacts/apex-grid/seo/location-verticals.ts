@@ -313,6 +313,7 @@ const CITY_VERTICAL_TITLE_OVERRIDES: Record<string, string> = {
   "architecture/arizona/apache-junction": "Architect Apache Junction, AZ | Permit-Ready Architectural Design | Apex Grid",
   "architecture/california/adelanto": "Architect Adelanto, CA | Permit-Ready Architectural Design | Apex Grid",
   "architecture/florida/alachua": "Architect Alachua, FL | Permit-Ready Architectural Design | Apex Grid",
+  "architecture/washington/aberdeen": "Architect Aberdeen, WA | Permit-Ready Architectural Design | Apex Grid",
 };
 
 /** Lead block lifted to the first content block for vertical city pages whose
@@ -356,6 +357,11 @@ const CITY_VERTICAL_LEAD_INS: Record<string, string> = {
     <p>Choosing an architect Alachua developers trust starts with Florida's code reality: wind, water, and humidity govern every detail. Apex Grid provides architecture services Alachua FL clients use to take commercial, civic, and light-industrial projects from concept to a sealed, permit-ready plan set, with architectural drawings coordinated against structural, MEP, and civil engineering before anything is submitted. North Florida buildings are detailed for hurricane-season wind loads, driving rain, and year-round moisture, so roof, envelope, and drainage decisions are made deliberately on paper. Share your program and site records; our veteran-owned team, licensed in 49 states, quotes the scope in writing and turns coordinated sets around in days, not months.</p>
   </div>
 </div></section>`,
+  "architecture/washington/aberdeen": `<section class="block"><div class="container">
+  <div class="prose">
+    <p>An architect Aberdeen WA project teams hire designs for the Pacific Northwest as it is: wet, gray, and shaking distance from the coast. Apex Grid supplies architecture services Aberdeen WA clients use for commercial, civic, and light-industrial buildings, with architectural plan sets coordinated against structural, MEP, and civil engineering, sealed for permit, and quoted in writing before design begins. Persistent rain and moisture drive the envelope, flashing, and roof detailing, while Washington's seismic requirements shape the structural coordination from the start. Share your site records and program; our veteran-owned firm, licensed in 49 states, works from your documents and returns a review-ready set in days, not months.</p>
+  </div>
+</div></section>`,
 };
 
 /** Anchor-text overrides for links TO a vertical city page whose ranked term
@@ -369,6 +375,7 @@ const CITY_VERTICAL_CARD_ANCHOR_OVERRIDES: Record<string, string> = {
   "architecture/arizona/apache-junction": "Architect Apache Junction",
   "architecture/california/adelanto": "Architect Adelanto",
   "architecture/florida/alachua": "Architect Alachua",
+  "architecture/washington/aberdeen": "Architect Aberdeen",
 };
 const CITY_VERTICAL_NEARBY_ANCHOR_OVERRIDES: Record<string, string> = {
   "architecture/arizona/buckeye/avondale": "Architect Avondale",
@@ -379,6 +386,8 @@ const CITY_VERTICAL_NEARBY_ANCHOR_OVERRIDES: Record<string, string> = {
   "architecture/california/barstow/adelanto": "Architect Adelanto",
   "architecture/florida/archer/alachua": "Architect Alachua",
   "architecture/florida/brooker/alachua": "Architect Alachua",
+  "architecture/washington/cosmopolis/aberdeen": "Architect Aberdeen",
+  "architecture/washington/elma/aberdeen": "Architect Aberdeen",
 };
 
 export function verticalCityPage(
