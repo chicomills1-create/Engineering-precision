@@ -316,6 +316,7 @@ const CITY_VERTICAL_TITLE_OVERRIDES: Record<string, string> = {
   "architecture/washington/aberdeen": "Architect Aberdeen, WA | Permit-Ready Architectural Design | Apex Grid",
   "architecture/alabama/adamsville": "Architect Adamsville, AL | Permit-Ready Architectural Design | Apex Grid",
   "architecture/alabama/abbeville": "Architect Abbeville, AL | Permit-Ready Architectural Design | Apex Grid",
+  "architecture/illinois/abingdon": "Architect Abingdon, IL | Permit-Ready Architectural Design | Apex Grid",
 };
 
 /** Lead block lifted to the first content block for vertical city pages whose
@@ -374,6 +375,11 @@ const CITY_VERTICAL_LEAD_INS: Record<string, string> = {
     <p>When a project needs an architect Abbeville owners and developers can build from, the deliverable that matters is a permit-ready plan set, not a rendering. Apex Grid provides architecture services Abbeville AL clients use to move commercial, civic, and light-industrial projects from concept to an approved set: coordinated architectural drawings developed alongside structural, MEP, and civil engineering, sealed for permit and priced in writing before design begins. Southeastern Alabama work is planned for humid summers, heavy rain, and severe storm seasons, so envelopes, drainage coordination, and roof systems are resolved on paper early. Send your program, site information, and existing records; a veteran-owned team licensed in 49 states turns the design around in days, not months.</p>
   </div>
 </div></section>`,
+  "architecture/illinois/abingdon": `<section class="block"><div class="container">
+  <div class="prose">
+    <p>Working with an architect Abingdon property owners can build from means drawings that respect a Midwest climate and a small-town main street alike. Apex Grid delivers architecture services Abingdon IL clients use for commercial, municipal, and light-industrial projects: architectural plan sets coordinated with structural, MEP, and civil engineering, sealed for permit, and priced in writing before design starts. Illinois work here is planned through freeze-thaw cycles, snow loads, and summer storms, so foundations, roof systems, and envelope detailing are resolved early instead of in the field. Send your existing records and what the building must do; a veteran-owned firm licensed in 49 states returns a submittal-ready set in days, not months.</p>
+  </div>
+</div></section>`,
 };
 
 /** Anchor-text overrides for links TO a vertical city page whose ranked term
@@ -390,6 +396,7 @@ const CITY_VERTICAL_CARD_ANCHOR_OVERRIDES: Record<string, string> = {
   "architecture/washington/aberdeen": "Architect Aberdeen",
   "architecture/alabama/adamsville": "Architect Adamsville",
   "architecture/alabama/abbeville": "Architect Abbeville",
+  "architecture/illinois/abingdon": "Architect Abingdon",
 };
 const CITY_VERTICAL_NEARBY_ANCHOR_OVERRIDES: Record<string, string> = {
   "architecture/arizona/buckeye/avondale": "Architect Avondale",
@@ -406,6 +413,8 @@ const CITY_VERTICAL_NEARBY_ANCHOR_OVERRIDES: Record<string, string> = {
   "architecture/alabama/cardiff/adamsville": "Architect Adamsville",
   "architecture/alabama/bakerhill/abbeville": "Architect Abbeville",
   "architecture/alabama/blue-springs/abbeville": "Architect Abbeville",
+  "architecture/illinois/avon/abingdon": "Architect Abingdon",
+  "architecture/illinois/east-galesburg/abingdon": "Architect Abingdon",
 };
 
 export function verticalCityPage(
