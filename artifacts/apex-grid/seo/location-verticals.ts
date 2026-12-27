@@ -318,6 +318,7 @@ const CITY_VERTICAL_TITLE_OVERRIDES: Record<string, string> = {
   "architecture/alabama/abbeville": "Architect Abbeville, AL | Permit-Ready Architectural Design | Apex Grid",
   "architecture/illinois/abingdon": "Architect Abingdon, IL | Permit-Ready Architectural Design | Apex Grid",
   "architecture/louisiana/abbeville": "Architect Abbeville, LA | Permit-Ready Architectural Design | Apex Grid",
+  "architecture/texas/abbott": "Architect Abbott, TX | Permit-Ready Architectural Design | Apex Grid",
 };
 
 /** Lead block lifted to the first content block for vertical city pages whose
@@ -386,6 +387,11 @@ const CITY_VERTICAL_LEAD_INS: Record<string, string> = {
     <p>An architect Abbeville LA teams call for Gulf Coast work designs against wind and water from the first line. Apex Grid provides architecture services Abbeville LA clients use for commercial, civic, and light-industrial buildings: coordinated architectural plan sets developed with structural, MEP, and civil engineering in one pass, sealed for permit, and quoted in writing before design begins. South Louisiana's hurricane exposure, heavy rainfall, and persistent humidity shape the roof, envelope, and elevation decisions, so those calls are made in the drawings where they are cheapest to get right. Bring the site records and program; our veteran-owned team, licensed in 49 states, works from your documents and delivers in days, not months.</p>
   </div>
 </div></section>`,
+  "architecture/texas/abbott": `<section class="block"><div class="container">
+  <div class="prose">
+    <p>For an architect Abbott landowners and small developers can use, the standard is simple: a plan set a Texas reviewer can approve without a second round of questions. Apex Grid delivers architecture services Abbott TX clients rely on for commercial, agricultural-support, and light-industrial buildings — architectural drawings coordinated with structural, MEP, and civil engineering, sealed for permit, and priced in writing before work starts. Central Texas heat, expansive soils country, and fast summer storms inform the foundation coordination and envelope choices made on paper. Send your records and the building program; a veteran-owned team licensed in 49 states designs from your documents and turns the set around in days, not months.</p>
+  </div>
+</div></section>`,
 };
 
 /** Anchor-text overrides for links TO a vertical city page whose ranked term
@@ -404,6 +410,7 @@ const CITY_VERTICAL_CARD_ANCHOR_OVERRIDES: Record<string, string> = {
   "architecture/alabama/abbeville": "Architect Abbeville",
   "architecture/illinois/abingdon": "Architect Abingdon",
   "architecture/louisiana/abbeville": "Architect Abbeville",
+  "architecture/texas/abbott": "Architect Abbott",
 };
 const CITY_VERTICAL_NEARBY_ANCHOR_OVERRIDES: Record<string, string> = {
   "architecture/arizona/buckeye/avondale": "Architect Avondale",
@@ -423,6 +430,8 @@ const CITY_VERTICAL_NEARBY_ANCHOR_OVERRIDES: Record<string, string> = {
   "architecture/illinois/avon/abingdon": "Architect Abingdon",
   "architecture/illinois/east-galesburg/abingdon": "Architect Abingdon",
   "architecture/louisiana/delcambre/abbeville": "Architect Abbeville",
+  "architecture/texas/aquilla/abbott": "Architect Abbott",
+  "architecture/texas/bynum/abbott": "Architect Abbott",
 };
 
 export function verticalCityPage(
