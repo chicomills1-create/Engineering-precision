@@ -1259,7 +1259,7 @@ export const WAVE_DX_ANSWER_PAGES: Phase0AeoPage[] = [
   },
   {
     slug: "911-center-design",
-    title: "What Makes a 911 Center Design Work Well Under Pressure?",
+    title: "911 Center Design: What Makes a Dispatch Facility Work Under Pressure | Apex Grid",
     description: "911 centers combine the dispatch call floor with public accountability: hardened critical systems, ergonomic operations, and facilities the community can trust.",
     h1: "What Makes a 911 Center Design Work Well Under Pressure?",
     answer: "A 911 center is the public face of emergency dispatch — the same hardened, redundant, always-on engineering as a dispatch center, plus the accountability of a facility the community knows by name. The call floor is identical in its demands: critical-listening acoustics, twelve-hour ergonomics, supervision sightlines, and technology with no single point of failure. The building adds a civic layer: a public lobby for community programs, training rooms for CERT and dispatcher academies, and the transparency — tours, public displays — that builds trust in the system. The engineering does not relax for the public areas; the whole facility is hardened, redundant, and continuously monitored. I design 911 centers as critical infrastructure the community can walk into, which is a rarer and harder thing than it sounds.",
