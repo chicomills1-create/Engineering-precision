@@ -117,6 +117,12 @@ export default function About() {
             <p className="text-lg text-muted-foreground text-center max-w-2xl mx-auto mb-16">
               Founder-led. The people who answer for the work.
             </p>
+            <p className="text-lg text-muted-foreground text-center max-w-3xl mx-auto mb-16 leading-relaxed">
+              Apex Grid Engineering PLLC was founded by Jeremy “Chico” Mills. A veteran of the
+              U.S. Air Force, Mills started the company after his military service and still
+              runs it today as Founder &amp; CEO, leading a veteran-owned practice whose
+              licensed engineers design and stamp projects across 49 states.
+            </p>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
               <div className="bg-card border border-border p-8 rounded-sm">
                 <div className="aspect-[4/5] bg-secondary border border-border mb-8 overflow-hidden rounded-sm">
