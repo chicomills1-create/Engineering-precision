@@ -7636,6 +7636,22 @@ function churchesStructuralHeroBlock(page: IndustryDisciplinePage): string {
   <p class="lede">What a church building asks of its structure is unlike any other commercial project. The sanctuary wants a long, column-free span so sightlines stay open. The balcony concentrates live load over the room below it. The steeple is a tall, wind-loaded element anchored to a roof system that was never drawn for it. Fellowship halls, classrooms, and kitchens change occupancy — and load — from one hour to the next. That is the work a structural engineer for churches actually carries, and Apex Grid designs and PE-stamps each of those conditions from your existing drawings and records: sanctuary framing and long-span members, balcony structure, steeple anchorage and lateral bracing, and the tie-ins where a new addition meets the original building. One coordinated structural package, priced in writing, delivered in days not months by a veteran-owned firm with licensed PEs in 49 states.</p>`;
 }
 
+/** Monopoly Wave-3 W3-A6 (2026-12-28): climber insertion for the
+ *  "structural engineering of industrial facilities" carrier
+ *  (/industries/industrial-warehouse/structural-engineering/, NW #7) —
+ *  the exact cluster phrase sat in the body (x4) but in neither the
+ *  title nor the first block. The packet passage lands directly under
+ *  the H1, ahead of the hero lede, same idiom as
+ *  churchesStructuralHeroBlock; gated on the industry-discipline page
+ *  key, every other page gets the empty string and renders
+ *  byte-identical. */
+function industrialFacilitiesHeroBlock(page: IndustryDisciplinePage): string {
+  const key = page.segments.join("/");
+  if (key !== "industrial-warehouse/structural-engineering") return "";
+  return `
+  <p class="lede">Structural engineering of industrial facilities starts from the loads the operation itself creates: overhead cranes, racking, mezzanines, heavy equipment pads, and the wide clear spans production floors demand. Apex Grid designs the steel, concrete, and tilt-panel systems behind warehouses and manufacturing plants from the records you supply — geotechnical reports, equipment schedules, and architectural drawings — then seals one coordinated package for permit. Industrial structural engineering here means the frame, foundations, and lateral system are engineered together, so a plant expansion or a new distribution shell moves from concept to a stamped, priced-in-writing set in days, not months, under licensed PEs practicing in 49 states.</p>`;
+}
+
 function religiousWorshipIndustrySection(page: IndustryDisciplinePage): string {
   const key = page.segments.join("/");
   if (key === "religious-worship/structural-engineering") {
@@ -9679,7 +9695,7 @@ function industryDisciplinePage(page: IndustryDisciplinePage): string {
 ${breadcrumb(crumbs)}
 <section class="hero"><div class="container">
   <p class="kicker">${esc(page.kicker)}</p>
-  <h1>${esc(page.h1)}</h1>${churchesStructuralHeroBlock(page)}
+  <h1>${esc(page.h1)}</h1>${churchesStructuralHeroBlock(page)}${industrialFacilitiesHeroBlock(page)}
   <p class="lede">Apex Grid Engineering provides ${esc(page.disciplineLabel)} for ${esc(toTitle(page.industrySlug))} projects — a veteran-owned firm with 20+ engineers and 10+ licensed PEs, rated 5.0 stars on Google, with same-day quotes on qualifying scopes. ${esc(page.lede)}</p>
 </div></section>
 
