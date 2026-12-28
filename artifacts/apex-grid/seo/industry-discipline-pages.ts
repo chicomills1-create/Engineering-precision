@@ -1626,7 +1626,7 @@ export const INDUSTRY_DISCIPLINE_PAGES: IndustryDisciplinePage[] = [
     segments: ["religious-worship", "structural-engineering"],
     industrySlug: "religious-worship",
     disciplineLabel: "Structural Engineering",
-    title: "Structural Engineering for Churches and Worship Facilities | Apex Grid",
+    title: "Structural Engineer for Churches | Structural Engineering for Worship Facilities | Apex Grid",
     description: "Structural engineering for churches, sanctuaries, and worship facilities — long-span roof systems, additions, renovations, and structural modifications.",
     h1: "Structural Engineering for Churches and Worship Facilities",
     kicker: "Worship Facilities · Structural Engineering",
