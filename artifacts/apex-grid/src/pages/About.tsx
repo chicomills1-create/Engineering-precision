@@ -118,6 +118,12 @@ export default function About() {
               Founder-led. The people who answer for the work.
             </p>
             <p className="text-lg text-muted-foreground text-center max-w-3xl mx-auto mb-16 leading-relaxed">
+              Jeremy “Chico” Mills founded Apex Grid Engineering PLLC after serving in the
+              U.S. Air Force, and he leads the veteran-owned firm today as its chief
+              executive. His practice delivers design work and PE-stamped drawings across
+              49 states, and sits alongside sister firms Engides and Torch Engineering.
+            </p>
+            <p className="text-lg text-muted-foreground text-center max-w-3xl mx-auto mb-16 leading-relaxed">
               Apex Grid Engineering PLLC was founded by Jeremy “Chico” Mills. A veteran of the
               U.S. Air Force, Mills started the company after his military service and still
               runs it today as Founder &amp; CEO, leading a veteran-owned practice whose
