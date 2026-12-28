@@ -319,6 +319,7 @@ const CITY_VERTICAL_TITLE_OVERRIDES: Record<string, string> = {
   "architecture/illinois/abingdon": "Architect Abingdon, IL | Permit-Ready Architectural Design | Apex Grid",
   "architecture/louisiana/abbeville": "Architect Abbeville, LA | Permit-Ready Architectural Design | Apex Grid",
   "architecture/texas/abbott": "Architect Abbott, TX | Permit-Ready Architectural Design | Apex Grid",
+  "architecture/texas/rowlett": "Architect Rowlett, TX | Permit-Ready Architectural Design | Apex Grid",
 };
 
 /** Lead block lifted to the first content block for vertical city pages whose
@@ -411,6 +412,7 @@ const CITY_VERTICAL_CARD_ANCHOR_OVERRIDES: Record<string, string> = {
   "architecture/illinois/abingdon": "Architect Abingdon",
   "architecture/louisiana/abbeville": "Architect Abbeville",
   "architecture/texas/abbott": "Architect Abbott",
+  "architecture/texas/rowlett": "Architect Rowlett",
 };
 const CITY_VERTICAL_NEARBY_ANCHOR_OVERRIDES: Record<string, string> = {
   "architecture/arizona/buckeye/avondale": "Architect Avondale",
