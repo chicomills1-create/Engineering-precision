@@ -7788,7 +7788,7 @@ ${familyVisual("location", `Service location shown: ${state.name}.`)}
   <h2>Services in <em>${esc(state.name)}</em></h2>
   <div class="grid2">
   ${SERVICES.map(
-    (s) => `<a class="card" href="/locations/${state.slug}/${s.slug}/"><div class="label">${esc(s.shortName)}</div><h3>${esc(s.name)} in ${esc(state.name)}</h3><p>${esc(s.intro)}</p></a>`,
+    (s) => `<a class="card" href="/locations/${state.slug}/${s.slug}/"><div class="label">${esc(s.shortName)}</div><h3>${state.slug === "west-virginia" && s.slug === "mep-engineering" ? "MEPF Services in West Virginia" : `${esc(s.name)} in ${esc(state.name)}`}</h3><p>${esc(s.intro)}</p></a>`,
   ).join("")}
   </div>
 </div></section>
