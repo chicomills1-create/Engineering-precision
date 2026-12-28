@@ -606,7 +606,7 @@ export const INDUSTRY_DISCIPLINE_PAGES: IndustryDisciplinePage[] = [
     segments: ["industrial-warehouse", "structural-engineering"],
     industrySlug: "industrial-warehouse",
     disciplineLabel: "Structural Engineering",
-    title: "Industrial Structural Engineering | Warehouses & Manufacturing | Apex Grid",
+    title: "Structural Engineering of Industrial Facilities | Industrial Structural Engineering | Apex Grid",
     description: "Structural engineering for industrial facilities and warehouses — tilt-up, steel frame, mezzanines, equipment platforms, heavy equipment anchorage, and high-bay structures.",
     h1: "Structural Engineering for Industrial Facilities",
     kicker: "Industrial · Structural Engineering",
