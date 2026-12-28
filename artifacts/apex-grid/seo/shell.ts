@@ -219,7 +219,7 @@ const CTR_OVERRIDES: Record<string, CtrOverride> = {
     areaServed: "Texas",
   },
   "/industries/life-science/cleanroom-mep-engineering/": {
-    title: "Cleanroom MEP Engineering Services \u2014 ISO 5\u20138, PE-Stamped Design | Apex Grid",
+    title: "MEP Engineering for Cleanrooms | Cleanroom MEP Engineering Services | Apex Grid",
     description: "PE-stamped cleanroom MEP design for ISO 5\u20138 facilities: HEPA/ULPA filtration, pressure cascades, temp & humidity control. Licensed PEs, veteran-owned. Get a same-day quote on qualifying scopes.",
     titleB: "MEP Engineering for Cleanrooms | Pharma & Life Science Experts",
     descriptionB: "Specialized cleanroom MEP design \u2014 ISO classification HVAC, HEPA/ULPA filtration, positive pressure cascades. Life science facility experts. Contact Apex Grid for a project quote.",
