@@ -420,6 +420,7 @@ const CITY_VERTICAL_NEARBY_ANCHOR_OVERRIDES: Record<string, string> = {
   "architecture/arizona/litchfield-park/avondale": "Architect Avondale",
   "architecture/arizona/goodyear/avondale": "Architect Avondale",
   "architecture/arizona/tolleson/avondale": "Architect Avondale",
+  "architecture/arizona/youngtown/avondale": "Architect Avondale",
   "architecture/arizona/chandler/apache-junction": "Architect Apache Junction",
   "architecture/arizona/florence/apache-junction": "Architect Apache Junction",
   "architecture/california/apple-valley/adelanto": "Architect Adelanto",
