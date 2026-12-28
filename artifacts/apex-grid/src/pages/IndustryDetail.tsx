@@ -60,7 +60,7 @@ const INDUSTRY_SPECIALTY_LINKS: Record<string, { href: string; label: string }[]
     { href: "/industries/cold-storage/mep-engineering/", label: "Cold storage MEP engineering" },
     { href: "/industries/cold-storage/structural-engineering/", label: "Cold storage structural engineering" },
   ],
-  "life-science-cleanroom-engineering": [{ href: "/industries/life-science/cleanroom-mep-engineering/", label: "Cleanroom MEP engineering" }],
+  "life-science-cleanroom-engineering": [{ href: "/industries/life-science/cleanroom-mep-engineering/", label: "MEP Engineering for Cleanrooms" }],
   "military-defense-engineering": [{ href: "/industries/military-defense/mechanical-engineering/", label: "Military mechanical engineering" }],
   "multifamily-residential-engineering": [
     { href: "/industries/multifamily/apartments/mep-engineering/", label: "Apartment MEP engineering" },
