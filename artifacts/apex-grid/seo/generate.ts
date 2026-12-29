@@ -9909,6 +9909,32 @@ function scottsdaleStructuralCalcsFirstBlock(): string {
   return `<p class="lede">A calc package is the part of a submittal a reviewer can actually check, so ours are built to be checked. Apex Grid produces structural calculations and drawings for Scottsdale custom homes, remodels, and commercial work: a complete calc book — gravity, lateral, and foundation packages — behind drawings sealed by a licensed Arizona PE, all engineered from your architectural and geotechnical records. City of Scottsdale reviewers get member-by-member math instead of a stamp and a promise, which is why the structural calculations Scottsdale projects leave this desk carrying rarely come back for arithmetic. Priced in writing, delivered in days, veteran-owned.</p>`;
 }
 
+/** Monopoly Wave-3 W3-A37 (2026-12-29): "mep engineering
+ *  jacksonville fl" \u2014 first block under the H1 on the Jacksonville
+ *  MEP carrier (/locations/florida/jacksonville/mep-engineering/,
+ *  locationServicePage triple florida/jacksonville/mep-engineering).
+ *  Passage is the packet text verbatim (zero links). The title
+ *  repair rides the carrier's location-service-pages.ts record. */
+function jacksonvilleMepFirstBlock(): string {
+  return `<p class="lede">Mechanical, electrical, and plumbing systems either coordinate on paper or collide expensively in the Jacksonville field. Apex Grid handles mep engineering jacksonville fl engagements by working solely from the surveys, drawings, and records you supply, then returning a coordinated, PE-stamped package the reviewer can act on. The firm is veteran-owned, licensed in 49 states, quotes each scope in writing before design starts, and works in days rather than months. Deficiencies get named early and plainly, coordination happens inside the document set, and what comes back is ordered, sealed where it qualifies, and ready to file.</p>`;
+}
+
+/** Monopoly Wave-3 W3-A37 (2026-12-29): sibling support section on
+ *  the Savannah MEP carrier carrying one exact-anchor link to the
+ *  Jacksonville MEP carrier. Gated in batch2ServicePage() to
+ *  georgia/savannah/mep-engineering only. */
+function savannahMepJacksonvilleSection(): string {
+  return `<section class="block"><div class="container"><h2>The Same MEP Standard, <em>Applied on the First Coast</em></h2><div class="prose"><p>Savannah teams coordinating Florida work in parallel will find the Jacksonville metro documented in the same format \u2014 <a href="/locations/florida/jacksonville/mep-engineering/">Mep Engineering Jacksonville Fl</a> covers the logistics, healthcare, military, and commercial TI patterns that market carries, each engineered from the surveys, drawings, and records the client supplies and returned as one coordinated, sealed package.</p></div></div></section>`;
+}
+
+/** Monopoly Wave-3 W3-A37 (2026-12-29): sibling support section on
+ *  the Boise MEP carrier carrying one exact-anchor link to the
+ *  Jacksonville MEP carrier. Gated in batch2ServicePage() to
+ *  idaho/boise/mep-engineering only. */
+function boiseMepJacksonvilleSection(): string {
+  return `<section class="block"><div class="container"><h2>One Coordinated Set, <em>From Boise to the First Coast</em></h2><div class="prose"><p>Idaho teams coordinating Florida work in parallel will find the Jacksonville metro documented in the same format \u2014 <a href="/locations/florida/jacksonville/mep-engineering/">Mep Engineering Jacksonville Fl</a> covers how mechanical, electrical, and plumbing scopes are taken from furnished records to one coordinated, PE-stamped set, quoted in writing before design starts and sequenced in days rather than months.</p></div></div></section>`;
+}
+
 function locationServicePage(page: LocationServicePage, city?: CityData): string {
   const url = `/locations/${page.stateSlug}/${page.citySlug}/${page.serviceSlug}/`;
   const cityUrl = `/locations/${page.stateSlug}/${page.citySlug}/`;
@@ -9948,7 +9974,7 @@ function locationServicePage(page: LocationServicePage, city?: CityData): string
     <div class="hero hero--page">
       <div class="hero-inner">
         <div class="kicker">${esc(page.kicker)}</div>
-        <h1>${esc(page.h1)}</h1>${page.stateSlug === "arizona" && page.citySlug === "scottsdale" && page.serviceSlug === "structural-engineering" ? "\n        " + scottsdaleStructuralCalcsFirstBlock() : ""}
+        <h1>${esc(page.h1)}</h1>${page.stateSlug === "arizona" && page.citySlug === "scottsdale" && page.serviceSlug === "structural-engineering" ? "\n        " + scottsdaleStructuralCalcsFirstBlock() : ""}${page.stateSlug === "florida" && page.citySlug === "jacksonville" && page.serviceSlug === "mep-engineering" ? "\n        " + jacksonvilleMepFirstBlock() : ""}
         <p class="lede">Apex Grid Engineering provides ${esc(toTitle(page.serviceSlug))} in ${esc(page.cityName)}, ${esc(page.stateName)} — a veteran-owned firm with 10+ licensed PEs; quotes land within 12–24 hours on qualifying scopes. ${esc(page.lede)}</p>
         <a class="btn btn--primary" href="/contact/">Request a Proposal</a>
       </div>
@@ -12171,7 +12197,7 @@ ${expansion.stateSlug === "nebraska" && metro.slug === "omaha" && service.servic
 ${expansion.stateSlug === "new-mexico" && metro.slug === "albuquerque" && service.serviceSlug === "mep-engineering" ? albuquerqueMepfSupportSection() : ""}
 ${expansion.stateSlug === "nebraska" && metro.slug === "lincoln" && service.serviceSlug === "mep-engineering" ? lincolnMepfSupportSection() : ""}
 ${expansion.stateSlug === "illinois" && metro.slug === "chicago" && service.serviceSlug === "civil-engineering" ? chicagoCivilPermitSupportSection() : ""}
-${expansion.stateSlug === "illinois" && metro.slug === "peoria" && service.serviceSlug === "civil-engineering" ? peoriaCivilPermitSupportSection() : ""}${expansion.stateSlug === "arkansas" && metro.slug === "bentonville" && service.serviceSlug === "civil-engineering" ? bentonvilleCivilBirminghamSection() : ""}${expansion.stateSlug === "alabama" && metro.slug === "birmingham" && service.serviceSlug === "civil-engineering" ? birminghamCivilAnaheimSection() : ""}${expansion.stateSlug === "alabama" && metro.slug === "birmingham" && service.serviceSlug === "civil-engineering" ? birminghamCivilBentonvilleSection() : ""}${expansion.stateSlug === "connecticut" && metro.slug === "bridgeport" && service.serviceSlug === "structural-engineering" ? bridgeportStructuralArvadaSection() : ""}${expansion.stateSlug === "delaware" && metro.slug === "dover" && service.serviceSlug === "structural-engineering" ? doverStructuralArvadaSection() : ""}${expansion.stateSlug === "delaware" && metro.slug === "dover" && service.serviceSlug === "structural-engineering" ? doverStructuralBridgeportSection() : ""}${expansion.stateSlug === "connecticut" && metro.slug === "bridgeport" && service.serviceSlug === "structural-engineering" ? bridgeportStructuralDoverSection() : ""}${expansion.stateSlug === "arkansas" && metro.slug === "bentonville" && service.serviceSlug === "civil-engineering" ? bentonvilleCivilAvondaleSection() : ""}
+${expansion.stateSlug === "illinois" && metro.slug === "peoria" && service.serviceSlug === "civil-engineering" ? peoriaCivilPermitSupportSection() : ""}${expansion.stateSlug === "arkansas" && metro.slug === "bentonville" && service.serviceSlug === "civil-engineering" ? bentonvilleCivilBirminghamSection() : ""}${expansion.stateSlug === "alabama" && metro.slug === "birmingham" && service.serviceSlug === "civil-engineering" ? birminghamCivilAnaheimSection() : ""}${expansion.stateSlug === "alabama" && metro.slug === "birmingham" && service.serviceSlug === "civil-engineering" ? birminghamCivilBentonvilleSection() : ""}${expansion.stateSlug === "connecticut" && metro.slug === "bridgeport" && service.serviceSlug === "structural-engineering" ? bridgeportStructuralArvadaSection() : ""}${expansion.stateSlug === "delaware" && metro.slug === "dover" && service.serviceSlug === "structural-engineering" ? doverStructuralArvadaSection() : ""}${expansion.stateSlug === "delaware" && metro.slug === "dover" && service.serviceSlug === "structural-engineering" ? doverStructuralBridgeportSection() : ""}${expansion.stateSlug === "connecticut" && metro.slug === "bridgeport" && service.serviceSlug === "structural-engineering" ? bridgeportStructuralDoverSection() : ""}${expansion.stateSlug === "arkansas" && metro.slug === "bentonville" && service.serviceSlug === "civil-engineering" ? bentonvilleCivilAvondaleSection() : ""}${expansion.stateSlug === "georgia" && metro.slug === "savannah" && service.serviceSlug === "mep-engineering" ? savannahMepJacksonvilleSection() : ""}${expansion.stateSlug === "idaho" && metro.slug === "boise" && service.serviceSlug === "mep-engineering" ? boiseMepJacksonvilleSection() : ""}
 ${expansion.stateSlug === "north-dakota" && metro.slug === "grand-forks" && service.serviceSlug === "mep-engineering" ? grandForksMepCarrierSection() : ""}
 ${expansion.stateSlug === "north-dakota" && metro.slug === "grand-forks" && service.serviceSlug === "mep-engineering" ? grandForksPhraseTopUpSection() : ""}
 ${expansion.stateSlug === "north-dakota" && metro.slug === "bismarck" && service.serviceSlug === "mep-engineering" ? bismarckCityStateLinkSection() : ""}
