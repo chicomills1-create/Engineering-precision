@@ -3823,6 +3823,8 @@ const METRO_SERVICE_EXTRA_SECTIONS: Record<string, string> = {
   "tulsa-ok/structural-engineering": `<section class="block"><div class="container"><h2>Structural Engineering in <em>Other Metros</em></h2><div class="prose"><p>Tulsa's structural scopes run through the guide above — gravity and lateral systems, sealed calculations, and permit coordination for Tulsa County's commercial and industrial stock. Teams coordinating Idaho work in parallel will find the Boise metro documented in the same format — <a href="/metros/boise-city-id/structural-engineering/">Structural Engineering Boise</a> covers the load path, the sealed calculation set, and the Ada County review pattern for that market's commercial and institutional frames.</p></div></div></section>`,
   "tulsa-ok/pe-stamp": `<section class="block"><div class="container"><h2>Seal Guidance in <em>Other Metros</em></h2><div class="prose"><p>Tulsa's sealing scopes run through the guide above — defined scope, responsible charge, and the record reviewed as one package. Teams coordinating Idaho work in parallel will find the Boise metro documented in the same format — <a href="/metros/boise-city-id/pe-stamp/">PE Stamp Boise</a> sets out that market's sealing path: how a furnished set is reviewed, what an Idaho reviewer expects behind the seal, and how the stamped package is ordered for filing.</p></div></div></section>`,
   "akron-oh/pe-stamp": `<section class="block"><div class="container"><h2>The Boise Metro, <em>Same Format</em></h2><div class="prose"><p>Akron's sealing scopes run through the guide above. Teams coordinating Idaho work in parallel will find the Boise metro documented in the same format — <a href="/metros/boise-city-id/pe-stamp/">PE Stamp Boise</a> covers how supplied drawings and calculation packages are reviewed for completeness and consistency, which documents take the PE seal, and how the stamped set returns ready for the permit file.</p></div></div></section>`,
+  "knoxville-tn/engineering-calculations": `<section class="block"><div class="container"><h2>Calculation Practice in <em>Other Metros</em></h2><div class="prose"><p>The calculation practice above — documented inputs, stated assumptions, and checks a reviewer can follow line by line — is set out the same way for the Boise, ID metro. <a href="/metros/boise-city-id/engineering-calculations/">Engineering Calculations Boise</a> documents that market's calculation path: how a furnished design is taken from intake to a traceable calculation set under responsible charge, and how the package is ordered for the permit file.</p></div></div></section>`,
+  "dayton-kettering-beavercreek-oh/engineering-calculations": `<section class="block"><div class="container"><h2>The Boise Metro, <em>Same Format</em></h2><div class="prose"><p>Dayton's calculation scopes run through the guide above. Teams coordinating Idaho work in parallel will find the Boise metro documented in the same format — <a href="/metros/boise-city-id/engineering-calculations/">Engineering Calculations Boise</a> covers how supplied drawings and design data are checked for completeness, how each calculation is documented against its code basis, and how the finished set returns organized and ready to file.</p></div></div></section>`,
 };
 
 /** State-service extra sections (Wave D gen 8): keyed exactly
@@ -7845,7 +7847,7 @@ ${state.slug === "north-dakota" ? bismarckStateHubSection() : ""}
 ${state.slug === "north-dakota" ? grandForksHubSupportSection() : ""}
 ${state.slug === "iowa" ? siouxCityStateHubSection("iowa") : ""}
 ${state.slug === "nebraska" ? siouxCityStateHubSection("nebraska") : ""}
-${state.slug === "south-dakota" ? siouxCityStateHubSection("south-dakota") : ""}${state.slug === "idaho" ? idahoBoiseStateHubSection() : ""}${state.slug === "idaho" ? idahoBoisePeStampStateHubSection() : ""}
+${state.slug === "south-dakota" ? siouxCityStateHubSection("south-dakota") : ""}${state.slug === "idaho" ? idahoBoiseStateHubSection() : ""}${state.slug === "idaho" ? idahoBoisePeStampStateHubSection() : ""}${state.slug === "idaho" ? idahoBoiseEngCalcStateHubSection() : ""}
 ${state.slug === "colorado" ? coloradoEnergyHubSection() : ""}
 ${state.slug === "iowa" ? iowaCarrollStateHubSection() : ""}
 ${state.slug === "south-carolina" ? southCarolinaRockHillHubSection() : ""}
@@ -11724,6 +11726,18 @@ function idahoBoisePeStampStateHubSection(): string {
   return `<section class="block"><div class="container"><h2>The Boise <em>metro</em> seal guide</h2><div class="prose"><p>Beyond the city and service guides on this hub, Boise's market also runs at metro scale, where a set moving through Ada County review follows one sealing pattern. That treatment is set out in the <a href="/metros/boise-city-id/pe-stamp/">PE Stamp Boise</a> guide — how furnished plans and calculations are examined, what is flagged before a reviewer comment lands, and how the stamped set comes back organized and ready to file.</p></div></div></section>`;
 }
 
+/** Wave-3 W3-A23 (2026-12-28): the Idaho state hub gains a third
+ *  metro pointer — the Boise metro's engineering calculations
+ *  guide — carrying the exact anchor "Engineering Calculations
+ *  Boise". Like the W3-A21/A22 pointers, the live gate rides
+ *  batch2StatePage's south-dakota line inline next to the A21/A22
+ *  gates; the matching statePage gate is inert (Idaho is not a
+ *  statePage state). Every other state hub renders byte-identical. */
+function idahoBoiseEngCalcStateHubSection(): string {
+  return `<section class="block"><div class="container"><h2>The Boise <em>metro</em> calculation guide</h2><div class="prose"><p>Beyond the city and service guides on this hub, Boise's market also runs at metro scale, where Ada County reviewers expect one traceable calculation set behind each submittal. That treatment is set out in the <a href="/metros/boise-city-id/engineering-calculations/">Engineering Calculations Boise</a> guide — how furnished design data is checked for completeness, how each result is documented against its code basis, and how the finished set returns ordered for the permit file.</p></div></div></section>`;
+}
+
+
 /** Wave-2 W2-A6 (2026-12-26): the Texas state hub gains a third
  *  metro pointer — the Abilene metro's PE stamp guide — carrying
  *  the exact anchor "Pe Stamp Abilene". Texas is a phase-1 state
@@ -11849,7 +11863,7 @@ ${expansion.stateSlug === "north-dakota" ? grandForksHubSupportSection() : ""}
 ${expansion.stateSlug === "north-dakota" ? bismarckStateHubSection() : ""}
 ${expansion.stateSlug === "iowa" ? siouxCityStateHubSection("iowa") : ""}
 ${expansion.stateSlug === "nebraska" ? siouxCityStateHubSection("nebraska") : ""}
-${expansion.stateSlug === "south-dakota" ? siouxCityStateHubSection("south-dakota") : ""}${expansion.stateSlug === "idaho" ? idahoBoiseStateHubSection() : ""}${expansion.stateSlug === "idaho" ? idahoBoisePeStampStateHubSection() : ""}
+${expansion.stateSlug === "south-dakota" ? siouxCityStateHubSection("south-dakota") : ""}${expansion.stateSlug === "idaho" ? idahoBoiseStateHubSection() : ""}${expansion.stateSlug === "idaho" ? idahoBoisePeStampStateHubSection() : ""}${expansion.stateSlug === "idaho" ? idahoBoiseEngCalcStateHubSection() : ""}
 ${expansion.stateSlug === "colorado" ? coloradoEnergyHubSection() : ""}
 ${expansion.stateSlug === "missouri" ? missouriMaconHubSection() : ""}
 ${expansion.stateSlug === "colorado" ? coloradoMontroseHubSection() : ""}
