@@ -3826,6 +3826,7 @@ const METRO_SERVICE_EXTRA_SECTIONS: Record<string, string> = {
   "knoxville-tn/engineering-calculations": `<section class="block"><div class="container"><h2>Calculation Practice in <em>Other Metros</em></h2><div class="prose"><p>The calculation practice above — documented inputs, stated assumptions, and checks a reviewer can follow line by line — is set out the same way for the Boise, ID metro. <a href="/metros/boise-city-id/engineering-calculations/">Engineering Calculations Boise</a> documents that market's calculation path: how a furnished design is taken from intake to a traceable calculation set under responsible charge, and how the package is ordered for the permit file.</p></div></div></section>`,
   "dayton-kettering-beavercreek-oh/engineering-calculations": `<section class="block"><div class="container"><h2>The Boise Metro, <em>Same Format</em></h2><div class="prose"><p>Dayton's calculation scopes run through the guide above. Teams coordinating Idaho work in parallel will find the Boise metro documented in the same format — <a href="/metros/boise-city-id/engineering-calculations/">Engineering Calculations Boise</a> covers how supplied drawings and design data are checked for completeness, how each calculation is documented against its code basis, and how the finished set returns organized and ready to file.</p></div></div></section>`,
   "boise-city-id/structural-engineering": `<section class="block"><div class="container"><h2>Structural Engineering in <em>Other Metros</em></h2><div class="prose"><p>Boise's structural scopes run through the guide above — gravity and lateral systems, sealed calculations, and permit coordination for Ada County's commercial and institutional stock. Teams coordinating Kansas work in parallel will find the Wichita metro documented in the same format — <a href="/metros/wichita-ks/structural-engineering/">Structural Engineering Wichita</a> covers the load path, the sealed calculation set, and the Sedgwick County review pattern for that market's aviation, manufacturing, and commercial frames.</p></div></div></section>`,
+  "grand-rapids-wyoming-kentwood-mi/permit-guide": `<section class="block"><div class="container"><h2>Permit Paths in <em>Other Metros</em></h2><div class="prose"><p>Grand Rapids' permit scopes run through the guide above. Teams coordinating Kansas work in parallel will find the Wichita metro documented in the same format — <a href="/metros/wichita-ks/permit-guide/">Permit Guide Wichita</a> sets out that market's permit path: the drawing, calculation, and form inventory a Sedgwick County submittal is checked against, and how intake, completeness review, and correction cycles are sequenced before anything is filed.</p></div></div></section>`,
 };
 
 /** State-service extra sections (Wave D gen 8): keyed exactly
@@ -7848,7 +7849,7 @@ ${state.slug === "north-dakota" ? bismarckStateHubSection() : ""}
 ${state.slug === "north-dakota" ? grandForksHubSupportSection() : ""}
 ${state.slug === "iowa" ? siouxCityStateHubSection("iowa") : ""}
 ${state.slug === "nebraska" ? siouxCityStateHubSection("nebraska") : ""}
-${state.slug === "south-dakota" ? siouxCityStateHubSection("south-dakota") : ""}${state.slug === "idaho" ? idahoBoiseStateHubSection() : ""}${state.slug === "idaho" ? idahoBoisePeStampStateHubSection() : ""}${state.slug === "idaho" ? idahoBoiseEngCalcStateHubSection() : ""}${state.slug === "kansas" ? kansasWichitaStateHubSection() : ""}
+${state.slug === "south-dakota" ? siouxCityStateHubSection("south-dakota") : ""}${state.slug === "idaho" ? idahoBoiseStateHubSection() : ""}${state.slug === "idaho" ? idahoBoisePeStampStateHubSection() : ""}${state.slug === "idaho" ? idahoBoiseEngCalcStateHubSection() : ""}${state.slug === "kansas" ? kansasWichitaStateHubSection() : ""}${state.slug === "kansas" ? kansasWichitaPermitGuideStateHubSection() : ""}
 ${state.slug === "colorado" ? coloradoEnergyHubSection() : ""}
 ${state.slug === "iowa" ? iowaCarrollStateHubSection() : ""}
 ${state.slug === "south-carolina" ? southCarolinaRockHillHubSection() : ""}
@@ -11758,6 +11759,18 @@ function kansasWichitaStateHubSection(): string {
 }
 
 
+/** Wave-3 W3-A25 (2026-12-28): the Kansas state hub gains a second
+ *  Wichita metro pointer — the metro's permit guide — carrying the
+ *  exact anchor "Permit Guide Wichita". Kansas's hub is rendered by
+ *  batch2StatePage (batch3 expansion state), so the live gate rides
+ *  batch2StatePage's south-dakota line inline next to the W3-A24
+ *  gate; the matching statePage gate is inert (Kansas is not a
+ *  statePage state). Every other state hub renders byte-identical. */
+function kansasWichitaPermitGuideStateHubSection(): string {
+  return `<section class="block"><div class="container"><h2>The Wichita <em>metro</em> permit guide</h2><div class="prose"><p>Alongside the city and service guides on this hub, Wichita's market is also documented at metro scale, where a Sedgwick County permit follows one filing pattern across the Air Capital. That treatment is set out in the <a href="/metros/wichita-ks/permit-guide/">Permit Guide Wichita</a> guide — the project-specific permit path for the metro: the drawing and calculation inventory a submittal is checked against, the authority checklist confirmed item by item, and the correction and resubmittal sequence kept in order.</p></div></div></section>`;
+}
+
+
 /** Wave-2 W2-A6 (2026-12-26): the Texas state hub gains a third
  *  metro pointer — the Abilene metro's PE stamp guide — carrying
  *  the exact anchor "Pe Stamp Abilene". Texas is a phase-1 state
@@ -11883,7 +11896,7 @@ ${expansion.stateSlug === "north-dakota" ? grandForksHubSupportSection() : ""}
 ${expansion.stateSlug === "north-dakota" ? bismarckStateHubSection() : ""}
 ${expansion.stateSlug === "iowa" ? siouxCityStateHubSection("iowa") : ""}
 ${expansion.stateSlug === "nebraska" ? siouxCityStateHubSection("nebraska") : ""}
-${expansion.stateSlug === "south-dakota" ? siouxCityStateHubSection("south-dakota") : ""}${expansion.stateSlug === "idaho" ? idahoBoiseStateHubSection() : ""}${expansion.stateSlug === "idaho" ? idahoBoisePeStampStateHubSection() : ""}${expansion.stateSlug === "idaho" ? idahoBoiseEngCalcStateHubSection() : ""}${expansion.stateSlug === "kansas" ? kansasWichitaStateHubSection() : ""}
+${expansion.stateSlug === "south-dakota" ? siouxCityStateHubSection("south-dakota") : ""}${expansion.stateSlug === "idaho" ? idahoBoiseStateHubSection() : ""}${expansion.stateSlug === "idaho" ? idahoBoisePeStampStateHubSection() : ""}${expansion.stateSlug === "idaho" ? idahoBoiseEngCalcStateHubSection() : ""}${expansion.stateSlug === "kansas" ? kansasWichitaStateHubSection() : ""}${expansion.stateSlug === "kansas" ? kansasWichitaPermitGuideStateHubSection() : ""}
 ${expansion.stateSlug === "colorado" ? coloradoEnergyHubSection() : ""}
 ${expansion.stateSlug === "missouri" ? missouriMaconHubSection() : ""}
 ${expansion.stateSlug === "colorado" ? coloradoMontroseHubSection() : ""}
