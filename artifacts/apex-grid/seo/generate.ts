@@ -11699,10 +11699,12 @@ function texasMidlandStateHubSection(): string {
 
 /** Wave-3 W3-A21 (2026-12-28): the Idaho state hub gains a metro
  *  pointer — the Boise metro's structural guide — carrying the
- *  exact anchor "Structural Engineering Boise". Idaho is a phase-1
- *  state rendered by statePage, so the gate rides statePage's
- *  south-dakota line inline next to the Sioux City gate; every
- *  other state hub renders byte-identical. */
+ *  exact anchor "Structural Engineering Boise". Idaho's hub is
+ *  rendered by batch2StatePage (batch3 expansion state), so the
+ *  live gate rides batch2StatePage's south-dakota line inline
+ *  next to the Sioux City gate; the matching statePage gate is
+ *  inert (Idaho is not a statePage state). Every other state hub
+ *  renders byte-identical. */
 function idahoBoiseStateHubSection(): string {
   return `<section class="block"><div class="container"><h2>The Boise <em>metro</em> guide</h2><div class="prose"><p>Alongside the city and service guides on this hub, Boise's market is also documented at metro scale, where Ada County growth pulls structural scopes across the Treasure Valley and one review pattern covers the metro. That treatment is set out in the <a href="/metros/boise-city-id/structural-engineering/">Structural Engineering Boise</a> guide — load paths, sealed calculation sets, and permit coordination for the metro as one market.</p></div></div></section>`;
 }
@@ -11832,7 +11834,7 @@ ${expansion.stateSlug === "north-dakota" ? grandForksHubSupportSection() : ""}
 ${expansion.stateSlug === "north-dakota" ? bismarckStateHubSection() : ""}
 ${expansion.stateSlug === "iowa" ? siouxCityStateHubSection("iowa") : ""}
 ${expansion.stateSlug === "nebraska" ? siouxCityStateHubSection("nebraska") : ""}
-${expansion.stateSlug === "south-dakota" ? siouxCityStateHubSection("south-dakota") : ""}
+${expansion.stateSlug === "south-dakota" ? siouxCityStateHubSection("south-dakota") : ""}${expansion.stateSlug === "idaho" ? idahoBoiseStateHubSection() : ""}
 ${expansion.stateSlug === "colorado" ? coloradoEnergyHubSection() : ""}
 ${expansion.stateSlug === "missouri" ? missouriMaconHubSection() : ""}
 ${expansion.stateSlug === "colorado" ? coloradoMontroseHubSection() : ""}
