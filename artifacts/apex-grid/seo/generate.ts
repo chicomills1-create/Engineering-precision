@@ -10046,6 +10046,30 @@ function augustaStructuralFirstBlock(): string {
   return `<p class="lede">Framing, foundations, and lateral resistance decide whether a Augusta project moves cleanly through review. Every structural engineering augusta ga assignment at Apex Grid begins with your records and ends with a submittal-ready, PE-stamped package. Pricing is written before work begins, the responsible licensed PE seals what qualifies, and turnaround is measured in days, not months. Veteran-owned, licensed in 49 states, and direct about deficiencies the moment they surface, the firm keeps review cycles short and predictable.</p>`;
 }
 
+/** Monopoly Wave-3 W3-A44 (2026-12-29): "civil engineering
+ *  honolulu hi" -- first block under the H1 on the Honolulu civil
+ *  carrier (/locations/hawaii/honolulu/civil-engineering/,
+ *  batch2ServicePage triple hawaii/honolulu/civil-engineering).
+ *  Passage is the packet text verbatim (zero links). The title
+ *  repair rides the batch2ServicePage title-chain gate. */
+function honoluluCivilFirstBlock(): string {
+  return `<p class="lede">Grading, drainage, and access shape a Honolulu site long before the first structure rises on it. Apex Grid treats civil engineering honolulu hi work as a documentation discipline: your drawings and records go in, a coordinated and PE-stamped set comes out. Written pricing precedes design, timelines run in days instead of months, and gaps are reported honestly rather than buried. As a veteran-owned practice licensed in 49 states, the firm is built for owners and design teams who need review-ready paper without drama.</p>`;
+}
+
+/** Monopoly Wave-3 W3-A44 (2026-12-29): sibling support section on
+ *  the Tampa civil carrier carrying one exact-anchor link to the
+ *  Honolulu civil carrier (the reverse of the W3-A39 Honolulu
+ *  section). Gated in locationServicePage() to
+ *  florida/tampa/civil-engineering only. */
+function tampaCivilHonoluluSection(): string {
+  return `<section class="section section--white">
+      <div class="container container--narrow">
+        <h2>The Same Civil Standard, Applied in the Pacific</h2>
+        <p>Tampa teams coordinating Hawaii work in parallel will find the Honolulu market documented in the same format — <a href="/locations/hawaii/honolulu/civil-engineering/">Civil Engineering Honolulu Hi</a> covers the grading, drainage, and access patterns that market carries, each engineered from the surveys, drawings, and records the client supplies and returned as one coordinated, PE-stamped package.</p>
+      </div>
+    </section>`;
+}
+
 function locationServicePage(page: LocationServicePage, city?: CityData): string {
   const url = `/locations/${page.stateSlug}/${page.citySlug}/${page.serviceSlug}/`;
   const cityUrl = `/locations/${page.stateSlug}/${page.citySlug}/`;
@@ -10130,7 +10154,7 @@ function locationServicePage(page: LocationServicePage, city?: CityData): string
     ${page.stateSlug === "arizona" && page.citySlug === "queen-creek" && page.serviceSlug === "mep-engineering" ? queenCreekCarrierSection() : ""}
     ${page.stateSlug === "louisiana" && page.citySlug === "lake-charles" && page.serviceSlug === "mep-engineering" ? lakeCharlesMepCarrierSection() : ""}
     ${page.stateSlug === "tennessee" && page.citySlug === "nashville" && page.serviceSlug === "mep-engineering" ? nashvilleMepCarrierSection() : ""}
-    ${page.stateSlug === "texas" && page.citySlug === "fort-worth" && page.serviceSlug === "mep-engineering" ? fortWorthMepCarrierSection() : ""}${page.stateSlug === "florida" && page.citySlug === "jacksonville" && page.serviceSlug === "mep-engineering" ? jacksonvilleMepSavannahSection() : ""}
+    ${page.stateSlug === "texas" && page.citySlug === "fort-worth" && page.serviceSlug === "mep-engineering" ? fortWorthMepCarrierSection() : ""}${page.stateSlug === "florida" && page.citySlug === "jacksonville" && page.serviceSlug === "mep-engineering" ? jacksonvilleMepSavannahSection() : ""}${page.stateSlug === "florida" && page.citySlug === "tampa" && page.serviceSlug === "civil-engineering" ? tampaCivilHonoluluSection() : ""}
     ${guard1409LocSvcSection(page)}
     ${mckinneyCarrierLocSvcSection(page)}
     ${arlingtonBatchSection(page)}
@@ -11338,6 +11362,13 @@ function disciplineHubPage(hub: DisciplineHub): string {
       </div></section>`
     : "";
 
+  const civilHonoluluGuide = hub.slug === "civil-engineering"
+    ? `<section class="section section--white"><div class="container container--narrow">
+        <h2>Where the Island Site Writes the <em>Review Agenda</em></h2>
+        <p>On Oahu, a civil package is judged first on the site itself: grading, drainage, and access that satisfy the city counter and the island's terrain at once. The <a href="/locations/hawaii/honolulu/civil-engineering/">Civil Engineering Honolulu Hi</a> guide sets out that treatment for Honolulu: site grading, drainage design, and access layouts built from the client's surveys and records, sealed as one coordinated set and priced in writing before work starts.</p>
+      </div></section>`
+    : "";
+
   const electricalAnaheimGuide = hub.slug === "electrical-engineering"
     ? `<section class="section section--white"><div class="container container--narrow">
         <h2>Where the Schedules Have to <em>Match the Math</em></h2>
@@ -11431,7 +11462,7 @@ ${structuralSupport}
 ${structuralChurches}
 ${structuralFacade}   
 ${structuralBroadcast}
-${structuralIndustrial}${structuralMetroGuides}${structuralAbileneMetroGuide}${structuralMidlandMetroGuide}${structuralCorvallisMetroGuide}${structuralBoiseMetroGuide}${structuralWichitaMetroGuide}${structuralTulsaMetroGuide}${structuralGrandRapidsMetroGuide}${structuralElPasoMetroGuide}${structuralOrlandoMetroGuide}${structuralAugustaMetroGuide}${civilBirminghamGuide}${civilAnaheimGuide}${civilAvondaleGuide}${civilBentonvilleGuide}${civilTampaGuide}${electricalAnaheimGuide}${electricalMiamiGuide}${structuralArvadaLocationsGuide}${structuralBridgeportLocationsGuide}${structuralDoverLocationsGuide}${electricalArvadaLocationsGuide}${electricalAvondaleLocationsGuide}${electricalFayettevilleLocationsGuide}
+${structuralIndustrial}${structuralMetroGuides}${structuralAbileneMetroGuide}${structuralMidlandMetroGuide}${structuralCorvallisMetroGuide}${structuralBoiseMetroGuide}${structuralWichitaMetroGuide}${structuralTulsaMetroGuide}${structuralGrandRapidsMetroGuide}${structuralElPasoMetroGuide}${structuralOrlandoMetroGuide}${structuralAugustaMetroGuide}${civilBirminghamGuide}${civilAnaheimGuide}${civilAvondaleGuide}${civilBentonvilleGuide}${civilTampaGuide}${civilHonoluluGuide}${electricalAnaheimGuide}${electricalMiamiGuide}${structuralArvadaLocationsGuide}${structuralBridgeportLocationsGuide}${structuralDoverLocationsGuide}${electricalArvadaLocationsGuide}${electricalAvondaleLocationsGuide}${electricalFayettevilleLocationsGuide}
 ${R31_DISCIPLINE_SECTIONS[hub.slug] ?? ""}
 ${residualsFaqSection(hub.faqs)}
 
@@ -12341,7 +12372,7 @@ function batch2ServicePage(
   const sourceLinks = batch2SourceLinks(sources);
   const body = `<main>
 ${breadcrumb(crumbs)}
-<section class="hero"><div class="container"><p class="kicker">${esc(service.kicker)}</p><h1>${esc(service.h1)}</h1><p class="lede">${esc(batch2AnswerLede(expansion, metro, service))} ${esc(service.lede)}</p>${expansion.stateSlug === "south-dakota" && metro.slug === "brookings" && service.serviceSlug === "mep-engineering" ? brookingsMepFirstBlock() : ""}${expansion.stateSlug === "south-carolina" && metro.slug === "rock-hill" && service.serviceSlug === "mep-engineering" ? rockHillMepFirstBlock() : ""}${expansion.stateSlug === "alabama" && metro.slug === "birmingham" && service.serviceSlug === "civil-engineering" ? birminghamCivilFirstBlock() : ""}${expansion.stateSlug === "arkansas" && metro.slug === "bentonville" && service.serviceSlug === "civil-engineering" ? bentonvilleCivilFirstBlock() : ""}${expansion.stateSlug === "connecticut" && metro.slug === "bridgeport" && service.serviceSlug === "structural-engineering" ? bridgeportStructuralFirstBlock() : ""}${expansion.stateSlug === "delaware" && metro.slug === "dover" && service.serviceSlug === "structural-engineering" ? doverStructuralFirstBlock() : ""}${expansion.stateSlug === "georgia" && metro.slug === "savannah" && service.serviceSlug === "mep-engineering" ? savannahMepFirstBlock() : ""}${expansion.stateSlug === "georgia" && metro.slug === "augusta" && service.serviceSlug === "structural-engineering" ? augustaStructuralFirstBlock() : ""}</div></section>
+<section class="hero"><div class="container"><p class="kicker">${esc(service.kicker)}</p><h1>${esc(service.h1)}</h1><p class="lede">${esc(batch2AnswerLede(expansion, metro, service))} ${esc(service.lede)}</p>${expansion.stateSlug === "south-dakota" && metro.slug === "brookings" && service.serviceSlug === "mep-engineering" ? brookingsMepFirstBlock() : ""}${expansion.stateSlug === "south-carolina" && metro.slug === "rock-hill" && service.serviceSlug === "mep-engineering" ? rockHillMepFirstBlock() : ""}${expansion.stateSlug === "alabama" && metro.slug === "birmingham" && service.serviceSlug === "civil-engineering" ? birminghamCivilFirstBlock() : ""}${expansion.stateSlug === "arkansas" && metro.slug === "bentonville" && service.serviceSlug === "civil-engineering" ? bentonvilleCivilFirstBlock() : ""}${expansion.stateSlug === "connecticut" && metro.slug === "bridgeport" && service.serviceSlug === "structural-engineering" ? bridgeportStructuralFirstBlock() : ""}${expansion.stateSlug === "delaware" && metro.slug === "dover" && service.serviceSlug === "structural-engineering" ? doverStructuralFirstBlock() : ""}${expansion.stateSlug === "georgia" && metro.slug === "savannah" && service.serviceSlug === "mep-engineering" ? savannahMepFirstBlock() : ""}${expansion.stateSlug === "georgia" && metro.slug === "augusta" && service.serviceSlug === "structural-engineering" ? augustaStructuralFirstBlock() : ""}${expansion.stateSlug === "hawaii" && metro.slug === "honolulu" && service.serviceSlug === "civil-engineering" ? honoluluCivilFirstBlock() : ""}</div></section>
 ${familyVisual(motifForText(service.h1), `Service location shown: ${metro.name}, ${expansion.stateName}.`)}
 <section class="block"><div class="container"><h2>Permit <em>authority</em></h2><div class="prose"><p>${esc(service.permitAuthority)}</p></div></div></section>
 <section class="block"><div class="container"><h2>Code <em>context</em></h2><div class="prose"><p>${esc(service.codeContext)}</p></div></div></section>
@@ -12373,7 +12404,7 @@ ${METRO_SERVICE_EXTRA_SECTIONS[`${metro.slug}/${service.serviceSlug}`] ?? ""}<se
 <section class="ctaband"><div class="container"><h2>Discuss your ${esc(metro.name)} scope</h2><p>Send the address, existing records, proposed use, authority correspondence, and requested deliverable. Responsible professional review and availability are confirmed before work begins.</p><a class="cta" href="/contact">Request a Project Review</a></div></section>
 </main>`;
   const html = htmlShell({
-    title: expansion.stateSlug === "delaware" && metro.slug === "dover" && service.serviceSlug === "structural-engineering" ? "Structural Engineering Dover DE | Dover Structural Engineering Services | Apex Grid" : expansion.stateSlug === "connecticut" && metro.slug === "bridgeport" && service.serviceSlug === "structural-engineering" ? "Structural Engineering Bridgeport CT | Bridgeport Structural Engineering Services | Apex Grid" : expansion.stateSlug === "arkansas" && metro.slug === "bentonville" && service.serviceSlug === "civil-engineering" ? "Civil Engineering Bentonville AR | Bentonville Civil Engineering Services | Apex Grid" : expansion.stateSlug === "alabama" && metro.slug === "birmingham" && service.serviceSlug === "civil-engineering" ? "Civil Engineering Birmingham AL | Birmingham Civil Engineering Services | Apex Grid" : expansion.stateSlug === "georgia" && metro.slug === "savannah" && service.serviceSlug === "mep-engineering" ? "Mep Engineering Savannah Ga | Savannah Mep Engineering Services | Apex Grid" : expansion.stateSlug === "georgia" && metro.slug === "augusta" && service.serviceSlug === "structural-engineering" ? "Structural Engineering Augusta Ga | Augusta Structural Engineering Services | Apex Grid" : service.title,
+    title: expansion.stateSlug === "delaware" && metro.slug === "dover" && service.serviceSlug === "structural-engineering" ? "Structural Engineering Dover DE | Dover Structural Engineering Services | Apex Grid" : expansion.stateSlug === "connecticut" && metro.slug === "bridgeport" && service.serviceSlug === "structural-engineering" ? "Structural Engineering Bridgeport CT | Bridgeport Structural Engineering Services | Apex Grid" : expansion.stateSlug === "arkansas" && metro.slug === "bentonville" && service.serviceSlug === "civil-engineering" ? "Civil Engineering Bentonville AR | Bentonville Civil Engineering Services | Apex Grid" : expansion.stateSlug === "alabama" && metro.slug === "birmingham" && service.serviceSlug === "civil-engineering" ? "Civil Engineering Birmingham AL | Birmingham Civil Engineering Services | Apex Grid" : expansion.stateSlug === "georgia" && metro.slug === "savannah" && service.serviceSlug === "mep-engineering" ? "Mep Engineering Savannah Ga | Savannah Mep Engineering Services | Apex Grid" : expansion.stateSlug === "georgia" && metro.slug === "augusta" && service.serviceSlug === "structural-engineering" ? "Structural Engineering Augusta Ga | Augusta Structural Engineering Services | Apex Grid" : expansion.stateSlug === "hawaii" && metro.slug === "honolulu" && service.serviceSlug === "civil-engineering" ? "Civil Engineering Honolulu Hi | Honolulu Civil Engineering Services | Apex Grid" : service.title,
     description: service.description,
     canonical: `${SITE}${url}`,
     schemaJson: [
