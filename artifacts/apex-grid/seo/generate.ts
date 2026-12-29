@@ -10002,6 +10002,39 @@ function chicagoElectricalMiamiSection(): string {
 </div></section>`;
 }
 
+/** Monopoly Wave-3 W3-A42 (2026-12-29): "mep engineering
+ *  savannah ga" \u2014 first block under the H1 on the Savannah MEP
+ *  carrier (/locations/georgia/savannah/mep-engineering/,
+ *  batch2ServicePage triple georgia/savannah/mep-engineering).
+ *  Passage is the packet text verbatim (zero links). The title
+ *  repair rides the batch2ServicePage title-chain gate. */
+function savannahMepFirstBlock(): string {
+  return `<p class="lede">Mechanical, electrical, and plumbing systems either coordinate on paper or collide expensively in the Savannah field. Working from client-provided records alone, Apex Grid turns a mep engineering savannah ga request into a disciplined deliverable: scope confirmed in writing, design developed against the applicable code, and a PE-stamped set returned on a days-not-months clock. Veteran-owned and licensed in 49 states, the firm prices before it designs and flags problems while they are still cheap to fix. The result is documentation that supports the schedule instead of threatening it.</p>`;
+}
+
+/** Monopoly Wave-3 W3-A42 (2026-12-29): sibling support section on
+ *  the Jacksonville MEP carrier carrying one exact-anchor link to
+ *  the Savannah MEP carrier (the reverse of W3-A37's
+ *  Savannah-to-Jacksonville section). Gated in
+ *  locationServicePage() to florida/jacksonville/mep-engineering
+ *  only. */
+function jacksonvilleMepSavannahSection(): string {
+  return `<section class="section section--white">
+      <div class="container container--narrow">
+        <h2>The Same MEP Standard, Applied on the Georgia Coast</h2>
+        <p>Jacksonville teams coordinating Georgia work in parallel will find the Savannah market documented in the same format — <a href="/locations/georgia/savannah/mep-engineering/">Mep Engineering Savannah Ga</a> covers the historic, hospitality, and port patterns that market carries, each engineered from the surveys, drawings, and records the client supplies and returned as one coordinated, PE-stamped package.</p>
+      </div>
+    </section>`;
+}
+
+/** Monopoly Wave-3 W3-A42 (2026-12-29): sibling support section on
+ *  the Boise MEP carrier carrying one exact-anchor link to the
+ *  Savannah MEP carrier. Gated in batch2ServicePage() to
+ *  idaho/boise/mep-engineering only. */
+function boiseMepSavannahSection(): string {
+  return `<section class="block"><div class="container"><h2>The Same MEP Standard, <em>Applied on the Georgia Coast</em></h2><div class="prose"><p>Boise teams coordinating Georgia work in parallel will find the Savannah market documented in the same format — <a href="/locations/georgia/savannah/mep-engineering/">Mep Engineering Savannah Ga</a> covers the historic, hospitality, and port building patterns that market carries, each engineered from the surveys, drawings, and records the client supplies and returned as one coordinated, PE-stamped set, quoted in writing before design starts and sequenced in days rather than months.</p></div></div></section>`;
+}
+
 function locationServicePage(page: LocationServicePage, city?: CityData): string {
   const url = `/locations/${page.stateSlug}/${page.citySlug}/${page.serviceSlug}/`;
   const cityUrl = `/locations/${page.stateSlug}/${page.citySlug}/`;
@@ -10086,7 +10119,7 @@ function locationServicePage(page: LocationServicePage, city?: CityData): string
     ${page.stateSlug === "arizona" && page.citySlug === "queen-creek" && page.serviceSlug === "mep-engineering" ? queenCreekCarrierSection() : ""}
     ${page.stateSlug === "louisiana" && page.citySlug === "lake-charles" && page.serviceSlug === "mep-engineering" ? lakeCharlesMepCarrierSection() : ""}
     ${page.stateSlug === "tennessee" && page.citySlug === "nashville" && page.serviceSlug === "mep-engineering" ? nashvilleMepCarrierSection() : ""}
-    ${page.stateSlug === "texas" && page.citySlug === "fort-worth" && page.serviceSlug === "mep-engineering" ? fortWorthMepCarrierSection() : ""}
+    ${page.stateSlug === "texas" && page.citySlug === "fort-worth" && page.serviceSlug === "mep-engineering" ? fortWorthMepCarrierSection() : ""}${page.stateSlug === "florida" && page.citySlug === "jacksonville" && page.serviceSlug === "mep-engineering" ? jacksonvilleMepSavannahSection() : ""}
     ${guard1409LocSvcSection(page)}
     ${mckinneyCarrierLocSvcSection(page)}
     ${arlingtonBatchSection(page)}
@@ -12290,7 +12323,7 @@ function batch2ServicePage(
   const sourceLinks = batch2SourceLinks(sources);
   const body = `<main>
 ${breadcrumb(crumbs)}
-<section class="hero"><div class="container"><p class="kicker">${esc(service.kicker)}</p><h1>${esc(service.h1)}</h1><p class="lede">${esc(batch2AnswerLede(expansion, metro, service))} ${esc(service.lede)}</p>${expansion.stateSlug === "south-dakota" && metro.slug === "brookings" && service.serviceSlug === "mep-engineering" ? brookingsMepFirstBlock() : ""}${expansion.stateSlug === "south-carolina" && metro.slug === "rock-hill" && service.serviceSlug === "mep-engineering" ? rockHillMepFirstBlock() : ""}${expansion.stateSlug === "alabama" && metro.slug === "birmingham" && service.serviceSlug === "civil-engineering" ? birminghamCivilFirstBlock() : ""}${expansion.stateSlug === "arkansas" && metro.slug === "bentonville" && service.serviceSlug === "civil-engineering" ? bentonvilleCivilFirstBlock() : ""}${expansion.stateSlug === "connecticut" && metro.slug === "bridgeport" && service.serviceSlug === "structural-engineering" ? bridgeportStructuralFirstBlock() : ""}${expansion.stateSlug === "delaware" && metro.slug === "dover" && service.serviceSlug === "structural-engineering" ? doverStructuralFirstBlock() : ""}</div></section>
+<section class="hero"><div class="container"><p class="kicker">${esc(service.kicker)}</p><h1>${esc(service.h1)}</h1><p class="lede">${esc(batch2AnswerLede(expansion, metro, service))} ${esc(service.lede)}</p>${expansion.stateSlug === "south-dakota" && metro.slug === "brookings" && service.serviceSlug === "mep-engineering" ? brookingsMepFirstBlock() : ""}${expansion.stateSlug === "south-carolina" && metro.slug === "rock-hill" && service.serviceSlug === "mep-engineering" ? rockHillMepFirstBlock() : ""}${expansion.stateSlug === "alabama" && metro.slug === "birmingham" && service.serviceSlug === "civil-engineering" ? birminghamCivilFirstBlock() : ""}${expansion.stateSlug === "arkansas" && metro.slug === "bentonville" && service.serviceSlug === "civil-engineering" ? bentonvilleCivilFirstBlock() : ""}${expansion.stateSlug === "connecticut" && metro.slug === "bridgeport" && service.serviceSlug === "structural-engineering" ? bridgeportStructuralFirstBlock() : ""}${expansion.stateSlug === "delaware" && metro.slug === "dover" && service.serviceSlug === "structural-engineering" ? doverStructuralFirstBlock() : ""}${expansion.stateSlug === "georgia" && metro.slug === "savannah" && service.serviceSlug === "mep-engineering" ? savannahMepFirstBlock() : ""}</div></section>
 ${familyVisual(motifForText(service.h1), `Service location shown: ${metro.name}, ${expansion.stateName}.`)}
 <section class="block"><div class="container"><h2>Permit <em>authority</em></h2><div class="prose"><p>${esc(service.permitAuthority)}</p></div></div></section>
 <section class="block"><div class="container"><h2>Code <em>context</em></h2><div class="prose"><p>${esc(service.codeContext)}</p></div></div></section>
@@ -12306,7 +12339,7 @@ ${expansion.stateSlug === "nebraska" && metro.slug === "omaha" && service.servic
 ${expansion.stateSlug === "new-mexico" && metro.slug === "albuquerque" && service.serviceSlug === "mep-engineering" ? albuquerqueMepfSupportSection() : ""}
 ${expansion.stateSlug === "nebraska" && metro.slug === "lincoln" && service.serviceSlug === "mep-engineering" ? lincolnMepfSupportSection() : ""}
 ${expansion.stateSlug === "illinois" && metro.slug === "chicago" && service.serviceSlug === "civil-engineering" ? chicagoCivilPermitSupportSection() : ""}
-${expansion.stateSlug === "illinois" && metro.slug === "peoria" && service.serviceSlug === "civil-engineering" ? peoriaCivilPermitSupportSection() : ""}${expansion.stateSlug === "arkansas" && metro.slug === "bentonville" && service.serviceSlug === "civil-engineering" ? bentonvilleCivilBirminghamSection() : ""}${expansion.stateSlug === "alabama" && metro.slug === "birmingham" && service.serviceSlug === "civil-engineering" ? birminghamCivilAnaheimSection() : ""}${expansion.stateSlug === "alabama" && metro.slug === "birmingham" && service.serviceSlug === "civil-engineering" ? birminghamCivilBentonvilleSection() : ""}${expansion.stateSlug === "connecticut" && metro.slug === "bridgeport" && service.serviceSlug === "structural-engineering" ? bridgeportStructuralArvadaSection() : ""}${expansion.stateSlug === "delaware" && metro.slug === "dover" && service.serviceSlug === "structural-engineering" ? doverStructuralArvadaSection() : ""}${expansion.stateSlug === "delaware" && metro.slug === "dover" && service.serviceSlug === "structural-engineering" ? doverStructuralBridgeportSection() : ""}${expansion.stateSlug === "connecticut" && metro.slug === "bridgeport" && service.serviceSlug === "structural-engineering" ? bridgeportStructuralDoverSection() : ""}${expansion.stateSlug === "arkansas" && metro.slug === "bentonville" && service.serviceSlug === "civil-engineering" ? bentonvilleCivilAvondaleSection() : ""}${expansion.stateSlug === "georgia" && metro.slug === "savannah" && service.serviceSlug === "mep-engineering" ? savannahMepJacksonvilleSection() : ""}${expansion.stateSlug === "idaho" && metro.slug === "boise" && service.serviceSlug === "mep-engineering" ? boiseMepJacksonvilleSection() : ""}${expansion.stateSlug === "hawaii" && metro.slug === "honolulu" && service.serviceSlug === "civil-engineering" ? honoluluCivilTampaSection() : ""}
+${expansion.stateSlug === "illinois" && metro.slug === "peoria" && service.serviceSlug === "civil-engineering" ? peoriaCivilPermitSupportSection() : ""}${expansion.stateSlug === "arkansas" && metro.slug === "bentonville" && service.serviceSlug === "civil-engineering" ? bentonvilleCivilBirminghamSection() : ""}${expansion.stateSlug === "alabama" && metro.slug === "birmingham" && service.serviceSlug === "civil-engineering" ? birminghamCivilAnaheimSection() : ""}${expansion.stateSlug === "alabama" && metro.slug === "birmingham" && service.serviceSlug === "civil-engineering" ? birminghamCivilBentonvilleSection() : ""}${expansion.stateSlug === "connecticut" && metro.slug === "bridgeport" && service.serviceSlug === "structural-engineering" ? bridgeportStructuralArvadaSection() : ""}${expansion.stateSlug === "delaware" && metro.slug === "dover" && service.serviceSlug === "structural-engineering" ? doverStructuralArvadaSection() : ""}${expansion.stateSlug === "delaware" && metro.slug === "dover" && service.serviceSlug === "structural-engineering" ? doverStructuralBridgeportSection() : ""}${expansion.stateSlug === "connecticut" && metro.slug === "bridgeport" && service.serviceSlug === "structural-engineering" ? bridgeportStructuralDoverSection() : ""}${expansion.stateSlug === "arkansas" && metro.slug === "bentonville" && service.serviceSlug === "civil-engineering" ? bentonvilleCivilAvondaleSection() : ""}${expansion.stateSlug === "georgia" && metro.slug === "savannah" && service.serviceSlug === "mep-engineering" ? savannahMepJacksonvilleSection() : ""}${expansion.stateSlug === "idaho" && metro.slug === "boise" && service.serviceSlug === "mep-engineering" ? boiseMepJacksonvilleSection() : ""}${expansion.stateSlug === "hawaii" && metro.slug === "honolulu" && service.serviceSlug === "civil-engineering" ? honoluluCivilTampaSection() : ""}${expansion.stateSlug === "idaho" && metro.slug === "boise" && service.serviceSlug === "mep-engineering" ? boiseMepSavannahSection() : ""}
 ${expansion.stateSlug === "north-dakota" && metro.slug === "grand-forks" && service.serviceSlug === "mep-engineering" ? grandForksMepCarrierSection() : ""}
 ${expansion.stateSlug === "north-dakota" && metro.slug === "grand-forks" && service.serviceSlug === "mep-engineering" ? grandForksPhraseTopUpSection() : ""}
 ${expansion.stateSlug === "north-dakota" && metro.slug === "bismarck" && service.serviceSlug === "mep-engineering" ? bismarckCityStateLinkSection() : ""}
@@ -12322,7 +12355,7 @@ ${METRO_SERVICE_EXTRA_SECTIONS[`${metro.slug}/${service.serviceSlug}`] ?? ""}<se
 <section class="ctaband"><div class="container"><h2>Discuss your ${esc(metro.name)} scope</h2><p>Send the address, existing records, proposed use, authority correspondence, and requested deliverable. Responsible professional review and availability are confirmed before work begins.</p><a class="cta" href="/contact">Request a Project Review</a></div></section>
 </main>`;
   const html = htmlShell({
-    title: expansion.stateSlug === "delaware" && metro.slug === "dover" && service.serviceSlug === "structural-engineering" ? "Structural Engineering Dover DE | Dover Structural Engineering Services | Apex Grid" : expansion.stateSlug === "connecticut" && metro.slug === "bridgeport" && service.serviceSlug === "structural-engineering" ? "Structural Engineering Bridgeport CT | Bridgeport Structural Engineering Services | Apex Grid" : expansion.stateSlug === "arkansas" && metro.slug === "bentonville" && service.serviceSlug === "civil-engineering" ? "Civil Engineering Bentonville AR | Bentonville Civil Engineering Services | Apex Grid" : expansion.stateSlug === "alabama" && metro.slug === "birmingham" && service.serviceSlug === "civil-engineering" ? "Civil Engineering Birmingham AL | Birmingham Civil Engineering Services | Apex Grid" : service.title,
+    title: expansion.stateSlug === "delaware" && metro.slug === "dover" && service.serviceSlug === "structural-engineering" ? "Structural Engineering Dover DE | Dover Structural Engineering Services | Apex Grid" : expansion.stateSlug === "connecticut" && metro.slug === "bridgeport" && service.serviceSlug === "structural-engineering" ? "Structural Engineering Bridgeport CT | Bridgeport Structural Engineering Services | Apex Grid" : expansion.stateSlug === "arkansas" && metro.slug === "bentonville" && service.serviceSlug === "civil-engineering" ? "Civil Engineering Bentonville AR | Bentonville Civil Engineering Services | Apex Grid" : expansion.stateSlug === "alabama" && metro.slug === "birmingham" && service.serviceSlug === "civil-engineering" ? "Civil Engineering Birmingham AL | Birmingham Civil Engineering Services | Apex Grid" : expansion.stateSlug === "georgia" && metro.slug === "savannah" && service.serviceSlug === "mep-engineering" ? "Mep Engineering Savannah Ga | Savannah Mep Engineering Services | Apex Grid" : service.title,
     description: service.description,
     canonical: `${SITE}${url}`,
     schemaJson: [
