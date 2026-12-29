@@ -9945,6 +9945,25 @@ function boiseMepJacksonvilleSection(): string {
   return `<section class="block"><div class="container"><h2>One Coordinated Set, <em>From Boise to the First Coast</em></h2><div class="prose"><p>Idaho teams coordinating Florida work in parallel will find the Jacksonville metro documented in the same format \u2014 <a href="/locations/florida/jacksonville/mep-engineering/">Mep Engineering Jacksonville Fl</a> covers how mechanical, electrical, and plumbing scopes are taken from furnished records to one coordinated, PE-stamped set, quoted in writing before design starts and sequenced in days rather than months.</p></div></div></section>`;
 }
 
+
+/** Monopoly Wave-3 W3-A39 (2026-12-29): "civil engineering
+ *  tampa fl" \u2014 first block under the H1 on the Tampa civil
+ *  carrier (/locations/florida/tampa/civil-engineering/,
+ *  locationServicePage triple florida/tampa/civil-engineering).
+ *  Passage is the packet text verbatim (zero links). The title
+ *  repair rides the carrier's location-service-pages.ts record. */
+function tampaCivilFirstBlock(): string {
+  return `<p class="lede">Grading, drainage, and access shape a Tampa site long before the first structure rises on it. Every civil engineering tampa fl assignment at Apex Grid begins with your records and ends with a submittal-ready, PE-stamped package. Pricing is written before work begins, the responsible licensed PE seals what qualifies, and turnaround is measured in days, not months. Veteran-owned, licensed in 49 states, and direct about deficiencies the moment they surface, the firm keeps review cycles short and predictable.</p>`;
+}
+
+/** Monopoly Wave-3 W3-A39 (2026-12-29): sibling support section on
+ *  the Honolulu civil carrier carrying one exact-anchor link to the
+ *  Tampa civil carrier. Gated in batch2ServicePage() to
+ *  hawaii/honolulu/civil-engineering only. */
+function honoluluCivilTampaSection(): string {
+  return `<section class="block"><div class="container"><h2>The Same Civil Standard, <em>Applied on the Gulf Coast</em></h2><div class="prose"><p>Honolulu teams coordinating Florida work in parallel will find the Tampa market documented in the same format \u2014 <a href="/locations/florida/tampa/civil-engineering/">Civil Engineering Tampa Fl</a> covers the grading, drainage, and stormwater patterns that market carries, each engineered from the surveys, drawings, and records the client supplies and returned as one coordinated, PE-stamped package.</p></div></div></section>`;
+}
+
 function locationServicePage(page: LocationServicePage, city?: CityData): string {
   const url = `/locations/${page.stateSlug}/${page.citySlug}/${page.serviceSlug}/`;
   const cityUrl = `/locations/${page.stateSlug}/${page.citySlug}/`;
@@ -9984,7 +10003,7 @@ function locationServicePage(page: LocationServicePage, city?: CityData): string
     <div class="hero hero--page">
       <div class="hero-inner">
         <div class="kicker">${esc(page.kicker)}</div>
-        <h1>${esc(page.h1)}</h1>${page.stateSlug === "arizona" && page.citySlug === "scottsdale" && page.serviceSlug === "structural-engineering" ? "\n        " + scottsdaleStructuralCalcsFirstBlock() : ""}${page.stateSlug === "florida" && page.citySlug === "jacksonville" && page.serviceSlug === "mep-engineering" ? "\n        " + jacksonvilleMepFirstBlock() : ""}
+        <h1>${esc(page.h1)}</h1>${page.stateSlug === "arizona" && page.citySlug === "scottsdale" && page.serviceSlug === "structural-engineering" ? "\n        " + scottsdaleStructuralCalcsFirstBlock() : ""}${page.stateSlug === "florida" && page.citySlug === "jacksonville" && page.serviceSlug === "mep-engineering" ? "\n        " + jacksonvilleMepFirstBlock() : ""}${page.stateSlug === "florida" && page.citySlug === "tampa" && page.serviceSlug === "civil-engineering" ? "\n        " + tampaCivilFirstBlock() : ""}
         <p class="lede">Apex Grid Engineering provides ${esc(toTitle(page.serviceSlug))} in ${esc(page.cityName)}, ${esc(page.stateName)} — a veteran-owned firm with 10+ licensed PEs; quotes land within 12–24 hours on qualifying scopes. ${esc(page.lede)}</p>
         <a class="btn btn--primary" href="/contact/">Request a Proposal</a>
       </div>
@@ -11223,6 +11242,13 @@ function disciplineHubPage(hub: DisciplineHub): string {
       </div></section>`
     : "";
 
+  const civilTampaGuide = hub.slug === "civil-engineering"
+    ? `<section class="section section--white"><div class="container container--narrow">
+        <h2>Where Stormwater Writes the <em>Review Agenda</em></h2>
+        <p>On the Gulf side of Florida, a civil package is judged first on water: grading, drainage, and stormwater that satisfy both the city counter and the water management district. The <a href="/locations/florida/tampa/civil-engineering/">Civil Engineering Tampa Fl</a> guide sets out that treatment for Tampa: site grading, stormwater pond and vault design, and utility layouts built from the client's surveys and records, sealed as one coordinated set and priced in writing before work starts.</p>
+      </div></section>`
+    : "";
+
   const electricalAnaheimGuide = hub.slug === "electrical-engineering"
     ? `<section class="section section--white"><div class="container container--narrow">
         <h2>Where the Schedules Have to <em>Match the Math</em></h2>
@@ -11309,7 +11335,7 @@ ${structuralSupport}
 ${structuralChurches}
 ${structuralFacade}   
 ${structuralBroadcast}
-${structuralIndustrial}${structuralMetroGuides}${structuralAbileneMetroGuide}${structuralMidlandMetroGuide}${structuralCorvallisMetroGuide}${structuralBoiseMetroGuide}${structuralWichitaMetroGuide}${structuralTulsaMetroGuide}${structuralGrandRapidsMetroGuide}${structuralElPasoMetroGuide}${structuralOrlandoMetroGuide}${civilBirminghamGuide}${civilAnaheimGuide}${civilAvondaleGuide}${civilBentonvilleGuide}${electricalAnaheimGuide}${structuralArvadaLocationsGuide}${structuralBridgeportLocationsGuide}${structuralDoverLocationsGuide}${electricalArvadaLocationsGuide}${electricalAvondaleLocationsGuide}${electricalFayettevilleLocationsGuide}
+${structuralIndustrial}${structuralMetroGuides}${structuralAbileneMetroGuide}${structuralMidlandMetroGuide}${structuralCorvallisMetroGuide}${structuralBoiseMetroGuide}${structuralWichitaMetroGuide}${structuralTulsaMetroGuide}${structuralGrandRapidsMetroGuide}${structuralElPasoMetroGuide}${structuralOrlandoMetroGuide}${civilBirminghamGuide}${civilAnaheimGuide}${civilAvondaleGuide}${civilBentonvilleGuide}${civilTampaGuide}${electricalAnaheimGuide}${structuralArvadaLocationsGuide}${structuralBridgeportLocationsGuide}${structuralDoverLocationsGuide}${electricalArvadaLocationsGuide}${electricalAvondaleLocationsGuide}${electricalFayettevilleLocationsGuide}
 ${R31_DISCIPLINE_SECTIONS[hub.slug] ?? ""}
 ${residualsFaqSection(hub.faqs)}
 
@@ -12214,7 +12240,7 @@ ${expansion.stateSlug === "nebraska" && metro.slug === "omaha" && service.servic
 ${expansion.stateSlug === "new-mexico" && metro.slug === "albuquerque" && service.serviceSlug === "mep-engineering" ? albuquerqueMepfSupportSection() : ""}
 ${expansion.stateSlug === "nebraska" && metro.slug === "lincoln" && service.serviceSlug === "mep-engineering" ? lincolnMepfSupportSection() : ""}
 ${expansion.stateSlug === "illinois" && metro.slug === "chicago" && service.serviceSlug === "civil-engineering" ? chicagoCivilPermitSupportSection() : ""}
-${expansion.stateSlug === "illinois" && metro.slug === "peoria" && service.serviceSlug === "civil-engineering" ? peoriaCivilPermitSupportSection() : ""}${expansion.stateSlug === "arkansas" && metro.slug === "bentonville" && service.serviceSlug === "civil-engineering" ? bentonvilleCivilBirminghamSection() : ""}${expansion.stateSlug === "alabama" && metro.slug === "birmingham" && service.serviceSlug === "civil-engineering" ? birminghamCivilAnaheimSection() : ""}${expansion.stateSlug === "alabama" && metro.slug === "birmingham" && service.serviceSlug === "civil-engineering" ? birminghamCivilBentonvilleSection() : ""}${expansion.stateSlug === "connecticut" && metro.slug === "bridgeport" && service.serviceSlug === "structural-engineering" ? bridgeportStructuralArvadaSection() : ""}${expansion.stateSlug === "delaware" && metro.slug === "dover" && service.serviceSlug === "structural-engineering" ? doverStructuralArvadaSection() : ""}${expansion.stateSlug === "delaware" && metro.slug === "dover" && service.serviceSlug === "structural-engineering" ? doverStructuralBridgeportSection() : ""}${expansion.stateSlug === "connecticut" && metro.slug === "bridgeport" && service.serviceSlug === "structural-engineering" ? bridgeportStructuralDoverSection() : ""}${expansion.stateSlug === "arkansas" && metro.slug === "bentonville" && service.serviceSlug === "civil-engineering" ? bentonvilleCivilAvondaleSection() : ""}${expansion.stateSlug === "georgia" && metro.slug === "savannah" && service.serviceSlug === "mep-engineering" ? savannahMepJacksonvilleSection() : ""}${expansion.stateSlug === "idaho" && metro.slug === "boise" && service.serviceSlug === "mep-engineering" ? boiseMepJacksonvilleSection() : ""}
+${expansion.stateSlug === "illinois" && metro.slug === "peoria" && service.serviceSlug === "civil-engineering" ? peoriaCivilPermitSupportSection() : ""}${expansion.stateSlug === "arkansas" && metro.slug === "bentonville" && service.serviceSlug === "civil-engineering" ? bentonvilleCivilBirminghamSection() : ""}${expansion.stateSlug === "alabama" && metro.slug === "birmingham" && service.serviceSlug === "civil-engineering" ? birminghamCivilAnaheimSection() : ""}${expansion.stateSlug === "alabama" && metro.slug === "birmingham" && service.serviceSlug === "civil-engineering" ? birminghamCivilBentonvilleSection() : ""}${expansion.stateSlug === "connecticut" && metro.slug === "bridgeport" && service.serviceSlug === "structural-engineering" ? bridgeportStructuralArvadaSection() : ""}${expansion.stateSlug === "delaware" && metro.slug === "dover" && service.serviceSlug === "structural-engineering" ? doverStructuralArvadaSection() : ""}${expansion.stateSlug === "delaware" && metro.slug === "dover" && service.serviceSlug === "structural-engineering" ? doverStructuralBridgeportSection() : ""}${expansion.stateSlug === "connecticut" && metro.slug === "bridgeport" && service.serviceSlug === "structural-engineering" ? bridgeportStructuralDoverSection() : ""}${expansion.stateSlug === "arkansas" && metro.slug === "bentonville" && service.serviceSlug === "civil-engineering" ? bentonvilleCivilAvondaleSection() : ""}${expansion.stateSlug === "georgia" && metro.slug === "savannah" && service.serviceSlug === "mep-engineering" ? savannahMepJacksonvilleSection() : ""}${expansion.stateSlug === "idaho" && metro.slug === "boise" && service.serviceSlug === "mep-engineering" ? boiseMepJacksonvilleSection() : ""}${expansion.stateSlug === "hawaii" && metro.slug === "honolulu" && service.serviceSlug === "civil-engineering" ? honoluluCivilTampaSection() : ""}
 ${expansion.stateSlug === "north-dakota" && metro.slug === "grand-forks" && service.serviceSlug === "mep-engineering" ? grandForksMepCarrierSection() : ""}
 ${expansion.stateSlug === "north-dakota" && metro.slug === "grand-forks" && service.serviceSlug === "mep-engineering" ? grandForksPhraseTopUpSection() : ""}
 ${expansion.stateSlug === "north-dakota" && metro.slug === "bismarck" && service.serviceSlug === "mep-engineering" ? bismarckCityStateLinkSection() : ""}
