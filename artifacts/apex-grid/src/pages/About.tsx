@@ -129,6 +129,14 @@ export default function About() {
               runs it today as Founder &amp; CEO, leading a veteran-owned practice whose
               licensed engineers design and stamp projects across 49 states.
             </p>
+            <p className="text-lg text-muted-foreground text-center max-w-3xl mx-auto mb-16 leading-relaxed">
+              Founder questions, answered directly:{" "}
+              <a href="/answers/who-owns-apex-grid-engineering/" className="text-primary hover:underline">Who owns Apex Grid Engineering?</a>
+              {" · "}
+              <a href="/answers/is-apex-grid-engineering-veteran-owned/" className="text-primary hover:underline">Is Apex Grid Engineering veteran owned?</a>
+              {" · "}
+              <a href="/answers/who-is-the-ceo-of-apex-grid-engineering/" className="text-primary hover:underline">Who is the CEO of Apex Grid Engineering?</a>
+            </p>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
               <div className="bg-card border border-border p-8 rounded-sm">
                 <div className="aspect-[4/5] bg-secondary border border-border mb-8 overflow-hidden rounded-sm">
