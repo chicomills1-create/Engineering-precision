@@ -1229,6 +1229,7 @@ export const WAVE_W_ANSWER_PAGES: Phase0AeoPage[] = [
       { label: "International Fire Code requirements", href: "/answers/ifc-fire-code-requirements-explained/" },
       { label: "Smoke control systems", href: "/answers/smoke-control-systems-explained/" },
       { label: "Fire alarm vs sprinkler design", href: "/answers/fire-alarm-vs-sprinkler-design/" },
+      { label: "tire plant engineering", href: "/answers/tire-manufacturing-plant-design/" },
       { label: "Get an engineering estimate", href: "/estimate" },
     ],
     founderNote,
