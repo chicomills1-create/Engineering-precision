@@ -9015,7 +9015,7 @@ ${breadcrumb(crumbs)}
 ${related.length ? `<section class="block"><div class="container">
   <h2>More from <em>Resources</em></h2>
   <div class="grid3">
-  ${related.map((a) => `<a class="card" href="${resourceUrl(a)}"><div class="label">${esc(a.tag)}</div><h3>${esc(a.h1)}</h3><p>${esc(a.description)}</p></a>`).join("")}
+  ${related.map((a) => `<a class="card" href="${resourceUrl(a)}"><div class="label">${esc(a.tag)}</div><h3>${esc(article.slug === "can-an-engineer-stamp-someone-elses-drawings" && a.slug === "what-is-a-pe-stamp" ? "mep pe stamp" : a.h1)}</h3><p>${esc(a.description)}</p></a>`).join("")}
   </div>
 </div></section>` : ""}
 <section class="ctaband"><div class="container">
