@@ -69,6 +69,7 @@ export const PHASE0_AEO_PAGES: Phase0AeoPage[] = [
     { question: `Does this guarantee permit approval?`, answer: "No. Engineering documents support a defined project scope, while the authority having jurisdiction controls its interpretation, completeness decision, review queue, and approval." },
     { question: "What should I send for an initial review?", answer: "Send the project address, plain-language scope, current drawings, existing-condition records, relevant calculations or comments, schedule, and the authority or code information already available. The responsible engineer will identify gaps." },
   ],
+  ...(slug === "what-is-mep-engineering" ? { extraLinks: [{ label: "tire plant engineering", href: "/answers/tire-manufacturing-plant-design/" }] } : {}),
 })) satisfies Phase0AeoPage[];
 
 /**
