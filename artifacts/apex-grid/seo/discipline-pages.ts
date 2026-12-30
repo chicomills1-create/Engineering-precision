@@ -2382,4 +2382,37 @@ export const DISCIPLINE_HUBS: DisciplineHub[] = [
       { question: "How do I get a fee proposal?", answer: "Send us your drawings or describe your project — we respond with a fee proposal within one business day." },
     ],
   },
+
+  // ─── ENERGY CODE COMPLIANCE ─────────────────────────────────────────────
+
+  {
+    slug: "energy-code-compliance",
+    title: "Energy Code Compliance | Energy Code Compliance Services | Apex Grid Engineering",
+    description: `Energy code compliance documentation for commercial and multifamily projects \u2014 envelope insulation, fenestration limits, mechanical efficiency, and lighting power documented against the IECC, ASHRAE 90.1, or California Title 24 edition the jurisdiction enforces. ${LICENSING_COVERAGE_STATEMENT} ${PROJECT_JURISDICTION_NOTE}`,
+    h1: "Energy Code Compliance",
+    kicker: "Energy Code Compliance",
+    lede: "Apex Grid Engineering provides energy code compliance documentation across commercial and multifamily project types \u2014 envelope, fenestration, mechanical, and lighting compliance calculated from your plans and specifications, checked against the energy code edition your jurisdiction enforces, and sealed by the licensed PEs who prepared it.",
+    intro: "Energy code compliance is where a permit set either clears review or stalls: envelope insulation, fenestration limits, mechanical efficiency, and lighting power all have to be documented the way the adopted code requires. Apex Grid prepares the compliance calculations, worksheets, and drawing notes for commercial and multifamily projects from the plans and specifications you provide, checked against the energy code edition your jurisdiction enforces. Our licensed PEs practice in 49 states, so the same team that designs the building can seal the energy package beside it — one coordinated submittal, quoted in writing, turned around in days rather than months.",
+    capabilities: [
+      "Building envelope insulation compliance \u2014 walls, roofs, floors, and slab edges",
+      "Fenestration compliance \u2014 U-factor, SHGC, and visible transmittance documentation",
+      "Mechanical system efficiency \u2014 HVAC equipment efficiency and controls compliance",
+      "Lighting power density calculations and lighting controls documentation",
+      "IECC prescriptive-path compliance worksheets and COMcheck documentation",
+      "IECC performance-path and total building performance support",
+      "ASHRAE 90.1 compliance documentation for commercial buildings",
+      "California Title 24 Part 6 compliance documentation and forms",
+      "Energy compliance drawing notes and schedules for permit sets",
+      "Compliance review of the plans and specifications you provide",
+      "Multifamily and mixed-use energy code compliance packages",
+      "Plan check comment response for energy review corrections",
+    ],
+    subpages: [],
+    faqs: [
+      { question: "What energy code compliance services does Apex Grid provide?", answer: "Our energy code compliance work includes envelope insulation and fenestration compliance, mechanical system efficiency documentation, lighting power density calculations, and the compliance worksheets and drawing notes a permit set carries \u2014 prepared from the plans and specifications you provide and checked against the adopted energy code edition for the project jurisdiction." },
+      { question: "Which energy codes does Apex Grid document against?", answer: "We document against the edition your jurisdiction enforces \u2014 the IECC, ASHRAE 90.1, or California Title 24 Part 6 \u2014 including local amendments confirmed at project kickoff." },
+      { question: "Can energy code compliance be provided on its own?", answer: "Yes \u2014 we provide energy code compliance as a standalone service or as part of a coordinated multi-discipline package. Apex Grid Engineering is licensed in 49 states \u2014 every U.S. state except Alaska. Engineering stamping and licensure are confirmed for each project jurisdiction." },
+      { question: "How do I get a fee proposal?", answer: "Send us your drawings or describe your project \u2014 we respond with a fee proposal within one business day." },
+    ],
+  },
 ];

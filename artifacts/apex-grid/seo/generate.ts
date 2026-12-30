@@ -998,6 +998,7 @@ This file is a concise map of canonical public information. It does not imply lo
 - Mechanical (HVAC) engineering: ${SITE}/mechanical-engineering/
 - Electrical engineering: ${SITE}/electrical-engineering/
 - Plumbing engineering: ${SITE}/plumbing-engineering/
+- Energy code compliance: ${SITE}/energy-code-compliance/
 
 ${llmsLocationsSection(states, cities)}
 ## High-value sections
@@ -11341,6 +11342,58 @@ function htmlSitemapPage(): string {
 
 // ─── Discipline Hub + Subpage Renderers ───────────────────────────────────
 
+const ENERGY_CODE_STATE_ENTRIES: Array<[string, string]> = [
+  ["alabama", "Alabama"],
+  ["arizona", "Arizona"],
+  ["arkansas", "Arkansas"],
+  ["california", "California"],
+  ["colorado", "Colorado"],
+  ["connecticut", "Connecticut"],
+  ["delaware", "Delaware"],
+  ["florida", "Florida"],
+  ["georgia", "Georgia"],
+  ["hawaii", "Hawaii"],
+  ["idaho", "Idaho"],
+  ["illinois", "Illinois"],
+  ["indiana", "Indiana"],
+  ["iowa", "Iowa"],
+  ["kansas", "Kansas"],
+  ["kentucky", "Kentucky"],
+  ["louisiana", "Louisiana"],
+  ["maine", "Maine"],
+  ["maryland", "Maryland"],
+  ["massachusetts", "Massachusetts"],
+  ["michigan", "Michigan"],
+  ["minnesota", "Minnesota"],
+  ["mississippi", "Mississippi"],
+  ["missouri", "Missouri"],
+  ["montana", "Montana"],
+  ["nebraska", "Nebraska"],
+  ["nevada", "Nevada"],
+  ["new-hampshire", "New Hampshire"],
+  ["new-jersey", "New Jersey"],
+  ["new-mexico", "New Mexico"],
+  ["new-york", "New York"],
+  ["north-carolina", "North Carolina"],
+  ["north-dakota", "North Dakota"],
+  ["ohio", "Ohio"],
+  ["oklahoma", "Oklahoma"],
+  ["oregon", "Oregon"],
+  ["pennsylvania", "Pennsylvania"],
+  ["rhode-island", "Rhode Island"],
+  ["south-carolina", "South Carolina"],
+  ["south-dakota", "South Dakota"],
+  ["tennessee", "Tennessee"],
+  ["texas", "Texas"],
+  ["utah", "Utah"],
+  ["vermont", "Vermont"],
+  ["virginia", "Virginia"],
+  ["washington", "Washington"],
+  ["west-virginia", "West Virginia"],
+  ["wisconsin", "Wisconsin"],
+  ["wyoming", "Wyoming"],
+];
+
 function disciplineHubPage(hub: DisciplineHub): string {
   const url = `/${hub.slug}/`;
   const crumbs = [{ name: "Home", href: "/" }, { name: hub.h1 }];
@@ -11586,6 +11639,28 @@ function disciplineHubPage(hub: DisciplineHub): string {
       </div></section>`
     : "";
 
+  const energyFeaturedCards = hub.slug === "energy-code-compliance"
+    ? [
+        `<a class="card" href="/locations/arkansas/fayetteville/energy-code-compliance/"><div class="label">Energy Code Compliance \u00b7 Arkansas</div><h3>Energy Code Compliance Fayetteville AR</h3><p>Compliance documentation for Fayetteville permit sets \u2014 calculations, worksheets, and drawing notes sealed in-house.</p></a>`,
+        `<a class="card" href="/locations/california/anaheim/energy-code-compliance/"><div class="label">Energy Code Compliance \u00b7 California</div><h3>Energy Code Compliance Anaheim CA</h3><p>Compliance documentation for Anaheim permit sets \u2014 envelope, fenestration, mechanical, and lighting, sealed in-house.</p></a>`,
+        `<a class="card" href="/locations/colorado/arvada/energy-code-compliance/"><div class="label">Energy Code Compliance \u00b7 Colorado</div><h3>Energy Code Compliance Arvada CO</h3><p>Compliance documentation for Arvada permit sets \u2014 checked against the adopted Colorado energy code edition and sealed in-house.</p></a>`,
+        `<a class="card" href="/locations/connecticut/bridgeport/energy-code-compliance/"><div class="label">Energy Code Compliance \u00b7 Connecticut</div><h3>Energy Code Compliance Bridgeport CT</h3><p>Compliance documentation for Bridgeport permit sets \u2014 envelope and systems documented for Connecticut energy review.</p></a>`,
+      ].join("\n          ")
+    : "";
+  const energyStateSection = hub.slug === "energy-code-compliance"
+    ? `<section class="section section--white"><div class="container container--narrow">
+        <h2>Energy Code Compliance, <em>State by State</em></h2>
+        <p>Energy review is local: each state adopts its own energy code edition, and many jurisdictions amend it further. Our state energy pages set out the compliance picture for each state we serve \u2014 the adopted code basis, the documentation the permit set has to carry, and the review path projects follow there.</p>
+        <p>${ENERGY_CODE_STATE_ENTRIES.map(([stateSlug, stateName]) => `<a href="/locations/${stateSlug}/energy-code-compliance/">Energy Code Compliance in ${stateName}</a>`).join(" \u00b7 ")}</p>
+      </div></section>`
+    : "";
+  const energyRelatedSection = hub.slug === "energy-code-compliance"
+    ? `<section class="section section--light"><div class="container container--narrow">
+        <h2>Related <em>Families</em></h2>
+        <p>Energy documentation lands inside a coordinated permit set: the envelope the energy package documents is framed by the same bench that carries our <a href="/structural-engineering/">structural engineering</a> work \u2014 one team produces the frame, the systems documentation, and the energy package as a single submittal.</p>
+      </div></section>`
+    : "";
+
   const body = `
     <div class="hero hero--page">
       <div class="hero-inner">
@@ -11614,7 +11689,7 @@ ${structuralDesignFirm}
       <div class="container">
         <h2>${esc(hub.h1)} Services</h2>
         <div class="card-grid card-grid--3">
-          ${subpageCards}
+          ${subpageCards}${energyFeaturedCards}
         </div>
       </div>
     </section>
@@ -11623,7 +11698,7 @@ ${structuralSupport}
 ${structuralChurches}
 ${structuralFacade}   
 ${structuralBroadcast}
-${structuralIndustrial}${structuralMetroGuides}${structuralAbileneMetroGuide}${structuralMidlandMetroGuide}${structuralCorvallisMetroGuide}${structuralBoiseMetroGuide}${structuralWichitaMetroGuide}${structuralTulsaMetroGuide}${structuralGrandRapidsMetroGuide}${structuralElPasoMetroGuide}${structuralOrlandoMetroGuide}${structuralAugustaMetroGuide}${structuralMeridianMetroGuide}${civilBirminghamGuide}${civilAnaheimGuide}${civilAvondaleGuide}${civilBentonvilleGuide}${civilTampaGuide}${civilHonoluluGuide}${electricalAnaheimGuide}${electricalMiamiGuide}${electricalChicagoGuide}${structuralArvadaLocationsGuide}${structuralBridgeportLocationsGuide}${structuralDoverLocationsGuide}${electricalArvadaLocationsGuide}${electricalAvondaleLocationsGuide}${electricalFayettevilleLocationsGuide}
+${structuralIndustrial}${structuralMetroGuides}${structuralAbileneMetroGuide}${structuralMidlandMetroGuide}${structuralCorvallisMetroGuide}${structuralBoiseMetroGuide}${structuralWichitaMetroGuide}${structuralTulsaMetroGuide}${structuralGrandRapidsMetroGuide}${structuralElPasoMetroGuide}${structuralOrlandoMetroGuide}${structuralAugustaMetroGuide}${structuralMeridianMetroGuide}${civilBirminghamGuide}${civilAnaheimGuide}${civilAvondaleGuide}${civilBentonvilleGuide}${civilTampaGuide}${civilHonoluluGuide}${electricalAnaheimGuide}${electricalMiamiGuide}${electricalChicagoGuide}${structuralArvadaLocationsGuide}${structuralBridgeportLocationsGuide}${structuralDoverLocationsGuide}${electricalArvadaLocationsGuide}${electricalAvondaleLocationsGuide}${electricalFayettevilleLocationsGuide}${energyStateSection}${energyRelatedSection}
 ${R31_DISCIPLINE_SECTIONS[hub.slug] ?? ""}
 ${residualsFaqSection(hub.faqs)}
 
