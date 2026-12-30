@@ -509,6 +509,7 @@ export const WAVE_BP_ANSWER_PAGES: Phase0AeoPage[] = [
       { label: "Car wash MEP plumbing design", href: "/answers/car-wash-mep-plumbing-design/" },
       { label: "Car wash water systems", href: "/answers/car-wash-water-systems/" },
       { label: "Stormwater detention design", href: "/answers/stormwater-detention-design/" },
+      { label: "mep engineer for car wash", href: "/answers/car-wash-equipment-room-mep/" },
       { label: "Get an engineering estimate", href: "/estimate" },
     ],
     founderNote,
