@@ -415,6 +415,8 @@ const CITY_VERTICAL_CARD_ANCHOR_OVERRIDES: Record<string, string> = {
   "architecture/texas/rowlett": "Architect Rowlett",
 };
 const CITY_VERTICAL_NEARBY_ANCHOR_OVERRIDES: Record<string, string> = {
+  "architecture/florida/gulfport/madeira-beach": "architect Madeira Beach",
+  "architecture/florida/st-pete-beach/madeira-beach": "architect Madeira Beach",
   "architecture/arizona/buckeye/avondale": "Architect Avondale",
   "architecture/arizona/el-mirage/avondale": "Architect Avondale",
   "architecture/arizona/litchfield-park/avondale": "Architect Avondale",
