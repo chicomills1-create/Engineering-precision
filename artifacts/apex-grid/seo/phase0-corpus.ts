@@ -515,6 +515,7 @@ export const PHASE0_BATCH2_AEO_PAGES: Phase0AeoPage[] = [
       { label: "ADU permit process guide", href: "/answers/adu-permit-process-guide/" },
       { label: "Deck structural design", href: "/answers/deck-structural-design/" },
       { label: "How much does MEP engineering cost?", href: "/answers/how-much-does-mep-engineering-cost/" },
+      { label: "self storage facility engineering", href: "/answers/self-storage-facility-engineering/" },
       { label: "Browse the Apex Engineering Library", href: "/answers/" },
     ],
     faqs: [
