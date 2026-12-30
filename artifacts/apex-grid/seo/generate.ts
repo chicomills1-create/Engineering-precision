@@ -11639,13 +11639,14 @@ function disciplineHubPage(hub: DisciplineHub): string {
       </div></section>`
     : "";
 
-  const energyFeaturedCards = hub.slug === "energy-code-compliance"
-    ? [
-        `<a class="card" href="/locations/arkansas/fayetteville/energy-code-compliance/"><div class="label">Energy Code Compliance \u00b7 Arkansas</div><h3>Energy Code Compliance Fayetteville AR</h3><p>Compliance documentation for Fayetteville permit sets \u2014 calculations, worksheets, and drawing notes sealed in-house.</p></a>`,
-        `<a class="card" href="/locations/california/anaheim/energy-code-compliance/"><div class="label">Energy Code Compliance \u00b7 California</div><h3>Energy Code Compliance Anaheim CA</h3><p>Compliance documentation for Anaheim permit sets \u2014 envelope, fenestration, mechanical, and lighting, sealed in-house.</p></a>`,
-        `<a class="card" href="/locations/colorado/arvada/energy-code-compliance/"><div class="label">Energy Code Compliance \u00b7 Colorado</div><h3>Energy Code Compliance Arvada CO</h3><p>Compliance documentation for Arvada permit sets \u2014 checked against the adopted Colorado energy code edition and sealed in-house.</p></a>`,
-        `<a class="card" href="/locations/connecticut/bridgeport/energy-code-compliance/"><div class="label">Energy Code Compliance \u00b7 Connecticut</div><h3>Energy Code Compliance Bridgeport CT</h3><p>Compliance documentation for Bridgeport permit sets \u2014 envelope and systems documented for Connecticut energy review.</p></a>`,
-      ].join("\n          ")
+  const energyFeaturedSection = hub.slug === "energy-code-compliance"
+    ? `<section class="section section--white"><div class="container container--narrow">
+        <h2>Energy Work, <em>City by City</em></h2>
+        <p>Arkansas energy review runs on the adopted IECC edition with state amendments. Our <a href="/locations/arkansas/fayetteville/energy-code-compliance/">Energy Code Compliance Fayetteville AR</a> page sets out that treatment for Fayetteville: the compliance calculations, worksheets, and drawing notes produced from the project records and sealed as one package.</p>
+        <p>California projects answer to Title 24 Part 6 before any other energy document. The <a href="/locations/california/anaheim/energy-code-compliance/">Energy Code Compliance Anaheim CA</a> page sets out that treatment for Anaheim: envelope, fenestration, mechanical, and lighting documentation prepared for the California energy review.</p>
+        <p>Colorado jurisdictions adopt their own IECC editions on their own cycles. The <a href="/locations/colorado/arvada/energy-code-compliance/">Energy Code Compliance Arvada CO</a> page sets out that treatment for Arvada: compliance documentation checked against the edition the project will actually be reviewed under.</p>
+        <p>Connecticut energy review reads the whole set \u2014 envelope, systems, and lighting \u2014 as one compliance picture. The <a href="/locations/connecticut/bridgeport/energy-code-compliance/">Energy Code Compliance Bridgeport CT</a> page sets out that treatment for Bridgeport: documentation developed from the supplied plans and sealed in-house.</p>
+      </div></section>`
     : "";
   const energyStateSection = hub.slug === "energy-code-compliance"
     ? `<section class="section section--white"><div class="container container--narrow">
@@ -11689,7 +11690,7 @@ ${structuralDesignFirm}
       <div class="container">
         <h2>${esc(hub.h1)} Services</h2>
         <div class="card-grid card-grid--3">
-          ${subpageCards}${energyFeaturedCards}
+          ${subpageCards}
         </div>
       </div>
     </section>
@@ -11698,7 +11699,7 @@ ${structuralSupport}
 ${structuralChurches}
 ${structuralFacade}   
 ${structuralBroadcast}
-${structuralIndustrial}${structuralMetroGuides}${structuralAbileneMetroGuide}${structuralMidlandMetroGuide}${structuralCorvallisMetroGuide}${structuralBoiseMetroGuide}${structuralWichitaMetroGuide}${structuralTulsaMetroGuide}${structuralGrandRapidsMetroGuide}${structuralElPasoMetroGuide}${structuralOrlandoMetroGuide}${structuralAugustaMetroGuide}${structuralMeridianMetroGuide}${civilBirminghamGuide}${civilAnaheimGuide}${civilAvondaleGuide}${civilBentonvilleGuide}${civilTampaGuide}${civilHonoluluGuide}${electricalAnaheimGuide}${electricalMiamiGuide}${electricalChicagoGuide}${structuralArvadaLocationsGuide}${structuralBridgeportLocationsGuide}${structuralDoverLocationsGuide}${electricalArvadaLocationsGuide}${electricalAvondaleLocationsGuide}${electricalFayettevilleLocationsGuide}${energyStateSection}${energyRelatedSection}
+${structuralIndustrial}${structuralMetroGuides}${structuralAbileneMetroGuide}${structuralMidlandMetroGuide}${structuralCorvallisMetroGuide}${structuralBoiseMetroGuide}${structuralWichitaMetroGuide}${structuralTulsaMetroGuide}${structuralGrandRapidsMetroGuide}${structuralElPasoMetroGuide}${structuralOrlandoMetroGuide}${structuralAugustaMetroGuide}${structuralMeridianMetroGuide}${civilBirminghamGuide}${civilAnaheimGuide}${civilAvondaleGuide}${civilBentonvilleGuide}${civilTampaGuide}${civilHonoluluGuide}${electricalAnaheimGuide}${electricalMiamiGuide}${electricalChicagoGuide}${structuralArvadaLocationsGuide}${structuralBridgeportLocationsGuide}${structuralDoverLocationsGuide}${electricalArvadaLocationsGuide}${electricalAvondaleLocationsGuide}${electricalFayettevilleLocationsGuide}${energyFeaturedSection}${energyStateSection}${energyRelatedSection}
 ${R31_DISCIPLINE_SECTIONS[hub.slug] ?? ""}
 ${residualsFaqSection(hub.faqs)}
 
