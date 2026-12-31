@@ -476,12 +476,13 @@ const BASE_RESOURCE_ARTICLES: ResourceArticle[] = [
 
   {
     slug: "what-is-mep-engineering",
-    title: "What Is MEP Engineering? | Apex Grid Engineering",
+    title: "What Is MEP Engineering? | Apex Grid",
     description: "MEP stands for Mechanical, Electrical, and Plumbing — the three building systems engineering disciplines that make a building function. Here's what each discipline covers.",
     h1: "What Is MEP Engineering?",
     tag: "MEP Engineering",
     minutes: 5,
     html: `
+<p>What is MEP engineering is answered by the three systems the initials name — mechanical, electrical, and plumbing — designed together rather than traded between separate consultants: heating, cooling, and ventilation; power distribution and lighting; water, waste, and venting, each sized against the others so a building's systems fit the same shafts, ceilings, and service entrances. At Apex Grid, MEP engineers design those systems as one package from the records a project team provides, and the responsible licensed engineer seals the result. The firm is veteran-owned, licensed in 49 states, quotes in writing before design begins, and delivers in days, not months — one coordinated answer instead of three partial ones.</p>
 <h2>The Building Systems That Make a Building Work</h2>
 <p>MEP engineering covers the three building systems disciplines — Mechanical, Electrical, and Plumbing — that make buildings habitable, functional, and code-compliant. While structural engineers keep the building standing and civil engineers handle the site, MEP engineers design everything that flows through the building: air, electricity, water, and gas.</p>
 
