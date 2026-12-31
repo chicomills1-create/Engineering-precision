@@ -1656,7 +1656,7 @@ function phase0AeoPage(page: Phase0AeoPage | Phase7AeoSeed): string {
       .map((candidate) => ({ label: candidate.h1, href: `/answers/${candidate.slug}/` }))
     : PHASE0_AEO_PAGES
       .filter((candidate) => candidate.slug !== page.slug).slice(0, 3)
-      .map((candidate) => ({ label: page.slug === "how-much-does-structural-engineering-cost" && candidate.slug === "do-i-need-a-structural-engineer" ? "Do I Need a Structural Engineer?" : candidate.h1, href: `/answers/${candidate.slug}/` }));
+      .map((candidate) => ({ label: candidate.h1, href: `/answers/${candidate.slug}/` }));
   const serviceHref = "cluster" in page ? page.serviceHref : (page.serviceHref ?? "/services/");
   // /estimate retired 2026-10-26 (Jeremy: estimates are given personally) —
   // corpus extraLinks that still point at it render as the contact intake.
