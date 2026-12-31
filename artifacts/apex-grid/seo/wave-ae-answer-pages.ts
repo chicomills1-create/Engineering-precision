@@ -905,6 +905,7 @@ export const WAVE_AE_ANSWER_PAGES: Phase0AeoPage[] = [
       { label: "Historic preservation engineering", href: "/answers/historic-preservation-engineering/" },
       { label: "Adaptive reuse structural engineering", href: "/answers/adaptive-reuse-structural-engineering/" },
       { label: "As-built drawings explained", href: "/answers/as-built-drawings-explained/" },
+      { label: "Chapel engineer", href: "/answers/chapel-design/" },
       { label: "Get an engineering estimate", href: "/estimate" },
     ],
     founderNote,
