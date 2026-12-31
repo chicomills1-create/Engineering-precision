@@ -422,6 +422,7 @@ const CITY_VERTICAL_NEARBY_ANCHOR_OVERRIDES: Record<string, string> = {
   "architecture/arizona/paradise-valley/mesa": "architect Mesa AZ",
   "architecture/arizona/gilbert/mesa": "architect Mesa AZ",
   "architecture/arizona/chandler/mesa": "architect Mesa AZ",
+  "architecture/arizona/apache-junction/mesa": "architect Mesa AZ",
   "architecture/arizona/buckeye/avondale": "Architect Avondale",
   "architecture/arizona/el-mirage/avondale": "Architect Avondale",
   "architecture/arizona/litchfield-park/avondale": "Architect Avondale",
