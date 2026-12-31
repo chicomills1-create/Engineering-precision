@@ -417,6 +417,12 @@ const CITY_VERTICAL_CARD_ANCHOR_OVERRIDES: Record<string, string> = {
 const CITY_VERTICAL_NEARBY_ANCHOR_OVERRIDES: Record<string, string> = {
   "architecture/florida/gulfport/madeira-beach": "architect Madeira Beach",
   "architecture/florida/st-pete-beach/madeira-beach": "architect Madeira Beach",
+  "architecture/florida/altamonte-springs/winter-park": "architect winter park fl",
+  "architecture/florida/belle-isle/winter-park": "architect winter park fl",
+  "architecture/florida/casselberry/winter-park": "architect winter park fl",
+  "architecture/florida/eatonville/winter-park": "architect winter park fl",
+  "architecture/florida/edgewood/winter-park": "architect winter park fl",
+  "architecture/florida/lake-mary/winter-park": "architect winter park fl",
   "architecture/arizona/tempe/mesa": "architect Mesa AZ",
   "architecture/arizona/scottsdale/mesa": "architect Mesa AZ",
   "architecture/arizona/paradise-valley/mesa": "architect Mesa AZ",
