@@ -353,10 +353,10 @@ export const PHASE0_BATCH1_AEO_PAGES: Phase0AeoPage[] = [
   },
   {
     slug: "architect-stamp-vs-pe-stamp",
-    title: "Architect Stamp vs. PE Stamp | Apex Grid Engineering",
+    title: "Architect Stamp vs PE Stamp | Apex Grid",
     description: "Do you need an architect stamp or PE stamp? Learn how discipline, scope, authorization, and project rules determine responsibility for each document accurately.",
     h1: "Do I need an architect stamp or a PE stamp?",
-    answer: "An architect stamp and a PE stamp identify different professional responsibilities, not interchangeable approval labels. An architect generally takes responsibility for eligible architectural work within the architect's authorization, while a PE takes responsibility for eligible engineering work within the engineer's discipline, competence, and authority; the project documents and applicable rules determine the required roles.",
+    answer: "Architect stamp vs PE stamp confusion usually starts at the permit counter, where both seals can appear on one set for different reasons: the architect's seal certifies the architectural design, while the professional engineer's stamp certifies the engineering — structure, MEP systems, and the calculations beneath them — and most commercial jurisdictions require each discipline sealed by its own licensee. Apex Grid supplies the engineering side of that pair: design and stamping by the responsible licensed engineer, from the records the project team provides, in the project's own state. Veteran-owned, licensed in 49 states, quoted in writing before design, and delivered in days, not months, the firm keeps the two seals complementary rather than interchangeable. An architect stamp and a PE stamp identify different professional responsibilities, not interchangeable approval labels. An architect generally takes responsibility for eligible architectural work within the architect's authorization, while a PE takes responsibility for eligible engineering work within the engineer's discipline, competence, and authority; the project documents and applicable rules determine the required roles.",
     topic: "Architect Stamp Versus PE Stamp",
     serviceHref: "/services/architecture",
     founderNote: "I'm Jeremy Mills, CEO & Founder of Apex Grid Engineering and a U.S. Air Force veteran. Apex Grid is veteran-owned; I'm not a PE, and this perspective does not replace the responsible engineer's judgment.",
