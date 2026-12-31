@@ -260,7 +260,7 @@ export const INDUSTRY_DISCIPLINE_PAGES: IndustryDisciplinePage[] = [
     segments: ["multifamily", "mep-engineering"],
     industrySlug: "multifamily",
     disciplineLabel: "MEP Engineering",
-    title: "Multifamily MEP Engineering | Apartments & Residential Buildings | Apex Grid",
+    title: "Multifamily Mep Engineer | Apartment Mep Engineering Services | Apex Grid",
     description: "MEP engineering for multifamily buildings — centralized vs. distributed HVAC systems, electrical service design, domestic water, plumbing, and amenity space engineering.",
     h1: "MEP Engineering for Multifamily Developments",
     kicker: "Multifamily · MEP Engineering",
