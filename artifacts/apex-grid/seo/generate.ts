@@ -9992,6 +9992,10 @@ function industryDisciplinePage(page: IndustryDisciplinePage): string {
   // pages only. The carrier card itself is not appended on civil: the
   // packet specifies the exact anchor, which the card cannot render
   // (its heading is the carrier's H1).
+  const chapelEngineerLink =
+    page.segments.join("/") === "religious-worship/structural-engineering"
+      ? `<a href="/answers/chapel-design/">chapel engineer</a>`
+      : "";
   const multifamilyMepLink =
     page.segments.join("/") === "multifamily/structural-engineering" ||
     page.segments.join("/") === "multifamily/civil-engineering"
@@ -10063,7 +10067,7 @@ ${siblings.length ? `<section class="block"><div class="container">
   <div class="grid2">
   ${siblingCards.map((s) => `<a class="card" href="${getIndustryDisciplineUrl(s)}"><div class="label">${esc(s.kicker)}</div><h3>${esc(s.h1)}</h3><p>${esc(s.lede.slice(0, 120))}…</p></a>`).join("")}
   </div>
-  <div class="linkrow" style="margin-top:20px"><a href="${industryRootUrl(page.industrySlug)}">Back to ${esc(toTitle(page.industrySlug))} Engineering</a>${industrialFacilitiesLink}${multifamilyMepLink}</div>
+  <div class="linkrow" style="margin-top:20px"><a href="${industryRootUrl(page.industrySlug)}">Back to ${esc(toTitle(page.industrySlug))} Engineering</a>${industrialFacilitiesLink}${multifamilyMepLink}${chapelEngineerLink}</div>
 </div></section>` : ""}
 
 ${glossaryTerms.length ? `<section class="block"><div class="container">
