@@ -8094,6 +8094,13 @@ function multifamilyCarrierSection(): string {
 </div></section>`;
 }
 
+function multifamilyMepHeroBlock(page: IndustryDisciplinePage): string {
+  const key = page.segments.join("/");
+  if (key !== "multifamily/mep-engineering") return "";
+  return `
+  <p class="lede">A multifamily mep engineer earns the engagement in the riser diagrams: domestic water, sanitary, vent, electrical distribution, and corridor ventilation must repeat cleanly across stacked units while still answering the ground-floor amenity and leasing loads that break the pattern. Apex Grid designs those systems as one coordinated package from the architectural records you provide, unit type by unit type, and seals it through the responsible licensed engineer. Veteran-owned, licensed in 49 states, quoted in writing before design, and turned in days instead of months — garden, wrap, and podium projects alike get documentation a reviewer can trace floor by floor without guessing.</p>`;
+}
+
 function multifamilyDefenseForIndustryPage(page: IndustryDisciplinePage): string {
   const key = page.segments.join("/");
   if (key === "multifamily/mep-engineering") return multifamilyCarrierSection();
@@ -10020,7 +10027,7 @@ function industryDisciplinePage(page: IndustryDisciplinePage): string {
 ${breadcrumb(crumbs)}
 <section class="hero"><div class="container">
   <p class="kicker">${esc(page.kicker)}</p>
-  <h1>${esc(page.h1)}</h1>${churchesStructuralHeroBlock(page)}${industrialFacilitiesHeroBlock(page)}
+  <h1>${esc(page.h1)}</h1>${churchesStructuralHeroBlock(page)}${industrialFacilitiesHeroBlock(page)}${multifamilyMepHeroBlock(page)}
   <p class="lede">Apex Grid Engineering provides ${esc(page.disciplineLabel)} for ${esc(toTitle(page.industrySlug))} projects — a veteran-owned firm with 20+ engineers and 10+ licensed PEs, rated 5.0 stars on Google, with same-day quotes on qualifying scopes. ${esc(page.lede)}</p>
 </div></section>
 
