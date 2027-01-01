@@ -261,6 +261,11 @@ export const ListLeadsResponseItem = zod.object({
   "landingPath": zod.string().nullish(),
   "referrer": zod.string().nullish(),
   "gclid": zod.string().nullish(),
+  "sourceLandingUrl": zod.string().nullish(),
+  "sourceReferrer": zod.string().nullish(),
+  "sourceUtm": zod.record(zod.string(), zod.string()).nullish(),
+  "submitPageUrl": zod.string().nullish(),
+  "sourceChannel": zod.string().nullish(),
   "referralPartnerId": zod.number().nullish(),
   "status": zod.enum(['new', 'contacted', 'closed', 'vendor']),
   "createdAt": zod.string()
@@ -286,6 +291,14 @@ export const createLeadBodyLandingPathMax = 500;
 export const createLeadBodyReferrerMax = 1000;
 
 export const createLeadBodyGclidMax = 500;
+
+export const createLeadBodySourceLandingUrlMax = 1000;
+
+export const createLeadBodySourceReferrerMax = 1000;
+
+export const createLeadBodySubmitPageUrlMax = 1000;
+
+export const createLeadBodySourceChannelMax = 40;
 
 export const createLeadBodyReferralPartnerCodeMin = 20;
 export const createLeadBodyReferralPartnerCodeMax = 64;
@@ -315,6 +328,11 @@ export const CreateLeadBody = zod.object({
   "landingPath": zod.string().max(createLeadBodyLandingPathMax).optional(),
   "referrer": zod.string().max(createLeadBodyReferrerMax).optional(),
   "gclid": zod.string().max(createLeadBodyGclidMax).optional(),
+  "sourceLandingUrl": zod.string().max(createLeadBodySourceLandingUrlMax).optional(),
+  "sourceReferrer": zod.string().max(createLeadBodySourceReferrerMax).optional(),
+  "sourceUtm": zod.record(zod.string(), zod.string()).optional(),
+  "submitPageUrl": zod.string().max(createLeadBodySubmitPageUrlMax).optional(),
+  "sourceChannel": zod.string().max(createLeadBodySourceChannelMax).optional(),
   "referralPartnerCode": zod.string().min(createLeadBodyReferralPartnerCodeMin).max(createLeadBodyReferralPartnerCodeMax).optional()
 })
 
@@ -335,6 +353,11 @@ export const CreateLeadResponse = zod.object({
   "landingPath": zod.string().nullish(),
   "referrer": zod.string().nullish(),
   "gclid": zod.string().nullish(),
+  "sourceLandingUrl": zod.string().nullish(),
+  "sourceReferrer": zod.string().nullish(),
+  "sourceUtm": zod.record(zod.string(), zod.string()).nullish(),
+  "submitPageUrl": zod.string().nullish(),
+  "sourceChannel": zod.string().nullish(),
   "referralPartnerId": zod.number().nullish(),
   "status": zod.enum(['new', 'contacted', 'closed', 'vendor']),
   "createdAt": zod.string()
@@ -462,6 +485,11 @@ export const UpdateLeadResponse = zod.object({
   "landingPath": zod.string().nullish(),
   "referrer": zod.string().nullish(),
   "gclid": zod.string().nullish(),
+  "sourceLandingUrl": zod.string().nullish(),
+  "sourceReferrer": zod.string().nullish(),
+  "sourceUtm": zod.record(zod.string(), zod.string()).nullish(),
+  "submitPageUrl": zod.string().nullish(),
+  "sourceChannel": zod.string().nullish(),
   "referralPartnerId": zod.number().nullish(),
   "status": zod.enum(['new', 'contacted', 'closed', 'vendor']),
   "createdAt": zod.string()
