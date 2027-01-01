@@ -1,4 +1,4 @@
-import { pgTable, text, serial, timestamp, integer } from "drizzle-orm/pg-core";
+import { pgTable, text, serial, timestamp, integer, jsonb } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod/v4";
 
@@ -19,6 +19,11 @@ export const leadsTable = pgTable("leads", {
   landingPath: text("landing_path"),
   referrer: text("referrer"),
   gclid: text("gclid"),
+  sourceLandingUrl: text("source_landing_url"),
+  sourceReferrer: text("source_referrer"),
+  sourceUtm: jsonb("source_utm").$type<Record<string, string>>(),
+  submitPageUrl: text("submit_page_url"),
+  sourceChannel: text("source_channel"),
   referralPartnerId: integer("referral_partner_id"),
   status: text("status").notNull().default("new"),
   createdAt: timestamp("created_at").defaultNow().notNull(),
