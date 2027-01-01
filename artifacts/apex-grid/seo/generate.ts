@@ -1920,6 +1920,18 @@ function libraryCatalogEntries(): LibraryCatalogEntry[] {
   return entries;
 }
 
+// Companion anchors for the Complete Catalog tier (W6-A9-AL): a catalog
+// entry may carry additional prescribed anchors, rendered in the hub
+// catalog linkrow immediately after the entry's own anchor. Keyed by
+// slug; a slug absent from this map emits zero bytes. Consumed ONLY by
+// libraryHubBodyHtml — libraryCatalogEntries itself is unchanged, so
+// its other consumer (the Site Map page) is unaffected.
+const LIBRARY_CATALOG_COMPANION_LINKS: Record<string, Array<{ label: string; href: string }>> = {
+  "is-apex-grid-engineering-veteran-owned": [
+    { label: "is Apex Grid Engineering a service-disabled veteran-owned business (SDVOSB)", href: "/answers/is-apex-grid-engineering-veteran-owned/" },
+  ],
+};
+
 function libraryHubBodyHtml(): string {
   const entries = libraryIndexEntries();
   const byLetter = new Map<string, LibraryIndexEntry[]>();
@@ -1942,7 +1954,7 @@ function libraryHubBodyHtml(): string {
     catalogByLetter.set(letter, list);
   }
   const catalogLetters = [...catalogByLetter.keys()].sort();
-  const catalog = `<section class="block"><div class="container"><h2>Browse the Full Library — Complete Catalog</h2><div class="prose"><p>The complete catalog of the Apex Engineering Library: every reference entry, in alphabetical order. Each link opens one entry answering one engineering question in plain language, with the records, code basis, and professional boundaries a real project needs.</p></div>${catalogLetters.map((letter) => `<h3>${esc(letter)}</h3><div class="linkrow">${(catalogByLetter.get(letter) ?? []).map((entry) => `<a href="${esc(entry.href)}">${esc(entry.name)}</a>`).join("")}</div>`).join("")}</div></section>`;
+  const catalog = `<section class="block"><div class="container"><h2>Browse the Full Library — Complete Catalog</h2><div class="prose"><p>The complete catalog of the Apex Engineering Library: every reference entry, in alphabetical order. Each link opens one entry answering one engineering question in plain language, with the records, code basis, and professional boundaries a real project needs.</p></div>${catalogLetters.map((letter) => `<h3>${esc(letter)}</h3><div class="linkrow">${(catalogByLetter.get(letter) ?? []).map((entry) => `<a href="${esc(entry.href)}">${esc(entry.name)}</a>${(LIBRARY_CATALOG_COMPANION_LINKS[entry.slug] ?? []).map((link) => `<a href="${esc(link.href)}">${esc(link.label)}</a>`).join("")}`).join("")}</div>`).join("")}</div></section>`;
   return `${topic}\n  ${news}\n  ${index}\n  <section class="block"><div class="container"><h2>Related guides</h2><div class="prose"><p>For the temporary works behind a tower crane, see <a href="/answers/tower-crane-foundation-design/">temporary crane foundation</a>.</p></div></div></section>${catalog}`;
 }
 

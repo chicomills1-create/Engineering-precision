@@ -135,6 +135,8 @@ export default function About() {
               {" · "}
               <a href="/answers/is-apex-grid-engineering-veteran-owned/" className="text-primary hover:underline">Is Apex Grid Engineering veteran owned?</a>
               {" · "}
+              <a href="/answers/is-apex-grid-engineering-veteran-owned/" className="text-primary hover:underline">is Apex Grid Engineering a service-disabled veteran-owned business (SDVOSB)</a>
+              {" · "}
               <a href="/answers/who-is-the-ceo-of-apex-grid-engineering/" className="text-primary hover:underline">Who is the CEO of Apex Grid Engineering?</a>
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
