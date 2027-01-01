@@ -70,6 +70,8 @@ export const PHASE0_AEO_PAGES: Phase0AeoPage[] = [
     { question: "What should I send for an initial review?", answer: "Send the project address, plain-language scope, current drawings, existing-condition records, relevant calculations or comments, schedule, and the authority or code information already available. The responsible engineer will identify gaps." },
   ],
   ...(slug === "what-is-mep-engineering" ? { extraLinks: [{ label: "tire plant engineering", href: "/answers/tire-manufacturing-plant-design/" }, { label: "mep engineer for car wash", href: "/answers/car-wash-equipment-room-mep/" }] } : {}),
+  ...(slug === "how-much-does-a-pe-stamp-cost" ? { extraLinks: [{ label: "how much does structural engineering cost", href: "/answers/how-much-does-structural-engineering-cost/" }] } : {}),
+  ...(slug === "how-much-does-mep-engineering-cost" ? { extraLinks: [{ label: "how much does structural engineering cost", href: "/answers/how-much-does-structural-engineering-cost/" }, { label: "what is mep engineering", href: "/answers/what-is-mep-engineering/" }] } : {}),
 })) satisfies Phase0AeoPage[];
 
 /**
@@ -377,7 +379,7 @@ export const PHASE0_BATCH1_AEO_PAGES: Phase0AeoPage[] = [
         bullets: ["Current authority checklist and adopted code basis", "Sheet index showing discipline ownership and signatures", "Written scope, assumptions, exclusions, and coordination responsibilities", "A controlled record of revisions and comments affecting sealed work"],
       },
     ],
-    extraLinks: [{ label: "Architectural design services", href: "/services/architecture" }],
+    extraLinks: [{ label: "Architectural design services", href: "/services/architecture" }, { label: "can a pe stamp drawings in another state", href: "/answers/can-a-pe-stamp-drawings-in-another-state/" }],
     faqs: [
       { question: "Can an architect stamp structural drawings?", answer: "A title or profession does not by itself answer that question. The document must be within the professional's authorized discipline, competence, and applicable rules; structural engineering work may require a responsible PE or other specifically qualified professional." },
       { question: "Can a PE stamp architectural drawings?", answer: "A PE seal is not a substitute for architectural responsibility. The responsible professional and authority requirements determine which architectural documents need an architect or another qualified design professional." },
@@ -518,6 +520,7 @@ export const PHASE0_BATCH2_AEO_PAGES: Phase0AeoPage[] = [
       { label: "How much does MEP engineering cost?", href: "/answers/how-much-does-mep-engineering-cost/" },
       { label: "self storage facility engineering", href: "/answers/self-storage-facility-engineering/" },
       { label: "Browse the Apex Engineering Library", href: "/answers/" },
+      { label: "facade retention engineering", href: "/answers/facade-retention-engineering/" },
     ],
     faqs: [
       { question: "Can structural engineering be priced per square foot?", answer: "Only as a rough first pass on comparable work. Teams sometimes budget $1 to $3 per square foot of affected area for residential structural design, or a few dollars per square foot for the structural share of a straightforward low-rise commercial frame, but a square-foot metric does not establish the fee for an existing-condition investigation, unusual loads, complex alterations, field work, or permit coordination. Two buildings with identical floor area can differ threefold in structural effort. The written scope controls." },
