@@ -104,6 +104,16 @@ export interface Lead {
   /** @nullable */
   gclid?: string | null;
   /** @nullable */
+  sourceLandingUrl?: string | null;
+  /** @nullable */
+  sourceReferrer?: string | null;
+  /** @nullable */
+  sourceUtm?: Record<string, string> | null;
+  /** @nullable */
+  submitPageUrl?: string | null;
+  /** @nullable */
+  sourceChannel?: string | null;
+  /** @nullable */
   referralPartnerId?: number | null;
   status: LeadStatus;
   createdAt: string;
@@ -219,6 +229,15 @@ export interface LeadInput {
   referrer?: string;
   /** @maxLength 500 */
   gclid?: string;
+  /** @maxLength 1000 */
+  sourceLandingUrl?: string;
+  /** @maxLength 1000 */
+  sourceReferrer?: string;
+  sourceUtm?: Record<string, string>;
+  /** @maxLength 1000 */
+  submitPageUrl?: string;
+  /** @maxLength 40 */
+  sourceChannel?: string;
   /**
      * @minLength 20
      * @maxLength 64
