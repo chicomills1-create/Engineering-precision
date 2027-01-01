@@ -134,6 +134,31 @@ export const PERMIT_PAGES: PermitPage[] = [
       { question: "How do I get started?", answer: "Request a proposal through the contact page with your project details." },
     ],
   },
+  {
+    slug: "permit-ready-plans",
+    title: "Permit-Ready Engineering Plans | Apex Grid Engineering",
+    description: "Permit-ready engineering plans produced discipline by discipline — structural, MEP, and civil drawings and calculations built against the jurisdiction's submittal checklist and sealed by the engineer of record.",
+    h1: "Permit-Ready Engineering Plans",
+    kicker: "Permit-Ready Plan Production",
+    lede: "A permit-ready plan set is not a draft with a stamp on it — it is a complete submittal: coordinated drawings, supporting calculations, and code documentation assembled against the reviewing jurisdiction's checklist before it is filed. Apex Grid produces permit-ready plans discipline by discipline, so the set that reaches the plan reviewer is the set that was engineered to pass review.",
+    topics: [
+      "Structural drawings and calculations produced to submittal standard",
+      "Mechanical, electrical, and plumbing plans coordinated as one permit set",
+      "Civil site plans prepared for jurisdiction submittal",
+      "Jurisdiction submittal checklist built into the production workflow",
+      "Code editions and local amendments confirmed for the project jurisdiction",
+      "Engineer-of-record seal integrated into the finished plan set",
+      "Plan-check correction support after first review",
+      "Complete permit packages for commercial and residential projects",
+    ],
+    note: "Permit-ready plans and PE stamping are two halves of one submittal: this page covers plan production; the seal itself — the engineer of record's review and signature — is covered on our PE stamping pages. Apex Grid's engineers design, calculate, review, and seal their own work; we do not stamp plan sets we have not engineered.",
+    faqs: [
+      { question: "What does this service include?", answer: "This scope covers structural drawings and calculations produced to submittal standard, mechanical, electrical, and plumbing plans coordinated as one permit set, and civil site plans prepared for jurisdiction submittal." },
+      { question: "When is this service needed?", answer: "A permit-ready plan set is a complete submittal — coordinated drawings, supporting calculations, and code documentation assembled against the reviewing jurisdiction's checklist before it is filed." },
+      { question: "What does Apex Grid produce?", answer: "We produce complete, PE-stamped permit packages and support the submittal through final approval." },
+      { question: "How do I get started?", answer: "Request a proposal through the contact page with your project details." },
+    ],
+  },
 ];
 
 export const PERMIT_HUB = {
