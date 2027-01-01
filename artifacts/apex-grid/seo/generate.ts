@@ -1940,6 +1940,7 @@ const LIBRARY_CATALOG_COMPANION_LINKS: Record<string, Array<{ label: string; hre
 // renders the entry name exactly as before (zero bytes on a miss).
 const LIBRARY_CATALOG_ANCHOR_OVERRIDES: Record<string, string> = {
   "self-storage-facility-engineering": "self storage facility engineering",
+  "tire-manufacturing-plant-design": "tire plant engineering",
 };
 
 function libraryHubBodyHtml(): string {
@@ -8332,6 +8333,14 @@ ${familyVisual("location")}
 
 /** Lightweight service-area page for a Census-listed city without curated data.
  * Inherits verified state-level code/climate facts; never invents city-specific claims. */
+// Exact-phrase anchor overrides for the curated-city strip on directory
+// (cityLite) pages (W6-A-R3-04): keyed "state/source-city>target-city".
+// A miss renders the target's bare name exactly as before (zero bytes).
+const CITYLITE_CURATED_ANCHOR_OVERRIDES: Record<string, string> = {
+  "missouri/bevier>macon": "macon missouri engineer",
+  "missouri/callao>macon": "macon missouri engineer",
+};
+
 function cityLitePage(state: StateData, city: DirectoryCity, siblings: DirectoryCity[], curated: CityData[], indexable = false): string {
   const crumbs = [
     { name: "Home", href: "/" },
@@ -8552,7 +8561,7 @@ ${R31_CITYLITE_SECTIONS[`${state.slug}/${city.slug}`] ?? ""}
 <section class="block"><div class="container">
   <h2>More <em>${esc(state.name)} Locations</em></h2>
   <div class="linkrow">${curatedInState
-    .map((c) => `<a href="/locations/${state.slug}/${c.slug}/">${esc(c.name)}</a>`)
+    .map((c) => `<a href="/locations/${state.slug}/${c.slug}/">${esc(CITYLITE_CURATED_ANCHOR_OVERRIDES[`${state.slug}/${city.slug}>${c.slug}`] ?? c.name)}</a>`)
     .join("")}${nearby
     .map((n) => `<a href="/locations/${state.slug}/${n.slug}/">${esc(n.name)}</a>`)
     .join("")}<a href="/locations/${state.slug}/">${esc(state.name)} (statewide)</a></div>
