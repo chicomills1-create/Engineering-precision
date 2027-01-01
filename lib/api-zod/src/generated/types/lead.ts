@@ -38,6 +38,16 @@ export interface Lead {
   /** @nullable */
   gclid?: string | null;
   /** @nullable */
+  sourceLandingUrl?: string | null;
+  /** @nullable */
+  sourceReferrer?: string | null;
+  /** @nullable */
+  sourceUtm?: Record<string, string> | null;
+  /** @nullable */
+  submitPageUrl?: string | null;
+  /** @nullable */
+  sourceChannel?: string | null;
+  /** @nullable */
   referralPartnerId?: number | null;
   status: LeadStatus;
   createdAt: string;
