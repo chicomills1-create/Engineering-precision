@@ -29,6 +29,7 @@ import {
   type IndustryDisciplinePage,
 } from "./industry-discipline-pages";
 import { LOCATION_SERVICE_PAGES as RAW_LOCATION_SERVICE_PAGES, type LocationServicePage } from "./location-service-pages";
+import { anchorText, anchorCompanion, anchorHubAdds } from "./anchor-overrides";
 import { SOLUTION_PAGES, type SolutionPage } from "./solutions-pages";
 import { GUIDE_PAGES, GUIDES_HUB, type GuidePage } from "./guides-pages";
 import { DISCIPLINE_HUBS, type DisciplineHub, type DisciplineSubpage } from "./discipline-pages";
@@ -3772,7 +3773,7 @@ ${familyVisual("location", `Service location shown: ${metro.representativeCity},
 <section class="block"><div class="container"><h2>How to use this <em>metro guide</em></h2><div class="prose"><p>${esc(metro.editorial.planningLens)}</p><p>${esc(metro.editorial.coordinationLens)}</p><p>This page uses the Census metro record for market context only. It does not invent a local permitting fact, identify an authority's current checklist, promise coverage, or substitute for a project intake and responsible professional review.</p></div></div></section>
 <section class="block"><div class="container"><h2>${esc(metro.representativeCity)} <em>engineering paths</em></h2><div class="grid2">${links}</div></div></section>
 ${metro.slug === "sioux-city-ia-ne-sd" ? siouxCityHubSection() : ""}
-${metro.slug === "charlotte-concord-gastonia-nc-sc" ? charlotteHubSection() : ""}${metro.slug === "charlotte-concord-gastonia-nc-sc" ? w4a13Leg1Section() : ""}${metro.slug === "charlotte-concord-gastonia-nc-sc" ? w4a14Leg1Section() : ""}${metro.slug === "raleigh-cary-nc" ? w4a15Leg1Section() : ""}${metro.slug === "raleigh-cary-nc" ? w4a16Leg1Section() : ""}${metro.slug === "columbus-oh" ? w4a17Leg1Section() : ""}${metro.slug === "columbus-oh" ? w4a18Leg1Section() : ""}${metro.slug === "cincinnati-oh-ky-in" ? w4a19Leg1Section() : ""}${metro.slug === "cincinnati-oh-ky-in" ? w4a20Leg1Section() : ""}${metro.slug === "pittsburgh-pa" ? w4a21Leg1Section() : ""}${metro.slug === "pittsburgh-pa" ? w4a22Leg1Section() : ""}${metro.slug === "louisville-jefferson-county-ky-in" ? w4a23Leg1Section() : ""}${metro.slug === "louisville-jefferson-county-ky-in" ? w4a24Leg1Section() : ""}
+${metro.slug === "charlotte-concord-gastonia-nc-sc" ? charlotteHubSection() : ""}${metro.slug === "charlotte-concord-gastonia-nc-sc" ? w4a13Leg1Section() : ""}${metro.slug === "charlotte-concord-gastonia-nc-sc" ? w4a14Leg1Section() : ""}${metro.slug === "raleigh-cary-nc" ? w4a15Leg1Section() : ""}${metro.slug === "raleigh-cary-nc" ? w4a16Leg1Section() : ""}${metro.slug === "columbus-oh" ? w4a17Leg1Section() : ""}${metro.slug === "columbus-oh" ? w4a18Leg1Section() : ""}${metro.slug === "cincinnati-oh-ky-in" ? w4a19Leg1Section() : ""}${metro.slug === "cincinnati-oh-ky-in" ? w4a20Leg1Section() : ""}${metro.slug === "pittsburgh-pa" ? w4a21Leg1Section() : ""}${metro.slug === "pittsburgh-pa" ? w4a22Leg1Section() : ""}${metro.slug === "louisville-jefferson-county-ky-in" ? w4a23Leg1Section() : ""}${metro.slug === "louisville-jefferson-county-ky-in" ? w4a24Leg1Section() : ""}${anchorCompanion(url, "metro-hub")}
 <section class="block"><div class="container"><h2>Evidence before <em>design decisions</em></h2><div class="prose"><p>${esc(metro.editorial.documentationLens)}</p><p>${esc(metro.editorial.deliveryLens)}</p><p>For an initial review, gather the project address, scope narrative, current architectural backgrounds, existing-condition photographs or measurements, equipment information, site or geotechnical records where relevant, prior comments, and requested deliverables. The responsible professional identifies what is sufficient for the defined question.</p></div></div></section>
 <section class="block"><div class="container"><h2>2025 Census <em>source record</em></h2><div class="prose"><p>CBSA ${metro.cbsaCode} is ranked ${metro.rank} among the eligible Metro Code 2 records in the final annual 2025 BPS sheet, ordered by Total descending. “Total” is used as published by Census; it is not a forecast, project count, engineering volume, or promise of demand.</p><p><a href="${PHASE1_SOURCE_URL}" rel="noopener noreferrer">View the official Census BPS workbook (${PHASE1_SERVICE_SLUGS.length ? "MSA Units Ann" : "source"})</a></p></div></div></section>
 ${phase0FaqMarkup(faqs)}
@@ -4168,7 +4169,7 @@ function phase1MetroServicePage(metro: Phase1Metro, service: Phase1ServiceSlug):
     { name: label },
   ];
   const related = PHASE1_SERVICE_SLUGS.filter((candidate) => candidate !== service)
-    .map((candidate) => `<a href="/metros/${metro.slug}/${candidate}/">${esc(phase1ServiceLabels[candidate])} for ${esc(metro.representativeCity)}</a>`).join("");
+    .map((candidate) => `<a href="/metros/${metro.slug}/${candidate}/">${anchorText(url, `/metros/${metro.slug}/${candidate}/`, "metro-related", `${esc(phase1ServiceLabels[candidate])} for ${esc(metro.representativeCity)}`)}</a>`).join("");
   const serviceDetails: Record<Phase1ServiceSlug, { heading: string; paragraphs: string[]; bullets: string[] }> = {
     "permit-guide": {
       heading: "Build a project-specific permit path",
