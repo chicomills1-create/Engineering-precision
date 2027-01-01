@@ -381,6 +381,26 @@ export const PROJECT_TYPE_PAGES: ProjectTypePage[] = [
     ],
     relatedSlugs: ["site-expansions", "civil-engineering", "capital-improvements"],
   },
+  {
+    slug: "modular-building-engineering",
+    title: "Modular Building Engineering Design | Apex Grid",
+    description: "Engineering design for modular and panelized buildings — structural and MEP coordination for factory-built units, designed for manufacturing, transport, and state modular program review.",
+    h1: "Modular Building Engineering Design",
+    kicker: "Modular & Prefab Building Engineering",
+    lede: "Modular and panelized buildings are engineered twice over: once for the factory that builds the units and once for the site that receives them. Apex Grid provides the structural and MEP design behind factory-built projects — unit framing, transport and lifting loads, module-to-module connections, and the site foundation and utility coordination that complete the building — including industrial modular work in the Casa Grande corridor, where our warehouse and industrial carriers pair with modular plant projects.",
+    disciplines: ["Structural Engineering", "MEP Engineering", "Civil Engineering"],
+    topics: [
+      "Structural design of factory-built modules and panelized systems",
+      "Design for manufacturing — repeatable unit engineering for production runs",
+      "Transport and lifting load design for module delivery and setting",
+      "Module-to-module and module-to-foundation connection design",
+      "MEP coordination inside factory-built units — HVAC, electrical, plumbing",
+      "State modular program submittal support — design scope only",
+      "Site foundation design and utility coordination for modular placement",
+      "Industrial and commercial modular facilities — offices, plants, and workforce buildings",
+    ],
+    relatedSlugs: ["new-construction", "building-additions", "site-expansions"],
+  },
 ];
 
 export const PROJECT_TYPES_HUB = {
