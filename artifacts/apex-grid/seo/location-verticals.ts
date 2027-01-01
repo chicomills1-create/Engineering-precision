@@ -406,6 +406,7 @@ const CITY_VERTICAL_CARD_ANCHOR_OVERRIDES: Record<string, string> = {
   "architecture/arizona/apache-junction": "Architect Apache Junction",
   "architecture/california/adelanto": "Architect Adelanto",
   "architecture/florida/alachua": "Architect Alachua",
+  "architecture/florida/madeira-beach": "Architect Madeira Beach",
   "architecture/washington/aberdeen": "Architect Aberdeen",
   "architecture/alabama/adamsville": "Architect Adamsville",
   "architecture/alabama/abbeville": "Architect Abbeville",
@@ -417,6 +418,8 @@ const CITY_VERTICAL_CARD_ANCHOR_OVERRIDES: Record<string, string> = {
 const CITY_VERTICAL_NEARBY_ANCHOR_OVERRIDES: Record<string, string> = {
   "architecture/florida/gulfport/madeira-beach": "architect Madeira Beach",
   "architecture/florida/st-pete-beach/madeira-beach": "architect Madeira Beach",
+  "architecture/florida/redington-beach/madeira-beach": "architect Madeira Beach",
+  "architecture/florida/treasure-island/madeira-beach": "architect Madeira Beach",
   "architecture/florida/altamonte-springs/winter-park": "architect winter park fl",
   "architecture/florida/belle-isle/winter-park": "architect winter park fl",
   "architecture/florida/casselberry/winter-park": "architect winter park fl",
