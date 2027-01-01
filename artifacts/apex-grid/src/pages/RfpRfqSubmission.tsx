@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { usePageMeta } from "@/lib/seo";
+import { getSourceAttribution } from "@/lib/firstTouch";
 import { Check, FileText, Loader2, Upload, X, ShieldCheck, ChevronRight } from "lucide-react";
 import { Link } from "wouter";
 
@@ -206,6 +207,7 @@ export default function RfpRfqSubmission() {
           landingPath: `${window.location.pathname}${window.location.search}`,
           referrer: document.referrer || undefined,
           referralPartnerCode: partnerCode,
+          ...getSourceAttribution(),
         },
       });
 
