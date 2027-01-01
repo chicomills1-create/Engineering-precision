@@ -8563,7 +8563,7 @@ ${R31_CITYLITE_SECTIONS[`${state.slug}/${city.slug}`] ?? ""}
   <div class="linkrow">${curatedInState
     .map((c) => `<a href="/locations/${state.slug}/${c.slug}/">${esc(CITYLITE_CURATED_ANCHOR_OVERRIDES[`${state.slug}/${city.slug}>${c.slug}`] ?? c.name)}</a>`)
     .join("")}${nearby
-    .map((n) => `<a href="/locations/${state.slug}/${n.slug}/">${esc(n.name)}</a>`)
+    .map((n) => `<a href="/locations/${state.slug}/${n.slug}/">${esc(CITYLITE_CURATED_ANCHOR_OVERRIDES[`${state.slug}/${city.slug}>${n.slug}`] ?? n.name)}</a>`)
     .join("")}<a href="/locations/${state.slug}/">${esc(state.name)} (statewide)</a></div>
 </div></section>
 <section class="ctaband"><div class="container">
