@@ -8,7 +8,7 @@ import { Form, FormControl, FormField, FormItem, FormMessage } from "@/component
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { usePageMeta, useJsonLd } from "@/lib/seo";
-import { getFirstTouchValue } from "@/lib/firstTouch";
+import { getFirstTouchValue, getSourceAttribution } from "@/lib/firstTouch";
 import { Check, Loader2, Stamp, PencilRuler, Calculator } from "lucide-react";
 
 const proposalSchema = z.object({
@@ -97,6 +97,7 @@ export default function RequestProposal() {
         landingPath: `${window.location.pathname}${window.location.search}`,
         referrer: document.referrer || undefined,
         referralPartnerCode: partnerCode,
+        ...getSourceAttribution(),
       };
       // Anti-spam shield fields (2026-10-22): honeypot value + form-load
       // timestamp, read by the server route; not part of the lead shape.
