@@ -544,7 +544,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 })(window,document,'script','dataLayer','GTM-NZR5W46M');</script>
 <!-- End Google Tag Manager -->
 <!-- First-touch attribution capture: persist gclid/UTMs from the landing URL for the session -->
-<script>(function(){try{var k="apex:firstTouch";if(window.sessionStorage.getItem(k))return;var q=new URLSearchParams(window.location.search),o={},hit=false;["gclid","utm_source","utm_medium","utm_campaign"].forEach(function(p){var v=q.get(p);if(v){o[p]=v;hit=true;}});if(hit)window.sessionStorage.setItem(k,JSON.stringify(o));}catch(e){}})();</script>
+<script>(function(){try{var k="apex:firstTouch";if(window.sessionStorage.getItem(k))return;var q=new URLSearchParams(window.location.search),o={landing_url:window.location.href,referrer:document.referrer||""};["gclid","utm_source","utm_medium","utm_campaign","utm_term","utm_content"].forEach(function(p){var v=q.get(p);if(v)o[p]=v;});var s=JSON.stringify(o);window.sessionStorage.setItem(k,s);try{document.cookie="apex_firstTouch="+encodeURIComponent(s)+";path=/;SameSite=Lax";}catch(e){}}}catch(e){}})();</script>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>${e(_title)}</title>
