@@ -1353,6 +1353,11 @@ components:
         landingPath: { type: [string, "null"] }
         referrer: { type: [string, "null"] }
         gclid: { type: [string, "null"] }
+        sourceLandingUrl: { type: [string, "null"] }
+        sourceReferrer: { type: [string, "null"] }
+        sourceUtm: { type: ["object", "null"], additionalProperties: { type: string } }
+        submitPageUrl: { type: [string, "null"] }
+        sourceChannel: { type: [string, "null"] }
         referralPartnerId: { type: [number, "null"] }
         status:
           $ref: "#/components/schemas/LeadStatus"
@@ -1484,6 +1489,11 @@ components:
         landingPath: { type: string, maxLength: 500 }
         referrer: { type: string, maxLength: 1000 }
         gclid: { type: string, maxLength: 500 }
+        sourceLandingUrl: { type: string, maxLength: 1000 }
+        sourceReferrer: { type: string, maxLength: 1000 }
+        sourceUtm: { type: object, additionalProperties: { type: string } }
+        submitPageUrl: { type: string, maxLength: 1000 }
+        sourceChannel: { type: string, maxLength: 40 }
         referralPartnerCode: { type: string, minLength: 20, maxLength: 64 }
     ClientJobDocumentInput:
       type: object
