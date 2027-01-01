@@ -798,6 +798,7 @@ export const WAVE_E_ANSWER_PAGES: Phase0AeoPage[] = [
       { label: "How to verify a PE license", href: "/answers/how-to-verify-a-pe-license/" },
       { label: "What does a PE stamp mean?", href: "/answers/what-is-a-pe-stamp/" },
       { label: "Get an engineering estimate", href: "/estimate" },
+      { label: "architect stamp vs pe stamp", href: "/answers/architect-stamp-vs-pe-stamp/" },
     ],
     founderNote,
   },
