@@ -4410,6 +4410,7 @@ function priorityMoneyLinks(
   cities: CityData[],
   svcSlugs: string[],
   maxCities = 4,
+  sourceRoute?: string,
 ): string {
   const MONEY_SVCS = SERVICES.filter((s) => svcSlugs.includes(s.slug));
   const cityBySlug = new Map(cities.filter((c) => c.stateSlug === state.slug && isReviewedCity(c)).map((c) => [c.slug, c]));
@@ -4420,7 +4421,7 @@ function priorityMoneyLinks(
     for (const svc of MONEY_SVCS) {
       if (!isSupportedCityService(city, svc.slug)) continue;
       links.push(
-        `<a href="/locations/${state.slug}/${city.slug}/${svc.slug}/">${esc(svc.shortName)} engineer in ${esc(city.name)}</a>`,
+        `<a href="/locations/${state.slug}/${city.slug}/${svc.slug}/">${sourceRoute ? anchorText(sourceRoute, `/locations/${state.slug}/${city.slug}/${svc.slug}/`, "state-priority", `${esc(svc.shortName)} engineer in ${esc(city.name)}`) : `${esc(svc.shortName)} engineer in ${esc(city.name)}`}</a>`,
       );
     }
   }
@@ -8116,6 +8117,7 @@ function statePage(state: StateData, cities: CityData[], directory: CityDirector
   const specialtyCityRoots = [...new Set(specialtyLocationPages.map((p) => p.citySlug))]
     .filter((slug) => !stateCities.some((city) => city.slug === slug));
   const availableVerticals = verticalsForState(state.slug);
+  const hubPriorityLinks = priorityMoneyLinks(state, cities, ["mep-engineering", "structural-engineering"], 4, `/locations/${state.slug}/`) + anchorHubAdds(`/locations/${state.slug}/`);
   const crumbs = [
     { name: "Home", href: "/" },
     { name: "Service Areas", href: "/locations/" },
@@ -8137,10 +8139,10 @@ ${familyVisual("location", `Service location shown: ${state.name}.`)}
   ).join("")}
   </div>
 </div></section>
-${priorityMoneyLinks(state, cities, ["mep-engineering", "structural-engineering"]) ? `<section class="block"><div class="container">
+${hubPriorityLinks ? `<section class="block"><div class="container">
   <h2>Priority ${esc(state.name)} <em>Engineering Markets</em></h2>
   <p class="prose">Our most requested ${esc(state.name)} engineering markets.</p>
-  <div class="linkrow">${priorityMoneyLinks(state, cities, ["mep-engineering", "structural-engineering"])}</div>
+  <div class="linkrow">${hubPriorityLinks}</div>
 </div></section>` : ""}
 ${priorityMarkets.length ? `<section class="block"><div class="container">
   <h2>Priority ${esc(state.name)} <em>Markets</em></h2>
@@ -8226,7 +8228,7 @@ ${specialtyLocationPages.length ? `<section class="block"><div class="container"
     `<a href="/locations/${state.slug}/${slug}/">${esc(slug.replace(/-/g, " "))} service area</a>`
   ).join("")}</div>` : ""}
   <div class="linkrow linkrow--quiet">${specialtyLocationPages.map((p) =>
-    `<a href="/locations/${p.stateSlug}/${p.citySlug}/${p.serviceSlug}/">${esc(p.title)}</a>`
+    `<a href="/locations/${p.stateSlug}/${p.citySlug}/${p.serviceSlug}/">${anchorText(`/locations/${state.slug}/`, `/locations/${p.stateSlug}/${p.citySlug}/${p.serviceSlug}/`, "state-specialty", esc(p.title))}</a>`
   ).join("")}</div>
 </div></section>` : ""}
 ${R31_STATE_SECTIONS[state.slug] ?? ""}
@@ -10632,7 +10634,7 @@ function locationServicePage(page: LocationServicePage, city?: CityData): string
       return LOCATION_SERVICE_URLS.has(relatedUrl) || staticIndexExists(relatedUrl);
     })
     .slice(0, 3)
-    .map((s) => `<a href="/locations/${page.stateSlug}/${page.citySlug}/${s}/">${toTitle(s)}</a>`)
+    .map((s) => `<a href="/locations/${page.stateSlug}/${page.citySlug}/${s}/">${anchorText(url, `/locations/${page.stateSlug}/${page.citySlug}/${s}/`, "lsp-related", toTitle(s))}</a>`)
     .join(" · ");
   const nearbyCityLinks = (page.nearbyCityServiceLinks ?? [])
     .map((l) => `<a href="${esc(l.href)}">${esc(l.label)}</a>`)
@@ -12905,11 +12907,11 @@ function batch2StatePage(expansion: Batch2StateExpansion, stateCities: CityData[
   const firstMetro = expansion.metros[0];
   const serviceLinks = BATCH2_CORE_SERVICE_SLUGS.map((slug) => {
     const service = firstMetro.services.find((candidate) => candidate.serviceSlug === slug)!;
-    return `<a href="/locations/${expansion.stateSlug}/${firstMetro.slug}/${slug}/">${expansion.stateSlug === "alabama" && slug === "civil-engineering" ? "Civil Engineering Birmingham AL" : `${esc(service.serviceSlug)} in ${esc(expansion.stateName)}`}</a>`;
+    return `<a href="/locations/${expansion.stateSlug}/${firstMetro.slug}/${slug}/">${anchorText(url, `/locations/${expansion.stateSlug}/${firstMetro.slug}/${slug}/`, "b2-serviceLinks", expansion.stateSlug === "alabama" && slug === "civil-engineering" ? "Civil Engineering Birmingham AL" : `${esc(service.serviceSlug)} in ${esc(expansion.stateName)}`)}</a>`;
   }).join("");
   const metroLinks = expansion.metros.map((metro) => {
     const links = metro.services.map((service) =>
-      `<a href="/locations/${expansion.stateSlug}/${metro.slug}/${service.serviceSlug}/">${esc(service.serviceSlug)}</a>`,
+      `<a href="/locations/${expansion.stateSlug}/${metro.slug}/${service.serviceSlug}/">${anchorText(url, `/locations/${expansion.stateSlug}/${metro.slug}/${service.serviceSlug}/`, "b2-metroLinks", esc(service.serviceSlug))}</a>`,
     ).join("");
     return `<article class="card"><h3><a href="/locations/${expansion.stateSlug}/${metro.slug}/">${esc(metro.name)}</a></h3><p>${esc(metro.county)}</p><div class="linkrow">${links}</div></article>`;
   }).join("");
@@ -13019,7 +13021,7 @@ function batch2ServicePage(
     { name: service.serviceSlug },
   ];
   const localServiceLinks = metro.services.map((candidate) =>
-    `<a href="/locations/${expansion.stateSlug}/${metro.slug}/${candidate.serviceSlug}/">${esc(candidate.serviceSlug)} in ${esc(metro.name)}</a>`,
+    `<a href="/locations/${expansion.stateSlug}/${metro.slug}/${candidate.serviceSlug}/">${anchorText(url, `/locations/${expansion.stateSlug}/${metro.slug}/${candidate.serviceSlug}/`, "b2-sibling", `${esc(candidate.serviceSlug)} in ${esc(metro.name)}`)}</a>`,
   ).join("");
   const approvedCitySources = curatedCity?.research
     ? Object.values(curatedCity.research.sources).flat()
@@ -17925,7 +17927,7 @@ ${R31_CITY_SERVICE_SECTIONS[`${state.slug}/${city.slug}/${svc.slug}`] ?? ""}
 <section class="block"><div class="container">
   <h2>Related <em>Services &amp; Locations</em></h2>
   <div class="linkrow" style="margin-bottom:16px">${otherSvcs
-    .map((o) => `<a href="/locations/${state.slug}/${city.slug}/${o.slug}/">${esc(o.name)} in ${esc(city.name)}</a>`)
+    .map((o) => `<a href="/locations/${state.slug}/${city.slug}/${o.slug}/">${anchorText(`/locations/${state.slug}/${city.slug}/${svc.slug}/`, `/locations/${state.slug}/${city.slug}/${o.slug}/`, "citysvc-sibling", `${esc(o.name)} in ${esc(city.name)}`)}</a>`)
     .join("")}</div>
   <div class="linkrow" style="margin-bottom:16px">${nearby
     .map((n) => `<a href="/locations/${n.stateSlug}/${n.slug}/${svc.slug}/">${esc(svc.shortName)} in ${esc(n.name)}</a>`)
@@ -18034,7 +18036,7 @@ ${citySourceList(city)}
 ${specialtyLocationPages.length ? `<section class="block"><div class="container">
   <h2>${esc(city.name)} <em>Specialty Services</em></h2>
   <div class="linkrow">${specialtyLocationPages.map((p) =>
-    `<a href="/locations/${p.stateSlug}/${p.citySlug}/${p.serviceSlug}/">${esc(p.title)}</a>`
+    `<a href="/locations/${p.stateSlug}/${p.citySlug}/${p.serviceSlug}/">${anchorText(`/locations/${state.slug}/${city.slug}/`, `/locations/${p.stateSlug}/${p.citySlug}/${p.serviceSlug}/`, "city-specialty", esc(p.title))}</a>`
   ).join("")}</div>
 </div></section>` : ""}
 ${state.slug === "georgia" && GA_DEFENSE_SOURCE_SLUGS.has(city.slug) ? georgiaDefenseSection(city.slug) : ""}
@@ -18059,7 +18061,7 @@ ${state.slug === "texas" && city.slug === "houston" ? pearlandSupportSection("ho
 ${state.slug === "texas" && city.slug === "dallas" ? fortWorthSupportSection("dallas") : ""}
 ${state.slug === "louisiana" && city.slug === "baton-rouge" ? lakeCharlesSupportSection("baton-rouge") : ""}
 ${state.slug === "tennessee" && city.slug === "memphis" ? nashvilleSupportSection("memphis") : ""}
-${state.slug === "south-carolina" && city.slug === "rock-hill" ? rockHillHubSupportSection() : ""}${state.slug === "north-carolina" && city.slug === "charlotte" ? w4a25Leg1Section() : ""}${state.slug === "north-carolina" && city.slug === "raleigh" ? w4a26Leg1Section() : ""}${state.slug === "south-carolina" && city.slug === "charleston" ? w4a27Leg1Section() : ""}${state.slug === "south-carolina" && city.slug === "columbia" ? w4a28Leg1Section() : ""}${state.slug === "tennessee" && city.slug === "nashville" ? w4a29Leg1Section() : ""}${state.slug === "tennessee" && city.slug === "knoxville" ? w4a30Leg1Section() : ""}${state.slug === "kentucky" && city.slug === "louisville" ? w4a31Leg1Section() : ""}${state.slug === "north-carolina" && city.slug === "greensboro" ? w4a32Leg1Section() : ""}${state.slug === "ohio" && city.slug === "cincinnati" ? w4a33Leg1Section() : ""}${state.slug === "ohio" && city.slug === "columbus" ? w4a34Leg1Section() : ""}${state.slug === "pennsylvania" && city.slug === "pittsburgh" ? w4a35Leg1Section() : ""}${state.slug === "pennsylvania" && city.slug === "philadelphia" ? w4a36Leg1Section() : ""}${state.slug === "north-carolina" && city.slug === "charlotte" ? w4a37Leg1Section() : ""}${state.slug === "north-carolina" && city.slug === "raleigh" ? w4a38Leg1Section() : ""}${state.slug === "tennessee" && city.slug === "nashville" ? w4a39Leg1Section() : ""}${state.slug === "south-carolina" && city.slug === "columbia" ? w4a40Leg1Section() : ""}
+${state.slug === "south-carolina" && city.slug === "rock-hill" ? rockHillHubSupportSection() : ""}${state.slug === "north-carolina" && city.slug === "charlotte" ? w4a25Leg1Section() : ""}${state.slug === "north-carolina" && city.slug === "raleigh" ? w4a26Leg1Section() : ""}${state.slug === "south-carolina" && city.slug === "charleston" ? w4a27Leg1Section() : ""}${state.slug === "south-carolina" && city.slug === "columbia" ? w4a28Leg1Section() : ""}${state.slug === "tennessee" && city.slug === "nashville" ? w4a29Leg1Section() : ""}${state.slug === "tennessee" && city.slug === "knoxville" ? w4a30Leg1Section() : ""}${state.slug === "kentucky" && city.slug === "louisville" ? w4a31Leg1Section() : ""}${state.slug === "north-carolina" && city.slug === "greensboro" ? w4a32Leg1Section() : ""}${state.slug === "ohio" && city.slug === "cincinnati" ? w4a33Leg1Section() : ""}${state.slug === "ohio" && city.slug === "columbus" ? w4a34Leg1Section() : ""}${state.slug === "pennsylvania" && city.slug === "pittsburgh" ? w4a35Leg1Section() : ""}${state.slug === "pennsylvania" && city.slug === "philadelphia" ? w4a36Leg1Section() : ""}${state.slug === "north-carolina" && city.slug === "charlotte" ? w4a37Leg1Section() : ""}${state.slug === "north-carolina" && city.slug === "raleigh" ? w4a38Leg1Section() : ""}${state.slug === "tennessee" && city.slug === "nashville" ? w4a39Leg1Section() : ""}${state.slug === "south-carolina" && city.slug === "columbia" ? w4a40Leg1Section() : ""}${anchorCompanion(`/locations/${state.slug}/${city.slug}/`, "city-hub")}
 ${state.slug === "iowa" && city.slug === "sioux-city" ? siouxCityCarrollSupportSection() : ""}
 ${state.slug === "north-dakota" && BISMARCK_CITY_DEFENSE_SOURCE_SLUGS.has(city.slug) ? bismarckCityDefenseSection(city.slug) : ""}
 ${state.slug === "north-dakota" ? bismarckMepStateSupportSection(city.slug) : ""}
