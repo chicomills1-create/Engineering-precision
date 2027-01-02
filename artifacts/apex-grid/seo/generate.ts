@@ -4471,6 +4471,19 @@ const OREGON_MEP_MARKET_LINKS = `<a href="/locations/oregon/portland/mep-enginee
  *  "MEP engineer in <City>") and is scoped to the Texas MEP page only. */
 const TEXAS_MEP_MARKET_EXTRA_LINKS = `<a href="/locations/texas/arlington/mep-engineering/">MEP engineer in Arlington</a>`;
 
+/** Colorado energy markets append — Monopoly Wave-7 W7-A6 (2027-01-01).
+ *  The Colorado energy-code state page's markets row is composed by
+ *  priorityMoneyLinks() from CITY_PRIORITIES, which carries only
+ *  Denver, Aurora, Colorado Springs and Thornton; Boulder and Fort
+ *  Collins hold live energy-code children but no priority entry, so
+ *  the row orphaned them (Wave-7 spine diagnosis, W7-A6). Adding
+ *  priority entries would rewrite every Colorado service page's
+ *  markets row and the priority queue, so — mirroring the Texas MEP
+ *  append directly above — the two missing child links ride this
+ *  scoped append on exactly the one page, in the row's own href
+ *  pattern, with the packet's exact-phrase anchors. */
+const COLORADO_ENERGY_MARKET_EXTRA_LINKS = `<a href="/locations/colorado/boulder/energy-code-compliance/">iecc compliance boulder</a><a href="/locations/colorado/fort-collins/energy-code-compliance/">iecc compliance fort collins</a>`;
+
 /** Markets-row fallbacks — sweep of the Oregon defect class, 2026-10-19.
  *  priorityMoneyLinks() returns "" for every state with no CITY_PRIORITIES
  *  entries (and for Oregon's non-MEP services), so those state service pages
@@ -4702,7 +4715,9 @@ function servicePage(state: StateData, svc: ServiceDef, allStates: StateData[], 
     || "";
   const topMarketLinksRendered = state.slug === "texas" && svc.slug === "mep-engineering"
     ? topMarketLinks + TEXAS_MEP_MARKET_EXTRA_LINKS
-    : topMarketLinks;
+    : state.slug === "colorado" && svc.slug === "energy-code-compliance"
+      ? topMarketLinks + COLORADO_ENERGY_MARKET_EXTRA_LINKS
+      : topMarketLinks;
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
