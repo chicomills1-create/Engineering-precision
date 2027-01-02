@@ -4696,7 +4696,7 @@ function servicePage(state: StateData, svc: ServiceDef, allStates: StateData[], 
   ];
   const otherSvcs = SERVICES.filter((x) => x.slug !== svc.slug);
   const nearby = allStates.filter((s) => s.slug !== state.slug).slice(0, 8);
-  const topMarketLinks = priorityMoneyLinks(state, cities, [svc.slug], 6)
+  const topMarketLinks = priorityMoneyLinks(state, cities, [svc.slug], 6, `/locations/${state.slug}/${svc.slug}/`)
     || (state.slug === "oregon" && svc.slug === "mep-engineering" ? OREGON_MEP_MARKET_LINKS : "")
     || MARKET_ROW_FALLBACK_LINKS[`${state.slug}/${svc.slug}`]
     || "";
