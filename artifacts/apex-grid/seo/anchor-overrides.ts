@@ -80,6 +80,8 @@ export const ANCHOR_OVERRIDES: Record<string, AnchorOverride> = {
   "/locations/texas/|/locations/texas/austin/structural-engineering/": { phrase: "structural engineering austin tx", at: "state-priority" },
   "/locations/virginia/|/locations/virginia/virginia-beach/mep-engineering/": { phrase: "mep engineering virginia beach va", at: "state-priority" },
   "/locations/virginia/|/locations/virginia/richmond/structural-engineering/": { phrase: "structural engineering richmond va", at: "state-priority" },
+  // Wave-7 A6: first state-service-page source — servicePage() passes its own route to priorityMoneyLinks.
+  "/locations/colorado/energy-code-compliance/|/locations/colorado/denver/energy-code-compliance/": { phrase: "iecc compliance denver", at: "state-priority" },
   "/locations/florida/|/locations/florida/jacksonville/structural-engineering/": { phrase: "structural engineering jacksonville fl", at: "state-specialty" },
   "/locations/florida/|/locations/florida/tampa/mep-engineering/": { phrase: "mep engineering tampa fl", at: "state-specialty" },
   "/locations/virginia/|/locations/virginia/norfolk/civil-engineering/": { phrase: "civil engineering norfolk va", at: "state-specialty" },
